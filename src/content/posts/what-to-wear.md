@@ -20,7 +20,7 @@ facts:
   - { label: "あると安心", value: "飲み物・タオル・帽子（屋外）" }
 gear:
   - { label: "パドル", icon: "paddle", keyword: "ピックルボール パドル", note: "借りて慣れてきたら、自分の1本を" }
-  - { label: "室内用の運動靴", icon: "shoes", keyword: "インドアシューズ ピックルボール", note: "屋内コートに通うなら" }
+  - { label: "室内用の運動靴", icon: "shoes", keyword: "ピックルボール シューズ", note: "屋内コートに通うなら" }
   - { label: "ボール", icon: "ball", keyword: "ピックルボール ボール", note: "友だちと打つときに" }
 ---
 
