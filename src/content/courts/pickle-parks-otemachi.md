@@ -15,6 +15,8 @@ description:
   ja: 大手町駅直結の東京サンケイビル地下2階ガーデンにある、屋外の正規サイズコート1面。朝7時から夜23時まで、出勤前や仕事帰りに使えます。
   en: One regulation-size outdoor court in the B2F garden of Tokyo Sankei Building, directly connected to Otemachi Station. Open 7:00–23:00.
 officialUrl: https://pickle.xparks.jp/
+image: /images/courts/pickle-parks-otemachi.jpg
+imageSource: https://pickle.xparks.jp/
 booking: { url: "https://pickle.xparks.jp/court-rentals?venue=e1ab273e-1d6f-439c-a348-59c1c1e6cffc", label: book }
 bookingSystem: "自社サイト（pickle.xparks.jp）" # 社内用メモ：予約に使っているシステム（サイトには出さない）
 location: { lat: 35.687069, lng: 139.765045 }
