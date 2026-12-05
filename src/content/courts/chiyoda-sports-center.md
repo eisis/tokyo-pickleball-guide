@@ -17,7 +17,7 @@ description:
   en: Beginner-friendly pickleball classes covering rules, basics and games. Paddles available to borrow.
 booking: { url: "https://shisetsu.mizuno.jp/m-7501/event/cat/all", label: info }
 mapQuery: 千代田区立スポーツセンター
-updatedAt: 2026-11-14
+updatedAt: 2026-12-05
 reviewBy: 2026-12-09
 sources:
   - https://shisetsu.mizuno.jp/m-7501/event/60466

@@ -5,7 +5,7 @@ prefecture: kanagawa
 environment: [indoor]
 category: public
 address: 神奈川県横浜市都筑区池辺町2973-1
-hours: "ピックルボールタイム：月1回 11:15〜12:45（受付10:30〜11:15）"
+hours: "ピックルボールタイム：月1回土曜 11:15〜12:45（受付10:30〜11:15）"
 price: 1回1,500円
 reservation: [walkin]
 usage: [dropin]
@@ -14,13 +14,14 @@ description:
   en: A monthly game-style pickleball session. Same-day registration, for players who can already rally.
 booking: { url: "https://yokohama-sport.jp/tsuzuki-sc-ysa/", label: info }
 mapQuery: 横浜市都筑スポーツセンター
-updatedAt: 2026-11-14
-reviewBy: 2026-12-05
+updatedAt: 2026-12-05
+reviewBy: 2027-03-06
 sources:
-  - https://yokohama-sport.jp/tsuzuki-sc-ysa/wp-content/uploads/sites/12/2026/09/a99d6d5f8fe35b5d46fcbcb495984983.pdf
+  - https://yokohama-sport.jp/tsuzuki-sc-ysa/information/9204/
+  - https://yokohama-sport.jp/tsuzuki-sc-ysa/wp-content/uploads/sites/12/2026/12/acea85004111c2a3213388e4277f24e4.pdf
 ---
 
-都筑スポーツセンターの「ピックルボールタイム」は、月に1回開かれる交流戦形式のクラスです。ダブルスでゲームごとにペアが変わります。2026年度の後半は10月3日、11月7日、12月5日に開催と案内されています。
+都筑スポーツセンターの「ピックルボールタイム」は、月に1回開かれる交流戦形式のクラスです。ダブルスでゲームごとにペアが変わります。2027年1月から3月は、1月9日、2月6日、3月6日のいずれも土曜日に開催と案内されています。ゲーム中のカウントや進行はスタッフがサポートしてくれます。
 
 対象は18歳以上（高校生不可）で、基本ルールが分かり、ある程度ラリーができる人です。初心者向けの指導はないので、始めたばかりの人は体験会やレッスンで基本を覚えてから行くのがおすすめです。
 

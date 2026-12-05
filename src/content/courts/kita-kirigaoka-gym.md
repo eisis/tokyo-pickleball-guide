@@ -17,7 +17,7 @@ description:
   en: Gym-run pickleball lessons on Wednesdays and Thursdays, with beginner and experienced classes. Sign up individually.
 booking: { url: "https://kita-tai.com/news/2813/", label: info }
 mapQuery: 北区桐ケ丘体育館
-updatedAt: 2026-11-14
+updatedAt: 2026-12-05
 reviewBy: 2026-12-24
 sources:
   - https://kita-tai.com/news/2813/

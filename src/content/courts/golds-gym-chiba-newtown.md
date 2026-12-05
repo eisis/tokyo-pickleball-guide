@@ -17,7 +17,7 @@ booking: { url: "https://www.instabase.jp/space/4731017233", label: book }
 bookingSystem: "instabase" # 社内用メモ：予約に使っているシステム（サイトには出さない）
 location: { lat: 35.79978, lng: 140.11782 }
 mapQuery: ゴールドジム千葉ニュータウン
-updatedAt: 2026-11-14
+updatedAt: 2026-12-05
 sources:
   - https://www.instabase.jp/space/4731017233
 ---

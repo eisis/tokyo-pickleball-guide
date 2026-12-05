@@ -16,7 +16,7 @@ image: /images/courts/picklr-toyosu.jpg
 booking: { url: "https://www.picklr.jp/locations/tokyo-toyosu", label: info }
 location: { lat: 35.66128, lng: 139.80001 }
 mapQuery: PICKLR TOKYO TOYOSU
-updatedAt: 2026-11-14
+updatedAt: 2026-12-05
 sources:
   - https://www.picklr.jp/locations/tokyo-toyosu
   - https://prtimes.jp/main/html/rd/p/000000014.000160669.html

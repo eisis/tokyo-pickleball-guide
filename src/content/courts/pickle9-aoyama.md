@@ -19,7 +19,7 @@ bookingSystem: "hacomono" # 社内用メモ：予約に使っているシステ�
 location: { lat: 35.66656, lng: 139.71559 }
 mapQuery: Pickle9 Minami Aoyama
 openedAt: 2026-07-15
-updatedAt: 2026-11-14
+updatedAt: 2026-12-05
 sources:
   - https://www.pickle9.jp/
   - https://prtimes.jp/main/html/rd/p/000000013.000063863.html

@@ -18,12 +18,13 @@ description:
   en: Weekly drop-in pickleball on Tuesdays, beginners welcome. Paddle rental 210 yen.
 booking: { url: "https://www.edogawa-sotai.com/", label: info }
 mapQuery: 江戸川区総合体育館
-updatedAt: 2026-11-14
+updatedAt: 2026-12-05
 reviewBy: 2026-12-15
 sources:
-  - https://bizmanager.jp/user/event/15196?office=9
+  - https://bizmanager.jp/user/event/list_view?office=9
+  - https://bizmanager.jp/user/event/16067?office=9
 ---
 
 江戸川区総合体育館では、毎週火曜の13:00〜14:30に個人参加型の「みんなでピックルボール」を開いています。初めての人も経験者も参加でき、対象は中学生以上、定員は24名です。
 
-参加費は1,000円で、パドルを持っていない人は当日210円でレンタルできます。会場はアーチェリー場で、持ち物は動きやすい服装、飲み物、外用シューズです。参加費は期限までに本館1階の総合受付で支払います。人気の枠でキャンセル待ちが出ることもあるので、早めに申し込みましょう。
+参加費は1,000円で、パドルを持っていない人は当日210円でレンタルできます。会場はアーチェリー場で、持ち物は動きやすい服装、飲み物、外用シューズです。参加費は期限までに本館1階の総合受付で支払います。人気の枠でキャンセル待ちが出ることもあるので、早めに申し込みましょう。12月22日の火曜は、経験者向けの「ゲームDAY」として開かれます。
