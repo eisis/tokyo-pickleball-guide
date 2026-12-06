@@ -4,7 +4,7 @@ description: 東池袋駅から歩いて3分、ピックルボールのための
 publishedAt: 2026-12-05
 category: review
 cover: /images/posts/sansan-ikebukuro-cover.jpg
-coverAlt: 晴れた日のSansanピックルボールコート池袋の屋上コート（写真：Sansan）
+coverAlt: Sansanピックルボールコート池袋の屋内コート。青いコートが奥まで並ぶ（写真：Sansan）
 featured: true
 tags: [コートレビュー, 東京, 豊島区, 池袋]
 courts: [sansan-ikebukuro]
