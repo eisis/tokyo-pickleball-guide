@@ -16,7 +16,7 @@ description:
 image: /images/courts/sansan-ikebukuro.jpg
 booking: { url: "https://sansan-pickleball.com/", label: book }
 bookingSystem: "自社サイト（reserve.sansan-pickleball.com・システム名は未特定）" # 社内用メモ：予約に使っているシステム（サイトには出さない）
-location: { lat: 35.72527, lng: 139.72017 }
+location: { lat: 35.728237, lng: 139.719025 } # 国土地理院の住所検索（東池袋四丁目27番10号）
 mapQuery: Sansan Pickleball Court Ikebukuro
 openedAt: 2026-07-10
 updatedAt: 2026-12-05
