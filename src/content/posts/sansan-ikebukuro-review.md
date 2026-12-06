@@ -46,7 +46,7 @@ facts:
 
 屋内コートは、3階と4階をあわせてフルコート6面とハーフコート1面。天井が高く、青いコートが奥までずらっと並んでいます。営業は朝6時から夜23時までなので、出勤前にも仕事帰りにも使えます。寒い時期や雨の日に、天気を気にせず打てるのはうれしいところです。
 
-![屋内コート。フルコートが奥まで並ぶ](/images/posts/sansan-ikebukuro-indoor.jpg)
+![屋内コート。フルコートが奥まで並ぶ（写真：Sansan）](/images/posts/sansan-ikebukuro-indoor-official.jpg)
 
 6階の屋上には、アウトドアコートが4面あります。ビルの上の、空の下のコートです。営業は9時から21時まで。料金は屋内より安いので、天気のいい日はこちらを選ぶのもありです。
 
@@ -79,4 +79,4 @@ facts:
 
 ほかの首都圏のコートも、[コート一覧](/courts/)から探せます。
 
-情報は公式サイト（[トップ](https://sansan-pickleball.com/)・[料金](https://sansan-pickleball.com/pricing/)・[施設・レンタル用品](https://sansan-pickleball.com/facilities/)・[アクセス](https://sansan-pickleball.com/access/)）で2026年12月5日に確認しました。地図は国土地理院の道路・鉄道データをもとに作成しています。トップの写真はSansan提供、それ以外の写真はPickleball Tokyoが撮影したものです。
+情報は公式サイト（[トップ](https://sansan-pickleball.com/)・[料金](https://sansan-pickleball.com/pricing/)・[施設・レンタル用品](https://sansan-pickleball.com/facilities/)・[アクセス](https://sansan-pickleball.com/access/)）で2026年12月5日に確認しました。地図は国土地理院の道路・鉄道データをもとに作成しています。トップと屋内コートの写真はSansan提供、それ以外の写真はPickleball Tokyoが撮影したものです。
