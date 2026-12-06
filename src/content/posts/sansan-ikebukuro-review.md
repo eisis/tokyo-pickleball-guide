@@ -3,8 +3,8 @@ title: 池袋で、ピックルボール旅。Sansanピックルボールコー�
 description: 東池袋駅から歩いて3分、ピックルボールのためのビルに行ってきました。屋内6面＋ハーフ1面と屋上4面のコート、手ぶらで行けるレンタル、ラウンジまで、写真で紹介します。
 publishedAt: 2026-12-05
 category: review
-cover: /images/posts/sansan-ikebukuro-indoor.jpg
-coverAlt: Sansanピックルボールコート池袋の屋内コート。青いコートが奥まで並ぶ
+cover: /images/posts/sansan-ikebukuro-cover.jpg
+coverAlt: 晴れた日のSansanピックルボールコート池袋の屋上コート（写真：Sansan）
 featured: true
 tags: [コートレビュー, 東京, 豊島区, 池袋]
 courts: [sansan-ikebukuro]
@@ -79,4 +79,4 @@ facts:
 
 ほかの首都圏のコートも、[コート一覧](/courts/)から探せます。
 
-情報は公式サイト（[トップ](https://sansan-pickleball.com/)・[料金](https://sansan-pickleball.com/pricing/)・[施設・レンタル用品](https://sansan-pickleball.com/facilities/)・[アクセス](https://sansan-pickleball.com/access/)）で2026年12月5日に確認しました。地図は国土地理院の道路・鉄道データをもとに作成しています。
+情報は公式サイト（[トップ](https://sansan-pickleball.com/)・[料金](https://sansan-pickleball.com/pricing/)・[施設・レンタル用品](https://sansan-pickleball.com/facilities/)・[アクセス](https://sansan-pickleball.com/access/)）で2026年12月5日に確認しました。地図は国土地理院の道路・鉄道データをもとに作成しています。トップの写真はSansan提供、それ以外の写真はPickleball Tokyoが撮影したものです。
