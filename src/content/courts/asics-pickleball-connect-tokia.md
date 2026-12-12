@@ -22,7 +22,7 @@ location: { lat: 35.679085, lng: 139.764679 }  # 国土地理院の住所検索�
 mapQuery: 東京ビルTOKIA
 openedAt: 2026-10-31
 closesAt: 2026-12-27
-updatedAt: 2026-11-21
+updatedAt: 2026-12-12
 sources:
   - https://prtimes.jp/main/html/rd/p/000000339.000020802.html
   - https://rsv.pickle-one.com/pb1-asics-tokia

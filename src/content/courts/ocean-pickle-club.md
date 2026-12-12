@@ -22,7 +22,8 @@ booking: { url: "https://ocean-pickle-club.stores.jp/reserve/tsurumi", label: bo
 bookingSystem: "STORES予約" # 社内用メモ：予約に使っているシステム（サイトには出さない）
 location: { lat: 35.500771, lng: 139.65741 }
 mapQuery: OCEAN PICKLE CLUB 鶴見
-updatedAt: 2026-11-21
+hidden: true   # 2026-12-12 公式予約ページに「2026年11月末をもって当コートは貸出を休止」とあるため非表示（再開の告知があれば戻す）
+updatedAt: 2026-12-12
 sources:
   - https://www.oceangp.com/about/sports/
   - https://ocean-pickle-club.stores.jp/reserve/tsurumi

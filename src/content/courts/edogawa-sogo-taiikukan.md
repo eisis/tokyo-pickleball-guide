@@ -18,8 +18,8 @@ description:
   en: Weekly drop-in pickleball on Tuesdays, beginners welcome. Paddle rental 210 yen.
 booking: { url: "https://www.edogawa-sotai.com/", label: info }
 mapQuery: 江戸川区総合体育館
-updatedAt: 2026-12-05
-reviewBy: 2026-12-15
+updatedAt: 2026-12-12
+reviewBy: 2026-12-22
 sources:
   - https://bizmanager.jp/user/event/list_view?office=9
   - https://bizmanager.jp/user/event/16067?office=9

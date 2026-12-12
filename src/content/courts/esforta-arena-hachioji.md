@@ -15,7 +15,7 @@ description:
   en: Beginner classes and individual-entry play, booked online one person at a time. Paddles available to borrow.
 booking: { url: "https://shisetsu.mizuno.jp/m-7509", label: info }
 mapQuery: エスフォルタアリーナ八王子
-updatedAt: 2026-11-28
+updatedAt: 2026-12-12
 reviewBy: 2026-12-23
 sources:
   - https://bizmanager.jp/user/event/14900?office=30

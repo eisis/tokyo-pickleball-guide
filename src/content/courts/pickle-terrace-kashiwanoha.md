@@ -21,7 +21,7 @@ bookingSystem: "自社WEB予約（Google Apps Script）" # 社内用メモ：サ
 location: { lat: 35.894321, lng: 139.931732 }  # 国土地理院の住所検索で取得
 mapQuery: PICKLE TERRACE 柏の葉 流山市駒木台
 openedAt: 2026-06-06
-updatedAt: 2026-11-21
+updatedAt: 2026-12-12
 sessions:
   - { title: オープンプレイ（初中級・中級）, type: practice, days: [wed], time: "15:00〜16:20" }
   - { title: オープンプレイ（初心者・初級）, type: practice, days: [wed], time: "19:00〜20:20", beginner: true }
