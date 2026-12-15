@@ -104,7 +104,7 @@ const areas = (Object.keys(PREFECTURES) as (keyof typeof PREFECTURES)[])
           </div>
           <a class="more-link" href={categoryUrl('guide')} data-ja="ガイドをすべて見る →" data-en="All guides →">ガイドをすべて見る →</a>
         </div>
-        <p class="description mag-desc">はじめての人が、この順番で読めば迷わない。ルールから道具、最初の一歩まで。</p>
+        <p class="description mag-desc" data-ja="はじめての人が、この順番で読めば迷わない。ルールから道具、最初の一歩まで。" data-en="Read in this order and you will be ready to play: rules, gear and your first game.">はじめての人が、この順番で読めば迷わない。ルールから道具、最初の一歩まで。</p>
         <ol class="guide-steps">
           {startGuide.map((p, i) => (
             <li>
@@ -198,4 +198,9 @@ const areas = (Object.keys(PREFECTURES) as (keyof typeof PREFECTURES)[])
       </div>
     </section>
   </main>
+
+  <script is:inline>
+    // 以前のトップにあった「#courts」「#public」へのリンク（SNSや外部サイトに貼られたもの）は、コートのページへ移す
+    if (location.hash === '#courts' || location.hash === '#public') location.replace('/courts/' + location.hash);
+  </script>
 </Base>
