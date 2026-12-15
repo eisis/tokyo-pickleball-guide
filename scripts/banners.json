@@ -1,0 +1,480 @@
+{
+ "pro-paddles": {
+  "lines": [
+   [
+    [
+     "世界のトップは、",
+     false
+    ]
+   ],
+   [
+    [
+     "何で",
+     true
+    ],
+    [
+     "打っている？",
+     false
+    ]
+   ]
+  ],
+  "sub": "男女トップ10、20人のパドル",
+  "image": "/images/posts/pro-paddles-art.jpg",
+  "crop": [
+   330,
+   360,
+   1080,
+   770
+  ],
+  "label": "GEAR FILE 01"
+ },
+ "ben-johns": {
+  "lines": [
+   [
+    [
+     "99大会で、",
+     false
+    ]
+   ],
+   [
+    [
+     "99回の",
+     true
+    ]
+   ],
+   [
+    [
+     "表彰台",
+     true
+    ]
+   ]
+  ],
+  "sub": "世界1位、ベン・ジョンズ",
+  "image": "/images/posts/ben-johns.jpg",
+  "crop": [
+   0,
+   95,
+   1080,
+   685
+  ],
+  "label": "PLAYER FILE 01",
+  "credit": "Photo: PPA Tour Asia"
+ },
+ "mlp-asia-2026": {
+  "lines": [
+   [
+    [
+     "MLPが、",
+     false
+    ]
+   ],
+   [
+    [
+     "アジアで",
+     true
+    ]
+   ],
+   [
+    [
+     "初開催",
+     true
+    ]
+   ]
+  ],
+  "sub": "MLP Asia 2026、6チームが参戦"
+ },
+ "golf-to-pickleball": {
+  "lines": [
+   [
+    [
+     "ゴルフの次は、",
+     false
+    ]
+   ],
+   [
+    [
+     "ピックル",
+     true
+    ]
+   ],
+   [
+    [
+     "ボール？",
+     true
+    ]
+   ]
+  ],
+  "sub": "アメリカの大人の、新しい付き合い方"
+ },
+ "major-league-pickleball": {
+  "lines": [
+   [
+    [
+     "ピックルボールの",
+     false
+    ]
+   ],
+   [
+    [
+     "メジャーリーグ",
+     true
+    ]
+   ]
+  ],
+  "sub": "全米20チームのプロリーグ「MLP」",
+  "image": "/images/posts/major-league-pickleball.jpg",
+  "crop": [
+   0,
+   150,
+   1080,
+   740
+  ],
+  "credit": "画像：Major League Pickleball"
+ },
+ "anna-leigh-waters": {
+  "lines": [
+   [
+    [
+     "いま、全部",
+     false
+    ]
+   ],
+   [
+    [
+     "世界1位",
+     true
+    ]
+   ]
+  ],
+  "sub": "アンナ・リー・ウォーターズの9年",
+  "image": "/images/posts/anna-leigh-waters.jpg",
+  "crop": [
+   60,
+   140,
+   1020,
+   700
+  ],
+  "pos": "28% center",
+  "credit": "写真：Franklin Sports"
+ },
+ "dink-strategy": {
+  "lines": [
+   [
+    [
+     "強く打った方が",
+     false
+    ]
+   ],
+   [
+    [
+     "負ける？",
+     true
+    ]
+   ]
+  ],
+  "sub": "ネット際で「ふわっ」と打つ理由",
+  "image": "/images/posts/dink-strategy.jpg",
+  "crop": [
+   0,
+   660,
+   1080,
+   1250
+  ]
+ },
+ "doubles-scoring": {
+  "lines": [
+   [
+    [
+     "「0-0-2」",
+     true
+    ]
+   ],
+   [
+    [
+     "って、何の数字？",
+     false
+    ]
+   ]
+  ],
+  "sub": "点数と、立つ場所が絵でわかる"
+ },
+ "after-work-courts": {
+  "lines": [
+   [
+    [
+     "仕事帰りに",
+     false
+    ],
+    [
+     "行ける",
+     true
+    ]
+   ],
+   [
+    [
+     "コート5選",
+     false
+    ]
+   ]
+  ],
+  "sub": "夜遅くまで開いている駅近の屋内"
+ },
+ "asics-pickleball-connect": {
+  "lines": [
+   [
+    [
+     "丸の内に、",
+     false
+    ]
+   ],
+   [
+    [
+     "ASICS",
+     true
+    ],
+    [
+     "の",
+     false
+    ]
+   ],
+   [
+    [
+     "コート",
+     false
+    ]
+   ]
+  ],
+  "sub": "ASICS PICKLEBALL CONNECT"
+ },
+ "what-to-wear": {
+  "lines": [
+   [
+    [
+     "何、着ていく？",
+     false
+    ]
+   ],
+   [
+    [
+     "何、持っていく？",
+     true
+    ]
+   ]
+  ],
+  "sub": "ピックルボールの服装と持ち物"
+ },
+ "beginner-friendly": {
+  "lines": [
+   [
+    [
+     "運動が苦手でも、",
+     false
+    ]
+   ],
+   [
+    [
+     "ピックルボール",
+     true
+    ]
+   ],
+   [
+    [
+     "ってできる？",
+     false
+    ]
+   ]
+  ],
+  "sub": "できる理由が、4つあります"
+ },
+ "weekend-2026-10-25": {
+  "lines": [
+   [
+    [
+     "今週末、",
+     false
+    ]
+   ],
+   [
+    [
+     "ピックルボール",
+     true
+    ]
+   ],
+   [
+    [
+     "やってみない？",
+     false
+    ]
+   ]
+  ],
+  "sub": "東京近郊で、日曜に行ける体験会"
+ },
+ "usa-pickleball-boom": {
+  "lines": [
+   [
+    [
+     "アメリカで",
+     false
+    ]
+   ],
+   [
+    [
+     "大ブーム",
+     true
+    ],
+    [
+     "の",
+     false
+    ]
+   ],
+   [
+    [
+     "ピックルボール",
+     false
+    ]
+   ]
+  ],
+  "sub": "プレー人口・賞金・TV中継・セレブ"
+ },
+ "start-with-friends": {
+  "lines": [
+   [
+    [
+     "友達と",
+     false
+    ]
+   ],
+   [
+    [
+     "始めるなら",
+     false
+    ]
+   ],
+   [
+    [
+     "この順番で",
+     true
+    ]
+   ]
+  ],
+  "sub": "道具がなくても、今週末から"
+ },
+ "sansan-ikebukuro-review": {
+  "image": "/images/posts/sansan-ikebukuro-cover.jpg",
+  "lines": [
+   [
+    [
+     "池袋で、",
+     false
+    ]
+   ],
+   [
+    [
+     "ピックルボール",
+     true
+    ]
+   ],
+   [
+    [
+     "旅。",
+     false
+    ]
+   ]
+  ],
+  "sub": "Sansanピックルボールコート池袋"
+ },
+ "tokyo-tower-review": {
+  "image": "/images/posts/tokyo-tower-court.jpeg",
+  "lines": [
+   [
+    [
+     "東京タワーの",
+     false
+    ]
+   ],
+   [
+    [
+     "真下",
+     true
+    ],
+    [
+     "で打つ",
+     false
+    ]
+   ]
+  ],
+  "sub": "屋上コートが想像以上に楽しかった"
+ },
+ "pickle-parks-otemachi-open": {
+  "image": "/images/posts/pickle-parks-otemachi-cover.jpg",
+  "lines": [
+   [
+    [
+     "大手町駅直結の",
+     false
+    ]
+   ],
+   [
+    [
+     "新コート",
+     true
+    ],
+    [
+     "が",
+     false
+    ]
+   ],
+   [
+    [
+     "オープン",
+     false
+    ]
+   ]
+  ],
+  "sub": "Pickle Parks Court 大手町"
+ },
+ "new-courts-2026-autumn": {
+  "lines": [
+   [
+    [
+     "2026年、",
+     false
+    ]
+   ],
+   [
+    [
+     "東京の",
+     false
+    ],
+    [
+     "新コート",
+     true
+    ]
+   ],
+   [
+    [
+     "注目の3つ",
+     false
+    ]
+   ]
+  ],
+  "sub": "今年オープンしたピックルボールコート"
+ },
+ "pickleball-rules-beginner": {
+  "lines": [
+   [
+    [
+     "ルールは、",
+     false
+    ]
+   ],
+   [
+    [
+     "まずこれだけ",
+     true
+    ]
+   ]
+  ],
+  "sub": "初心者向けにやさしく解説"
+ }
+}

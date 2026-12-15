@@ -42,6 +42,7 @@ Google は AI を使うこと自体ではなく、手間をかけずに大量生
 - お金（投資額・賞金）の話ばかりにしない。「ピックルボールってすごい」と思える話を中心に。PLAYER FILE（選手の連載）では日本人選手を取り上げない。国内大会のニュースやレポートで、結果として日本の選手の名前を公式発表どおりに書くのは問題ない。
 - 記事の最後に、関連する記事・コート・イベントへのリンクを入れる（/courts/、/this-week/、関連記事）。
 - front matter：title / description（60〜120字）/ publishedAt / category / tags / points（3つ）/ sources は必ず書く。連載は series。
+- バナー画像（記事一覧・トップ・SNSで使う16:9）は全記事同じ型で作る。`scripts/banners.json` に記事IDで見出しを書き（lines：1行8文字前後・3行まで、強調したい言葉だけ true、sub：ひとこと、写真を使うときは image と crop・credit）、`python3 scripts/banner.py 記事ID` を実行する（初回は `pip install --break-system-packages budoux pyyaml playwright`）。写真は自分たちで撮ったもの・使用が許可されたものだけ。なければ写真なし（コートの線の模様になる）。見出しに絵文字は使わない。
 
 ## 5. 公開前の品質チェック（全部 Yes で公開）
 

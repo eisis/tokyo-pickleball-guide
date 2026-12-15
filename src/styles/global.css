@@ -1060,3 +1060,17 @@ body.theme-mag { background: #fff; }
 /* コート検索・今週のスケジュール：マウスを乗せたときもボール色の下線 */
 .section-bar a.tool { border-bottom: 3px solid transparent; padding-bottom: 8px; }
 .section-bar a.tool:hover { border-bottom-color: var(--ball); }
+
+/* ================= 統一バナー：トップの特集はバナーそのものを見せる（見出しはバナーの中にあるので重ねない） ================= */
+.mag-hero { height: auto; min-height: 0; align-items: start; }
+.mag-hero .pcard-overlay { height: auto; min-height: 0; aspect-ratio: 16 / 9; background: var(--deep); }
+.mag-hero-side { grid-template-rows: auto auto; }
+.mag-hero .pcard-overlay .pcard-body { position: absolute !important; width: 1px; height: 1px; padding: 0 !important; overflow: hidden; clip: rect(0 0 0 0); }
+.mag-hero .pcard-overlay .pcard-title a::after { content: ''; position: absolute; inset: 0; }
+.mag-hero .pcard-overlay .pcard-title { position: static; }
+.mag-hero .pcard-overlay { box-shadow: 0 1px 0 rgba(0,0,0,.04); }
+@media (max-width: 760px) {
+  .mag-hero .mag-hero-side .pcard-overlay { aspect-ratio: auto; }
+  .mag-hero .mag-hero-side .pcard-overlay .pcard-body { position: static !important; width: auto; height: auto; padding: 8px 0 0 !important; overflow: visible; clip: auto; }
+}
+@media (max-width: 760px) { .mag-hero .mag-hero-side .pcard-overlay { background: transparent; } }

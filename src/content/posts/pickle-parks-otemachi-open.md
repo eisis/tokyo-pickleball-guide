@@ -22,6 +22,7 @@ facts:
   - { label: "レンタル", value: "パドル 1本800円（ボール1個付き）" }
   - { label: "レッスン", value: "Pickle Parks Session 1回4,000円（パドル・ボールのレンタル付き、順次開始予定）" }
   - { label: "予約", value: "予約サイト（pickle.xparks.jp）で事前予約・事前決済" }
+banner: /images/posts/pickle-parks-otemachi-open-banner.jpg
 ---
 
 一人でも、仲間とも。大手町駅直結のビルに、ピックルボールのコートができました。2026年12月5日にオープンした「Pickle Parks Court 大手町」です。ピックルボールの体験会や交流会を開いてきたPickle Parks（株式会社Rond）が、東京サンケイビルを持つサンケイビルと組んで開いたコートです（[Rondのプレスリリース](https://prtimes.jp/main/html/rd/p/000000024.000083832.html)）。

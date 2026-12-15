@@ -21,6 +21,7 @@ facts:
   - { label: "レンタル", value: "パドル・ボール無料" }
   - { label: "着替え", value: "トイレで（更衣室なし）・シャワーなし" }
   - { label: "最寄り駅", value: "赤羽橋、神谷町（徒歩5〜10分）、御成門" }
+banner: /images/posts/tokyo-tower-review-banner.jpg
 ---
 
 見上げたら、視界いっぱいに真っ赤な鉄骨！
