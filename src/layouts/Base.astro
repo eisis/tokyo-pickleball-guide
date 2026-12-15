@@ -21,6 +21,9 @@ interface Props {
   mag?: boolean; // 読みものページ（トップ・記事・記事一覧など）。白地の誌面デザインにする
 }
 const { title, description, image, noindex, robots, en = false, mag = false } = Astro.props;
+// 題字の日付（日本時間。毎朝の再ビルドで変わる）
+const jst = new Date(Date.now() + 9 * 3600 * 1000);
+const issueDate = `${jst.getUTCFullYear()}.${String(jst.getUTCMonth() + 1).padStart(2, '0')}.${String(jst.getUTCDate()).padStart(2, '0')} ${['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'][jst.getUTCDay()]}`;
 // カテゴリーのバー（題字の下）。今いるページを目立たせる
 const path = Astro.url.pathname;
 const SECTIONS = [
@@ -101,6 +104,7 @@ const siteLd = {
     <header class="site-header">
       <a class="logo" href="/" aria-label={SITE.name}><img src="/logo-mark.png" alt="" width="30" height="30" /><span class="logo-word">Pickleball<span class="logo-accent">Tokyo</span></span></a>
       <p class="masthead-tag" data-ja="東京発のピックルボール・マガジン｜毎日更新" data-en="The pickleball magazine from Tokyo">東京発のピックルボール・マガジン｜毎日更新</p>
+      <p class="masthead-date"><span class="masthead-dot" aria-hidden="true"></span>{issueDate}</p>
       <nav>
         {/* 画面幅960px以下では右の三本線ボタンで、このリンク群が縦に開く */}
         <div class="nav-links" id="nav-links">

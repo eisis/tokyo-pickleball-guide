@@ -878,3 +878,90 @@ body.theme-mag { background: #fff; }
   .mag-hero-main .pcard-body { padding: 90px 18px 18px !important; }
   .court-band-inner { padding: 44px 16px 40px; }
 }
+
+/* ================= 誌面デザイン ブラッシュアップ（色と見せ方） ================= */
+/* カテゴリーごとの色（誌面の見出しラベル） */
+:root { --c-guide: #0f8a7e; --c-news: #e2553a; --c-event: #6d4fd6; --c-review: #c27c0e; --c-roundup: #1d5f86; }
+.theme-mag .pcard-kicker .pcat { display: inline-flex; align-items: center; gap: 6px; letter-spacing: .02em; }
+.theme-mag .pcard-kicker .pcat::before { content: ''; width: 7px; height: 7px; border-radius: 2px; background: currentColor; }
+.theme-mag .pcat-guide { color: var(--c-guide) !important; }
+.theme-mag .pcat-news { color: var(--c-news) !important; }
+.theme-mag .pcat-event { color: var(--c-event) !important; }
+.theme-mag .pcat-review { color: var(--c-review) !important; }
+.theme-mag .pcat-roundup { color: var(--c-roundup) !important; }
+.theme-mag .pcard-overlay .pcat { color: #fff !important; }
+.theme-mag .pcard-overlay .pcat::before { background: var(--ball); }
+.theme-mag .pseries { background: var(--ink); color: #fff; padding: 2px 8px; font-size: .66rem; }
+.theme-mag .pcard-kicker time { font-family: var(--display); font-size: .72rem; letter-spacing: .04em; color: #8a979b; }
+
+/* 題字：日付（毎日更新の合図） */
+.masthead-date { display: flex; align-items: center; gap: 8px; margin: 0 14px 0 auto; font-family: var(--display); font-size: .78rem; font-weight: 700; letter-spacing: .12em; color: var(--ink); white-space: nowrap; }
+.masthead-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ball); box-shadow: 0 0 0 3px rgba(215, 242, 58, .35); }
+@media (max-width: 760px) { .masthead-date { display: none; } }
+
+/* 速報ライン */
+.flash { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; padding: 10px 14px; border-radius: 6px; background: var(--ink); color: #fff; text-decoration: none; min-width: 0; }
+.flash-label { flex: none; padding: 3px 8px; border-radius: 3px; background: var(--ball); color: var(--ball-ink); font-family: var(--display); font-size: .7rem; font-weight: 800; letter-spacing: .12em; }
+.flash-title { flex: 1; min-width: 0; font-size: .9rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.flash-go { flex: none; color: var(--ball); font-weight: 800; transition: transform .2s; }
+.flash:hover .flash-go { transform: translateX(4px); }
+
+/* 見出し：英字を大きく、日本語を添える（誌面のコーナー名） */
+.mag-head { align-items: center; flex-wrap: wrap; row-gap: 2px; }
+.mag-head .mag-head-en { order: -1; font-size: clamp(1.7rem, 3.6vw, 2.5rem); font-weight: 800; letter-spacing: -.03em; text-transform: none; color: var(--ink); line-height: 1; }
+.mag-head h2 { font-size: .95rem; font-weight: 800; color: var(--ink-soft); padding-left: 12px; border-left: 2px solid currentColor; line-height: 1.1; }
+.mag-head-dark .mag-head-en { color: #fff; }
+.mag-head-dark h2 { color: var(--ball); }
+.mag-head a { padding: 6px 12px; border: 1.5px solid var(--ink); border-radius: 999px; font-size: .8rem; transition: background .15s, color .15s; }
+.mag-head a:hover { background: var(--ink); color: #fff; }
+.mag-head-dark a { border-color: rgba(255,255,255,.6); }
+.mag-head-dark a:hover { background: #fff; color: var(--ink); }
+
+/* 特集：FEATURE の札と、見出しにボール色のマーカー */
+.mag-hero-main .pcard-kicker::before { content: 'FEATURE'; padding: 3px 8px; border-radius: 3px; background: var(--ball); color: var(--ball-ink); font-family: var(--display); font-size: .68rem; font-weight: 800; letter-spacing: .14em; margin-right: 4px; }
+.theme-mag .mag-hero-main .pcard-title a { background: linear-gradient(transparent 72%, rgba(215, 242, 58, .55) 72%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.theme-mag .pcard-overlay .pcard-media img { transition: transform .6s ease; }
+.theme-mag .pcard-overlay:hover .pcard-media img { transform: scale(1.04); }
+.theme-mag .pcard:not(.pcard-overlay):hover .pcard-media img { transform: scale(1.04); }
+.theme-mag .pcard-media { position: relative; }
+
+/* はじめる：砂浜色のパネル（画面いっぱい）と、ボール色の番号 */
+#start { margin-top: 34px; padding: 34px 0 36px; background: var(--sand); box-shadow: 0 0 0 100vmax var(--sand); clip-path: inset(0 -100vmax); }
+#start .guide-steps { border-top-color: #e8dcc0; }
+#start .guide-steps li { border-color: #e8dcc0 !important; }
+#start .guide-no { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--ball); color: var(--ball-ink); font-size: 1.05rem; }
+
+/* 連載の帯：奥行きのあるグラデーション */
+.mag-band { background: radial-gradient(120% 140% at 100% 0%, #11535e 0%, var(--deep) 55%, #041b1f 100%); }
+
+/* イベント：誌面では軽く */
+.theme-mag .event-card { box-shadow: none; border-color: #e5e7eb; border-radius: 6px; }
+.theme-mag .event-card:hover { border-color: var(--ink); }
+
+/* 足元：大きな誌名 */
+.theme-mag .footer-name { font-size: clamp(1.6rem, 4vw, 2.4rem); letter-spacing: -.03em; }
+
+@media (max-width: 560px) {
+  .flash { margin-bottom: 12px; padding: 9px 12px; }
+  .flash-title { font-size: .82rem; }
+  .mag-head a { padding: 4px 10px; font-size: .72rem; }
+  #start .guide-no { width: 38px; height: 38px; font-size: .95rem; }
+}
+/* 調整：連載の帯の連載名はボール色、写真の上の日付は白、スマホの特集（写真の下に見出し）はカテゴリー色に戻す */
+.theme-mag .mag-band .pseries { background: var(--ball); color: var(--ball-ink); }
+.theme-mag .pcard-overlay .pcard-kicker time { color: rgba(255, 255, 255, .75); }
+.mag-band { margin-top: 0; }
+@media (max-width: 760px) {
+  .theme-mag .mag-hero-side .pcard-overlay .pcat-guide { color: var(--c-guide) !important; }
+  .theme-mag .mag-hero-side .pcard-overlay .pcat-news { color: var(--c-news) !important; }
+  .theme-mag .mag-hero-side .pcard-overlay .pcat-event { color: var(--c-event) !important; }
+  .theme-mag .mag-hero-side .pcard-overlay .pcat-review { color: var(--c-review) !important; }
+  .theme-mag .mag-hero-side .pcard-overlay .pcat-roundup { color: var(--c-roundup) !important; }
+  .theme-mag .mag-hero-side .pcard-overlay .pcat::before { background: currentColor; }
+  .theme-mag .mag-hero-side .pcard-overlay .pcard-kicker time { color: #8a979b; }
+}
+/* 記事一覧：大きな記事の文字と写真の間をあける、見出しの帯は白地に */
+.theme-mag .blog-feature .pcard-feature .pcard-body { padding: 8px 0 8px 32px; }
+.theme-mag .blog-feature .pcard-feature .pcard-title { font-size: clamp(1.3rem, 2.4vw, 1.8rem); }
+@media (max-width: 760px) { .theme-mag .blog-feature .pcard-feature .pcard-body { padding: 12px 0 0; } }
+.theme-mag .blog-head { background: #fff; border-bottom: 4px solid var(--ink); }

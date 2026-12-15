@@ -48,6 +48,14 @@ const areas = (Object.keys(PREFECTURES) as (keyof typeof PREFECTURES)[])
   <main class="mag-page">
     <h1 class="visually-hidden">Pickleball Tokyo｜東京発のピックルボール・マガジン</h1>
 
+    {posts[0] && (
+      <a class="flash" href={postUrl(posts[0])}>
+        <span class="flash-label">LATEST</span>
+        <span class="flash-title">{posts[0].data.title}</span>
+        <span class="flash-go" aria-hidden="true">→</span>
+      </a>
+    )}
+
     <!-- ① 特集 -->
     {top.length > 0 && (
       <section class="mag-hero" aria-label="特集">
