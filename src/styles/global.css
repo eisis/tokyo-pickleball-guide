@@ -1057,3 +1057,6 @@ body.theme-mag { background: #fff; }
 .section-bar a.sec { gap: 0; }
 /* マウスを乗せたときも、そのカテゴリーの色の下線を出す */
 .section-bar a.sec:hover { border-bottom-color: var(--sec-c); }
+/* コート検索・今週のスケジュール：マウスを乗せたときもボール色の下線 */
+.section-bar a.tool { border-bottom: 3px solid transparent; padding-bottom: 8px; }
+.section-bar a.tool:hover { border-bottom-color: var(--ball); }
