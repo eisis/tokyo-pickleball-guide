@@ -787,3 +787,10 @@ a.area-tile { text-decoration: none; }
   .feature-grid { grid-template-columns: 1fr; }
   .hero-cover { min-height: auto; padding-top: 48px; }
 }
+
+/* ---- 記事の出典・編集方針 ---- */
+.article-sources { margin: 28px 0 8px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.article-sources h2 { font-size: .9rem; color: var(--navy); margin: 0 0 8px; }
+.article-sources ul { margin: 0; padding-left: 1.2em; font-size: .85rem; line-height: 1.7; }
+.article-sources a { overflow-wrap: anywhere; }
+.article-policy { font-size: .8rem; color: var(--ink-soft); margin: 10px 0 18px; line-height: 1.7; }

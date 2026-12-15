@@ -139,6 +139,13 @@ const jsonLd = {
           {d.tags.length > 0 && (
             <div class="article-tags">{d.tags.map((t) => <a href={tagUrl(t)}>#{t}</a>)}</div>
           )}
+          {d.sources.length > 0 && (
+            <section class="article-sources" aria-label="出典・参考">
+              <h2>出典・参考</h2>
+              <ul>{d.sources.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.title}</a></li>)}</ul>
+            </section>
+          )}
+          <p class="article-policy">この記事は<a href="/editorial/">編集方針</a>にもとづき、公式情報で事実を確認して書いています。誤りに気づいた方は<a href="/contact/">お問い合わせ</a>からお知らせください。</p>
           <div class="share">
             <span class="share-label">この記事をシェア</span>
             <a href={`https://x.com/intent/post?text=${shareText}&url=${encodeURIComponent(url)}`} target="_blank" rel="noopener">X</a>

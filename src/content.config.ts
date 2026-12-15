@@ -83,6 +83,8 @@ const posts = defineCollection({
     author: z.string().default('Pickleball Tokyo 編集部'),
     courts: z.array(z.string()).default([]), // 記事で紹介するコートのファイル名（関連リンクを出す）
     draft: z.boolean().default(false), // trueの間は公開しない
+    // 出典・参考にした情報源（記事の一番下に「出典・参考」として並ぶ）。一次情報（大会公式・選手本人・メーカー発表）を優先して書く
+    sources: z.array(z.object({ title: z.string(), url: z.string().url() })).default([]),
     // 記事で話題にした道具を通販サイトで探せるリンク（PR）。label=見出し、keyword=検索語、note=ひとこと
     gear: z.array(z.object({ label: z.string(), keyword: z.string(), note: z.string().optional(), icon: z.enum(['paddle', 'shoes', 'ball']).optional() })).max(4).default([]),
   }),
