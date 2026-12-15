@@ -17,7 +17,7 @@ const isNew = Date.now() - d.publishedAt.getTime() < 3 * 86400000;
 
 <article class={`pcard pcard-${variant}`} data-post-item data-category={d.category} data-search={searchText(post).toLowerCase()}>
   <a class="pcard-media" href={postUrl(post)} tabindex="-1" aria-hidden="true">
-    {cover ? <img src={cover.src} alt="" loading="lazy" /> : <span class="pcard-noimg">{cat.en}</span>}
+    {cover ? <img src={cover.src} alt="" loading={variant === 'overlay' ? 'eager' : 'lazy'} fetchpriority={variant === 'overlay' ? 'high' : undefined} /> : <span class="pcard-noimg">{cat.en}</span>}
   </a>
   <div class="pcard-body">
     <p class="pcard-kicker">
