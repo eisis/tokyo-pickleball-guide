@@ -5,6 +5,8 @@
 import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
 import EventCard from '../components/EventCard.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { ADS } from '../lib/monetize';
 import { getPosts, postUrl, ymd, POST_CATEGORIES, SERIES, START_GUIDE, categoryUrl, type Post } from '../lib/posts';
 import { getUpcomingEvents } from '../lib/events';
 import { getCourts, PREFECTURES, isPublic } from '../lib/courts';
@@ -132,6 +134,9 @@ const areas = (Object.keys(PREFECTURES) as (keyof typeof PREFECTURES)[])
         <div class="feature-grid">{features.map((p) => <PostCard post={p} />)}</div>
       </section>
     )}
+
+    <!-- 広告（ID が入るまでは何も出ない） -->
+    <AdSlot slot={ADS.homeSlot} />
 
     <!-- ⑤ 今週・イベント -->
     {upcoming.length > 0 && (
