@@ -1052,3 +1052,6 @@ body.theme-mag { background: #fff; }
 .detail-hero.image-placeholder img { width: 72px; height: 72px; }
 /* 探す：矢印はつけない */
 .section-bar a.tool::after { content: none; }
+/* カテゴリーバー：色の印はやめて白文字だけ。今いるカテゴリーの下線だけ、そのカテゴリーの色にする */
+.section-bar a.sec::before { content: none; }
+.section-bar a.sec { gap: 0; }
