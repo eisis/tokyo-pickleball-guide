@@ -9,7 +9,7 @@ const navCourts = await getCourts();
 const prefLinks = (Object.keys(PREFECTURES) as (keyof typeof PREFECTURES)[]).filter((p) => navCourts.some((c) => c.data.prefecture === p)).map((p) => ({ href: `/areas/${p}/`, ...PREFECTURES[p] }));
 import SnsLinks from '../components/SnsLinks.astro';
 import Analytics from '@vercel/analytics/astro';
-import { AFF } from '../lib/monetize';
+import { AFF, ADS } from '../lib/monetize';
 
 interface Props {
   title: string;
@@ -61,6 +61,8 @@ const siteLd = {
     {robots ? <meta name="robots" content={robots} /> : noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
     <link rel="sitemap" href="/sitemap.xml" />
+    {/* AdSense のサイト確認用（運営者 ID が入っているときだけ出す） */}
+    {ADS.client && <meta name="google-adsense-account" content={ADS.client} />}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
