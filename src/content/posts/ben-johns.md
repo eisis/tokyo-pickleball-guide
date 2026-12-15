@@ -3,6 +3,7 @@ title: 99大会に出て、99回の表彰台｜世界1位ベン・ジョンズ�
 description: 男子の世界ランキング1位、アメリカのベン・ジョンズ選手。プロを目指す兄の練習相手だったテニス少年が、17歳の家族旅行で出会ったピックルボールで頂点に立つまでの話と、コートの外の意外な素顔を紹介します。
 publishedAt: 2026-11-17
 category: news
+series: player-file
 tags: [プロ選手, 海外]
 cover: /images/posts/ben-johns.jpg
 coverAlt: 99大会に出て、99回の表彰台。ベン・ジョンズ

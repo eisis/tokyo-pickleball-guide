@@ -88,7 +88,7 @@ const siteLd = {
         {/* 画面幅960px以下では右の三本線ボタンで、このリンク群が縦に開く */}
         <div class="nav-links" id="nav-links">
           <a href="/blog/category/guide/" data-ja="はじめる" data-en="Start">はじめる</a>
-          <a href="/#courts" data-ja="コート" data-en="Courts">コート</a>
+          <a href="/courts/" data-ja="コート" data-en="Courts">コート</a>
           <div class="nav-drop">
             <a href="/#areas" aria-haspopup="true" data-ja="エリア ▾" data-en="Areas ▾">エリア ▾</a>
             <div class="nav-menu">
@@ -117,14 +117,14 @@ const siteLd = {
       <div class="footer-inner">
         <div>
           <p class="footer-name">{SITE.name}</p>
-          <p data-ja="東京近郊のピックルボールコートまとめ。ピックルボールプレイヤーのために定期的に更新しています。" data-en="Pickleball courts in and around Tokyo, updated regularly for players.">
-            東京近郊のピックルボールコートまとめ。ピックルボールプレイヤーのために定期的に更新しています。
+          <p data-ja="ピックルボールの総合マガジン。はじめ方からプロの話題、東京近郊のコート情報まで、定期的に更新しています。" data-en="A pickleball magazine from Tokyo: first steps, the pro scene, and courts around Tokyo.">
+            ピックルボールの総合マガジン。はじめ方からプロの話題、東京近郊のコート情報まで、定期的に更新しています。
           </p>
           <SnsLinks place="footer" />
         </div>
         <nav class="footer-nav" aria-label="フッター">
           <a href="/blog/category/guide/" data-ja="はじめる" data-en="Start">はじめる</a>
-          <a href="/#courts" data-ja="コート一覧" data-en="Courts">コート一覧</a>
+          <a href="/courts/" data-ja="コート一覧" data-en="Courts">コート一覧</a>
           {prefLinks.map((p) => <a href={p.href} data-ja={`${p.ja}のコート`} data-en={`Courts in ${p.en}`}>{p.ja}のコート</a>)}
           <a href="/this-week/" data-ja="今週どこで打てる？" data-en="This week">今週どこで打てる？</a>
           <a href="/events/" data-ja="イベント" data-en="Events">イベント</a>

@@ -3,6 +3,7 @@ title: シングルス・ダブルス・混合ダブルス、いま全部世界1
 description: シングルス・ダブルス・混合ダブルスの3種目で世界1位、アメリカのアンナ・リー・ウォーターズ選手。テニスが楽しくなかった少女が、ハリケーンの避難先で「やりたくない」と言いながら始めたピックルボールで、世界の頂点に立つまでの話です。
 publishedAt: 2026-10-31
 category: news
+series: player-file
 tags: [プロ選手, 海外, 初心者]
 cover: /images/posts/anna-leigh-waters.jpg
 coverAlt: いま、全部世界1位。アンナ・リー・ウォーターズ（19歳）

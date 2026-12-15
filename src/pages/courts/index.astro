@@ -1,0 +1,104 @@
+---
+// コートを探すページ：検索 → 絞り込み → 地図とコート一覧 → 自治体の施設
+// 以前はトップにあった内容。トップの検索窓からは ?q= / ?pref= / ?here=1 / ?env=indoor で条件を受け取る
+// コートは src/content/courts/ のファイルから自動で読み込まれる
+import Base from '../../layouts/Base.astro';
+import CourtMap from '../../components/CourtMap.astro';
+import CourtFilters from '../../components/CourtFilters.astro';
+import CourtCard from '../../components/CourtCard.astro';
+import PublicCourtList from '../../components/PublicCourtList.astro';
+import { getCourts, isPublic } from '../../lib/courts';
+
+const courts = await getCourts();
+// 写真付きのカード・地図・絞り込みは専用コートなど。公共施設は下の段に文字だけの一覧で出す
+const listed = courts.filter((c) => !isPublic(c));
+const publicCourts = courts.filter(isPublic);
+const indoor = listed.filter((c) => c.data.environment.includes('indoor')).length;
+const outdoor = listed.filter((c) => c.data.environment.includes('outdoor')).length;
+---
+
+<Base title="ピックルボールコートを探す｜東京・神奈川・千葉・埼玉" description="東京近郊（東京・神奈川・千葉・埼玉）のピックルボールコートを地図とエリア別一覧で比較。屋内・屋外、レンタルの有無で絞り込んで、そのまま予約できます。" en>
+  <section class="hero hero-sub">
+    <video class="hero-video" autoplay muted loop playsinline preload="metadata">
+      <source src="/pickleball-hero.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow" data-ja="東京・神奈川・千葉・埼玉" data-en="Tokyo · Kanagawa · Chiba · Saitama">東京・神奈川・千葉・埼玉</p>
+      <h1 data-ja="コートを探す" data-en="Find a court">コートを探す</h1>
+      <form class="hero-search" id="hero-search" role="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+        <input id="hero-q" type="search" list="court-places" autocomplete="off" placeholder="駅名・エリア（例：豊洲）" aria-label="駅名・エリアでコートを探す" />
+        <button type="submit" data-ja="探す" data-en="Search">探す</button>
+      </form>
+      <div class="hero-quick">
+        <button type="button" data-hero-set="here"><span aria-hidden="true">📍</span> <span data-ja="現在地から近い順" data-en="Near me">現在地から近い順</span></button>
+        <button type="button" data-hero-set="indoor"><span aria-hidden="true">☔</span> <span data-ja="雨でも打てる屋内" data-en="Indoor courts">雨でも打てる屋内</span></button>
+      </div>
+    </div>
+    <dl class="hero-stats">
+      <div><dt data-ja="掲載コート" data-en="Courts">掲載コート</dt><dd>{listed.length}</dd></div>
+      <div><dt data-ja="屋内" data-en="Indoor">屋内</dt><dd>{indoor}</dd></div>
+      <div><dt data-ja="屋外" data-en="Outdoor">屋外</dt><dd>{outdoor}</dd></div>
+      <div><dt data-ja="自治体の施設" data-en="Public centers">自治体の施設</dt><dd><a href="#public" style="color:inherit">{publicCourts.length}</a></dd></div>
+    </dl>
+  </section>
+
+  <section id="courts" class="finder-section">
+    <CourtFilters courts={listed} />
+    <div class="explore">
+      <div class="explore-list">
+        <div class="near-note" id="near-note" hidden></div>
+        <div class="cards">
+          {listed.map((court) => <CourtCard court={court} />)}
+        </div>
+        <div class="empty" id="court-empty" hidden>
+          <p data-ja="条件に合うコートが見つかりませんでした。" data-en="No courts match these filters.">条件に合うコートが見つかりませんでした。</p>
+          <button type="button" class="chip" data-reset data-ja="条件をリセット" data-en="Reset filters">条件をリセット</button>
+        </div>
+      </div>
+      <aside class="explore-map" aria-label="コートマップ">
+        <CourtMap courts={listed} />
+      </aside>
+    </div>
+  </section>
+
+  {publicCourts.length > 0 && (
+    <main class="container">
+      <section class="home-block" id="public">
+        <div class="block-head">
+          <div>
+            <p class="eyebrow">Public Facilities</p>
+            <h2 class="section-title" data-ja="自治体の体育館・スポーツセンター" data-en="Public sports centers">自治体の体育館・スポーツセンター</h2>
+          </div>
+        </div>
+        <p class="description" style="margin:-8px 0 16px" data-ja="自治体の施設でも、ピックルボールができる日があります。公式に案内が出ている施設だけを載せています。" data-en="Some public sports centers offer pickleball sessions. Only facilities with official announcements are listed.">自治体の施設でも、ピックルボールができる日があります。公式に案内が出ている施設だけを載せています。</p>
+        <PublicCourtList courts={publicCourts} />
+      </section>
+    </main>
+  )}
+
+  <script>
+    // 検索窓・クイックボタン → 絞り込みバーに条件を渡す
+    const send = (detail: object) => window.dispatchEvent(new CustomEvent('courts:set', { detail }));
+    const heroInput = document.getElementById('hero-q') as HTMLInputElement;
+    document.getElementById('hero-search')!.addEventListener('submit', (e) => {
+      e.preventDefault();
+      send({ q: heroInput.value });
+    });
+    document.querySelectorAll<HTMLButtonElement>('[data-hero-set]').forEach((b) =>
+      b.addEventListener('click', () => send(b.dataset.heroSet === 'here' ? { here: true } : { env: 'indoor' }))
+    );
+    const setPh = () => (heroInput.placeholder = document.documentElement.lang === 'en' ? 'Station or area (e.g. Toyosu)' : '駅名・エリア（例：豊洲）');
+    document.querySelectorAll('#jpBtn, #enBtn').forEach((b) => b.addEventListener('click', setPh));
+    setPh();
+    // トップなど他のページから来たときの条件（?q=豊洲 / ?pref=tokyo / ?here=1 / ?env=indoor）
+    const u = new URLSearchParams(location.search);
+    const init: Record<string, unknown> = {};
+    if (u.get('q')) { init.q = u.get('q'); heroInput.value = u.get('q')!; }
+    if (u.get('pref')) init.pref = u.get('pref');
+    if (u.get('env')) init.env = u.get('env');
+    if (u.get('here')) init.here = true;
+    if (Object.keys(init).length) setTimeout(() => send(init), 0);
+  </script>
+</Base>

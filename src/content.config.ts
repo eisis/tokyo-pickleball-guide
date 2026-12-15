@@ -77,6 +77,7 @@ const posts = defineCollection({
     coverFit: z.enum(['cover', 'contain']).default('cover'), // contain = 文字入りの画像など、切り取らずに全体を見せる
     banner: z.string().optional(), // 記事一覧・SNSのリンク表示で使う横長（16:9）の画像。なければ cover を使う
     featured: z.boolean().default(false),
+    series: z.enum(['player-file', 'gear-file']).optional(), // 連載名（src/lib/posts.ts の SERIES）。カードに連載名が出て、トップの「特集・連載」に並ぶ
     points: z.array(z.string()).max(4).default([]), // 記事の冒頭に出す「この記事のポイント」（3つがおすすめ）
     facts: z.array(z.object({ label: z.string(), value: z.string() })).default([]), // 冒頭に出す情報の表（コートレビューの料金・アクセスなど） // true にすると記事一覧の一番上に大きく出る
     author: z.string().default('Pickleball Tokyo 編集部'),

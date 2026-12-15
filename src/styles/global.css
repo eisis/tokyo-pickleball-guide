@@ -746,16 +746,44 @@ html[lang="en"] .hero h1 { font-family: var(--display); font-weight: 800; letter
   .gear-links { grid-column: 2; }
 }
 
-/* ---- トップの入口：始める・知る・探す ---- */
-.home-entry { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 1180px; margin: 22px auto 20px; padding: 0 20px; }
-.entry-card { display: flex; flex-direction: column; gap: 4px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(160deg, #fff 35%, var(--sand)); color: var(--ink); text-decoration: none; transition: transform .15s, border-color .15s; min-width: 0; }
-.entry-card:hover { transform: translateY(-3px); border-color: var(--teal); }
-.entry-en { font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); }
-.entry-card strong { font-size: 1.35rem; color: var(--navy); line-height: 1.2; }
-.entry-sub { font-size: .85rem; color: var(--ink-soft); }
+/* ---- トップ（総合メディアの表紙） ---- */
+.hero-cover { min-height: min(56vh, 520px); padding-bottom: 40px; }
+.hero-cover .hero-search { margin-top: 18px; }
+.hero-sub { min-height: min(52vh, 480px); }
+.mag { padding-top: 36px; }
+.mag-top { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 28px; align-items: start; padding-bottom: 32px; border-bottom: 1px solid var(--line); }
+.mag-label { font-family: var(--display); font-weight: 600; font-size: .75rem; letter-spacing: .22em; text-transform: uppercase; color: var(--teal); }
+.mag-latest-title { font-size: 1.3rem; font-weight: 900; color: var(--navy); margin: 2px 0 8px; }
+.news-list { list-style: none; margin: 0 0 14px; padding: 0; }
+.news-list li { border-bottom: 1px solid var(--line); }
+.news-list a { display: block; padding: 12px 0; text-decoration: none; color: var(--ink); }
+.news-list a:hover .news-title { color: var(--teal-dark); }
+.news-meta { display: flex; gap: 10px; align-items: center; font-size: .74rem; color: var(--ink-soft); margin-bottom: 4px; }
+.news-cat { font-weight: 800; color: var(--teal-dark); letter-spacing: .04em; }
+.news-title { display: block; font-weight: 700; line-height: 1.5; font-size: .95rem; overflow-wrap: anywhere; }
+.mag-section { border-bottom: 1px solid var(--line); padding-top: 36px; }
+.mag-desc { margin: -8px 0 18px; }
+.guide-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.guide-steps a { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; row-gap: 4px; height: 100%; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(160deg, #fff 40%, var(--sand)); color: var(--ink); text-decoration: none; transition: transform .15s, border-color .15s; }
+.guide-steps a:hover { transform: translateY(-3px); border-color: var(--teal); }
+.guide-no { grid-row: span 2; font-family: var(--display); font-weight: 800; font-size: 1.9rem; line-height: 1; color: var(--teal); }
+.guide-title { font-weight: 800; color: var(--navy); line-height: 1.45; }
+.guide-sub { font-size: .82rem; color: var(--ink-soft); line-height: 1.5; }
+.feature-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+#reviews .post-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pseries { display: inline-flex; align-items: center; white-space: nowrap; padding: 2px 10px; border-radius: 4px; background: var(--navy); color: #fff; font-family: var(--display); font-size: .7rem; font-weight: 800; letter-spacing: .12em; }
+a.area-tile { text-decoration: none; }
+@media (max-width: 960px) {
+  .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .guide-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .mag-top { grid-template-columns: 1fr; }
+  #reviews .post-grid { grid-template-columns: 1fr; }
+}
 @media (max-width: 560px) {
-  .home-entry { gap: 8px; padding: 0 12px; margin-top: 14px; }
-  .entry-card { padding: 12px 10px; border-radius: 12px; }
-  .entry-card strong { font-size: 1.1rem; }
-  .entry-sub { font-size: .72rem; line-height: 1.35; }
+  .guide-steps { grid-template-columns: 1fr; }
+  .guide-steps a { padding: 14px; }
+  .feature-grid { grid-template-columns: 1fr; }
+  .hero-cover { min-height: auto; padding-top: 48px; }
 }

@@ -1,7 +1,7 @@
 ---
 // 記事1件分のカード。記事一覧・トップ・関連記事で使い回す。
 // variant: feature=大きく1枚 / default=写真つき / compact=写真を小さく横に
-import { POST_CATEGORIES, postUrl, cardImageOf, ymd, readingMinutes, searchText, type Post } from '../lib/posts';
+import { POST_CATEGORIES, SERIES, postUrl, cardImageOf, ymd, readingMinutes, searchText, type Post } from '../lib/posts';
 
 interface Props {
   post: Post;
@@ -19,7 +19,7 @@ const cat = POST_CATEGORIES[d.category];
   </a>
   <div class="pcard-body">
     <p class="pcard-kicker">
-      <span class={`pcat pcat-${d.category}`}>{cat.ja}</span>
+      {d.series ? <span class="pseries">{SERIES[d.series].ja}</span> : <span class={`pcat pcat-${d.category}`}>{cat.ja}</span>}
       <time datetime={d.publishedAt.toISOString()}>{ymd(d.publishedAt)}</time>
     </p>
     <h3 class="pcard-title"><a href={postUrl(post)}>{d.title}</a></h3>

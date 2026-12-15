@@ -14,6 +14,15 @@ export const POST_CATEGORIES = {
 } as const;
 export type PostCategory = keyof typeof POST_CATEGORIES;
 
+// 連載（スポーツ誌の「〇〇PRESS」のように、記事の上に連載名を出す）。増やすときは content.config.ts の series にも足す
+export const SERIES = {
+  'player-file': { ja: 'PLAYER FILE', desc: '世界のトップ選手を1人ずつ深掘りする連載' },
+  'gear-file': { ja: 'GEAR FILE', desc: 'プロが使う道具を読み解く連載' },
+} as const;
+
+// トップの「はじめる」に並べる順番（記事のファイル名）。ここにない「はじめる」の記事は後ろに新しい順で続く
+export const START_GUIDE = ['beginner-friendly', 'start-with-friends', 'what-to-wear', 'pickleball-rules-beginner', 'doubles-scoring', 'dink-strategy'];
+
 /** 公開中の記事を新しい順で返す */
 export async function getPosts(): Promise<Post[]> {
   return (await getCollection('posts', (p) => !p.data.draft)).sort(

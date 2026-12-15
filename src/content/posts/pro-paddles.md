@@ -3,6 +3,7 @@ title: 世界のトップは、何で打っている？｜男女トップ10の�
 description: PPAツアーの世界ランキング上位10人、男女あわせて20人が試合で使っているパドルをまとめました。一番メダルを取っているブランド、男子1位ベン・ジョンズのパドルの中身も紹介します。
 publishedAt: 2026-11-25
 category: news
+series: gear-file
 tags: [プロ選手, 海外, パドル]
 cover: /images/posts/pro-paddles.jpg
 coverAlt: 世界のトップは、何で打っている？ TOP PLAYERS' PADDLES 2026
