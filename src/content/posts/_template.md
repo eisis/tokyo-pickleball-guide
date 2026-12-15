@@ -39,6 +39,13 @@ facts:
   - { label: "レンタル", value: "パドル・ボールあり" }
   - { label: "最寄り駅", value: "〇〇駅から徒歩〇分" }
 
+# 連載のときだけ書く（player-file = 選手の連載 / gear-file = 道具の連載）。カードに連載名が出る
+# series: player-file
+
+# 出典・参考（記事の一番下に並ぶ）。大会公式・選手本人・メーカー発表などの一次情報を優先。きっかけにした海外記事もここに入れる
+sources:
+  - { title: "情報源の名前（例：PPA Tour 公式 大会結果）", url: "https://example.com/" }
+
 # true にすると記事一覧の一番上に大きく出る（目玉記事を1本だけ）
 featured: false
 
