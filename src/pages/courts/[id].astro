@@ -102,7 +102,7 @@ const pageTitle = `${d.area.ja} ピックルボール｜${d.name}の料金・予
     {d.image ? (
       <img class="detail-hero" src={d.image} alt={d.name} />
     ) : d.category !== 'public' && (
-      <div class="detail-hero image-placeholder" aria-hidden="true">🏓</div>
+      <div class="detail-hero image-placeholder" aria-hidden="true"><img src="/logo-mark.png" alt="" width="44" height="44" /></div>
     )}
 
     <p class="description" style="margin-top:20px" data-ja={d.description.ja} data-en={d.description.en}>{d.description.ja}</p>
@@ -123,7 +123,7 @@ const pageTitle = `${d.area.ja} ピックルボール｜${d.name}の料金・予
 
     {!closed && <a class="button" href={d.booking.url} target="_blank" rel="noopener" data-track="booking" data-track-from="詳細ページ" data-court-id={court.id} data-court-name={d.name} data-ja={bookLabel} data-en={d.booking.label === "info" ? "Official site →" : "Book on the official site →"}>{bookLabel}</a>}
     {d.availabilityUrl && <a class="button secondary" href={d.availabilityUrl} target="_blank" rel="noopener" data-track="availability" data-track-from="詳細ページ" data-court-id={court.id} data-court-name={d.name} data-ja="空き状況を見る" data-en="Availability">空き状況を見る</a>}
-    <a class="map-button" href={mapUrl(court)} target="_blank" rel="noopener" data-track="map" data-track-from="詳細ページ" data-court-id={court.id} data-court-name={d.name}>📍 Google Map</a>
+    <a class="map-button" href={mapUrl(court)} target="_blank" rel="noopener" data-track="map" data-track-from="詳細ページ" data-court-id={court.id} data-court-name={d.name}>Google マップで開く</a>
 
     <p class="en-only-note-inline" data-lang-only="en" hidden>The details below are in Japanese.</p>
     <div class="prose"><Content /></div>

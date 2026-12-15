@@ -29,7 +29,7 @@ const courts = defineCollection({
     beginner: z.boolean().optional(), // 公共施設：初めての人向けの枠（体験会・初心者クラス・ルール説明あり）があると公式に書かれている
     usage: z.array(z.enum(['dropin', 'group'])).min(1).optional(), // 公共施設の使い方：dropin=個人開放（1人でも行ける）/ group=団体で施設を予約
     description: ja_en, // カードに出る短い紹介文
-    image: z.string().optional(), // public/images/courts/ の画像。なければ🏓を表示
+    image: z.string().optional(), // public/images/courts/ の画像。なければロゴを表示
     imageSource: z.string().url().optional(), // 画像の取得元（自動取得したとき書き込まれる）
     officialUrl: z.string().url().optional(), // 施設の公式サイト（画像の自動取得に使う）
     imageUrl: z.string().url().optional(), // コートが写っている写真のURL（あればシェア用画像より優先して取得）

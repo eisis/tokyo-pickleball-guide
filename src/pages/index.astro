@@ -96,7 +96,7 @@ const areas = (Object.keys(PREFECTURES) as (keyof typeof PREFECTURES)[])
   {series.length >= 2 && (
     <section class="mag-band" aria-label="連載">
       <div class="mag-band-inner">
-        <header class="mag-head mag-head-dark"><h2 data-ja="連載" data-en="Series">連載</h2><span class="mag-head-en">Series</span><a href={categoryUrl('news')} data-ja="特集をすべて見る →" data-en="All features →">特集をすべて見る →</a></header>
+        <header class="mag-head mag-head-dark"><h2 data-ja="連載" data-en="Series">連載</h2><span class="mag-head-en">Series</span><a href="/blog/series/" data-ja="連載をすべて見る →" data-en="All series →">連載をすべて見る →</a></header>
         <p class="mag-band-lead">{Object.values(SERIES).map((s) => <span><b>{s.ja}</b>{s.desc}</span>)}</p>
         <div class={series.length === 4 ? 'mag-grid4' : 'mag-grid3'}>{series.map((p) => <PostCard post={p} />)}</div>
       </div>
@@ -109,7 +109,7 @@ const areas = (Object.keys(PREFECTURES) as (keyof typeof PREFECTURES)[])
     <!-- ⑤ イベント -->
     {upcoming.length > 0 && (
       <section class="mag-section" id="events">
-        <header class="mag-head"><h2 data-ja="近日のイベント" data-en="Upcoming events">近日のイベント</h2><span class="mag-head-en">Events</span><a href="/this-week/" data-ja="今週どこで打てる？ →" data-en="This week →">今週どこで打てる？ →</a></header>
+        <header class="mag-head"><h2 data-ja="近日のイベント" data-en="Upcoming events">近日のイベント</h2><span class="mag-head-en">Events</span><a href="/this-week/" data-ja="今週のスケジュール →" data-en="This week →">今週のスケジュール →</a></header>
         <div class="event-list">{upcoming.map((e) => <EventCard event={e} />)}</div>
         <p class="meta" style="margin-top:12px"><a href="/events/">イベント一覧</a>　／　<a href="/events/submit/">イベントを掲載する</a></p>
       </section>

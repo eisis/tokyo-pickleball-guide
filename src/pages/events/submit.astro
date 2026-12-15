@@ -28,7 +28,7 @@ const badge = (f) => (f.required ? '<span class="req">必須</span>' : '<span cl
     <header class="owners-hero">
       <p class="contact-eyebrow">For Organizers</p>
       <h1>練習会・体験会・大会を、<br class="sp" />主催者の方が直接載せられます</h1>
-      <p class="contact-lead">「今週どこで打てるか」を探している人に、あなたのイベントを届けます。いま {upcoming} 件のイベントを掲載中です。</p>
+      <p class="contact-lead">今週プレーできる場所を探している人に、あなたのイベントを届けます。いま {upcoming} 件のイベントを掲載中です。</p>
       <ul class="owners-points">
         <li><b>申込は主催者のページへ</b><span>参加の申し込みは、主催者のページ（LINE・フォーム・予約サイトなど）へそのまま案内します。</span></li>
         <li><b>2回目からは即時公開</b><span>初回だけ内容を確認します。承認後は、同じメールアドレスで申し込むと、届いたメールのボタンを押すだけですぐに公開されます。</span></li>
@@ -143,7 +143,7 @@ const badge = (f) => (f.required ? '<span class="req">必須</span>' : '<span cl
               <p class="event-when" id="pvWhen"></p>
             </div>
           </article>
-          <p class="meta owners-preview-note" id="pvSummary">ひとこと紹介は、イベントのページと「今週どこで打てる？」に出ます。</p>
+          <p class="meta owners-preview-note" id="pvSummary">ひとこと紹介は、イベントのページと「今週のスケジュール」に出ます。</p>
         </aside>
       </div>
 
@@ -159,7 +159,7 @@ const badge = (f) => (f.required ? '<span class="req">必須</span>' : '<span cl
       </section>
 
       <section class="contact-panel contact-done owners-narrow" id="step4" hidden>
-        <div class="contact-ball" aria-hidden="true">🏓</div>
+        <div class="contact-ball" aria-hidden="true"><img src="/logo-mark.png" alt="" width="44" height="44" /></div>
         <h2 id="doneTitle">お申し込みを受け付けました</h2>
         <p id="doneText"></p>
         <div class="contact-receipt" id="receipt"></div>
@@ -277,7 +277,7 @@ const badge = (f) => (f.required ? '<span class="req">必須</span>' : '<span cl
       else { if (time) when.push(time); if (v.dates.length > 1) when.push(`ほか${v.dates.length - 1}日`); }
       if (v.price) when.push(v.price);
       $('#pvWhen').innerHTML = when.map((x) => `<span>${esc(x)}</span>`).join('');
-      $('#pvSummary').textContent = v.summary || 'ひとこと紹介は、イベントのページと「今週どこで打てる？」に出ます。';
+      $('#pvSummary').textContent = v.summary || 'ひとこと紹介は、イベントのページと「今週のスケジュール」に出ます。';
     }
 
     // ---------- 下書き ----------

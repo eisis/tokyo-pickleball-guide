@@ -1032,3 +1032,21 @@ body.theme-mag { background: #fff; }
   .section-bar a.tool { order: -2; margin: 7px 6px 7px 0; padding: 5px 11px; font-size: .78rem; }
   .section-bar-gap { order: -1; margin: 0 6px 0 0; }
 }
+
+/* ================= カテゴリーバー 改訂：誌面らしく端正に ================= */
+.section-bar a.sec-series { font-family: inherit; letter-spacing: normal; font-size: .86rem; }
+/* 探す：塗りや黄色の囲みをやめ、細い線で区切った端正なリンクに */
+.section-bar a.tool { margin: 0; padding: 12px 14px 11px; border: 0; border-left: 1px solid rgba(255, 255, 255, .18); border-radius: 0; color: #fff; font-size: .84rem; letter-spacing: .02em; }
+.section-bar a.tool:last-child { margin-right: 0; border-right: 1px solid rgba(255, 255, 255, .18); }
+.section-bar a.tool::after { content: '→'; margin-left: 2px; color: var(--ball); font-family: var(--display); transition: transform .2s; }
+.section-bar a.tool:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+.section-bar a.tool:hover::after { transform: translateX(3px); }
+.section-bar a.tool.on { background: rgba(255, 255, 255, .1); color: #fff; border-bottom: 3px solid var(--ball); padding-bottom: 8px; }
+@media (max-width: 760px) {
+  .section-bar a.tool { margin: 0; padding: 11px 11px 10px; font-size: .8rem; border-right: 0; }
+  .section-bar a.tool:first-child { border-left: 0; }
+  .section-bar-gap { border-left: 1px solid rgba(255,255,255,.18); height: 44px; margin: 0 4px 0 0; }
+}
+/* 写真がないときのロゴ */
+.image-placeholder img, .contact-ball img { width: 44px; height: 44px; opacity: .55; display: block; }
+.detail-hero.image-placeholder img { width: 72px; height: 72px; }

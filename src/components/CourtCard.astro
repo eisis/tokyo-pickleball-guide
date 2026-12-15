@@ -30,7 +30,7 @@ const searchText = [d.name, d.area.ja, d.area.en, PREFECTURES[d.prefecture].ja, 
     {d.image ? (
       <img class="facility-image" src={d.image} alt="" loading="lazy" />
     ) : (
-      <div class="facility-image image-placeholder">🏓</div>
+      <div class="facility-image image-placeholder"><img src="/logo-mark.png" alt="" width="44" height="44" /></div>
     )}
     <span class="card-badges">
       {isNew(court) && <span class="badge-new">NEW</span>}

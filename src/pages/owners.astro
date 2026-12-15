@@ -179,7 +179,7 @@ const attrs = (f) => ({
           <p class="owners-preview-title">一覧での見え方</p>
           <article class="card" id="pv">
             <div class="card-media">
-              <div class="facility-image image-placeholder" id="pvImg" data-src="">🏓</div>
+              <div class="facility-image image-placeholder" id="pvImg" data-src=""><img src="/logo-mark.png" alt="" width="44" height="44" /></div>
               <span class="card-badges"><span class="badge-new" id="pvNew" hidden>NEW</span><span class="badge-owner" id="pvOwner" hidden>運営者掲載</span></span>
             </div>
             <div class="card-body">
@@ -212,7 +212,7 @@ const attrs = (f) => ({
 
       <!-- 完了 -->
       <section class="contact-panel contact-done owners-narrow" id="step4" hidden>
-        <div class="contact-ball" aria-hidden="true">🏓</div>
+        <div class="contact-ball" aria-hidden="true"><img src="/logo-mark.png" alt="" width="44" height="44" /></div>
         <h2 id="doneTitle">お申し込みを受け付けました</h2>
         <p id="doneText"></p>
         <div class="contact-receipt" id="receipt"></div>
@@ -354,7 +354,7 @@ const attrs = (f) => ({
       const src = state.photos[0]?.url || (court && court.image) || '';
       const box = $('#pvImg');
       if (box.dataset.src === src) return;
-      box.outerHTML = src ? `<img class="facility-image" id="pvImg" data-src="${esc(src)}" src="${esc(src)}" alt="" />` : '<div class="facility-image image-placeholder" id="pvImg" data-src="">🏓</div>';
+      box.outerHTML = src ? `<img class="facility-image" id="pvImg" data-src="${esc(src)}" src="${esc(src)}" alt="" />` : '<div class="facility-image image-placeholder" id="pvImg" data-src=""><img src="/logo-mark.png" alt="" width="44" height="44" /></div>';
     }
 
     // ---------- 写真（端末で縮めてから送る） ----------

@@ -1,5 +1,5 @@
 ---
-// 「今週どこで打てる？」：今日から7日間に開催されるイベントを、日ごとに並べる
+// 「今週のスケジュール」：今日から7日間に開催されるイベントを、日ごとに並べる
 // ・ビルド時は先の開催日をすべて出しておき、見た人の今日（日本時間）でスクリプトが7日分に振り分ける
 //   （サイトを更新しなくても、毎日正しい「今週」になる）
 // ・同じ日の中は Pickleball Tokyo 主催 → 開始時刻の順
@@ -32,15 +32,15 @@ const prefs = (Object.keys(PREFECTURES) as (keyof typeof PREFECTURES)[]).filter(
 ---
 
 <Base
-  title="今週どこで打てる？東京近郊のピックルボール練習会・体験会"
+  title="今週のスケジュール｜東京近郊のピックルボール練習会・体験会・大会"
   description="今日から1週間のうちに東京・神奈川・千葉・埼玉で参加できるピックルボールの練習会・体験会・レッスン・大会を、日ごとにまとめました。初心者OK・予約不要でも絞り込めます。"
   en
 >
   <header class="blog-head">
     <div class="blog-head-inner">
-      <nav class="crumbs" aria-label="パンくず"><a href="/" data-ja="トップ" data-en="Home">トップ</a><span aria-hidden="true">›</span><a href="/events/" data-ja="イベント" data-en="Events">イベント</a><span aria-hidden="true">›</span><span data-ja="今週どこで打てる？" data-en="This week">今週どこで打てる？</span></nav>
+      <nav class="crumbs" aria-label="パンくず"><a href="/" data-ja="トップ" data-en="Home">トップ</a><span aria-hidden="true">›</span><a href="/events/" data-ja="イベント" data-en="Events">イベント</a><span aria-hidden="true">›</span><span data-ja="今週のスケジュール" data-en="This week">今週のスケジュール</span></nav>
       <p class="eyebrow">This Week</p>
-      <h1 class="blog-title" data-ja="今週どこで打てる？" data-en="Where to play this week">今週どこで打てる？</h1>
+      <h1 class="blog-title" data-ja="今週のスケジュール" data-en="This week">今週のスケジュール</h1>
       <p class="blog-lead" id="tw-range">今日から7日間に参加できる練習会・体験会・レッスン・大会です。コートを借りなくても、ひとりで行っても打てる場所が見つかります。</p>
     </div>
   </header>
