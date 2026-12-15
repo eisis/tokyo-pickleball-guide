@@ -1050,3 +1050,5 @@ body.theme-mag { background: #fff; }
 /* 写真がないときのロゴ */
 .image-placeholder img, .contact-ball img { width: 44px; height: 44px; opacity: .55; display: block; }
 .detail-hero.image-placeholder img { width: 72px; height: 72px; }
+/* 探す：矢印はつけない */
+.section-bar a.tool::after { content: none; }
