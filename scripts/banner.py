@@ -23,7 +23,7 @@ CAT = {
 }
 SERIES = {'player-file': 'PLAYER FILE', 'gear-file': 'GEAR FILE'}
 PARSER = budoux.load_default_japanese_parser()
-TW = 700  # 見出しの枠の幅
+TW = 780  # 見出しの枠の幅（右の画像の枠 640px に重ならない）
 
 
 def front(path):
@@ -72,17 +72,28 @@ def html(pid, fm):
     phrases = PARSER.parse(fm['title'].split('｜')[0])
     lines = '<div class="l auto">' + '<wbr>'.join(esc(x) for x in phrases) + '</div>'
   sub = spec.get('sub') if 'sub' in spec else (fm['title'].split('｜')[1] if '｜' in fm['title'] else '')
-  if spec.get('image'):
-    pos = spec.get('pos', 'center')
-    credit = f'<span class="credit">{esc(spec["credit"])}</span>' if spec.get('credit') else ''
-    visual = f'<div class="photo" style="background-image:url({data_uri(spec["image"], spec.get("crop"))});background-position:{pos}">{credit}</div>'
+  # 画像はその記事の表紙（cover）。表紙がない記事だけ banners.json の image
+  img = fm.get('cover') or spec.get('image')
+  if img:
+    w, h = Image.open(os.path.join(PUB, img.lstrip('/'))).size
+    # 文字入りの表紙（coverFit: contain）・縦長の写真は、切り抜かずに全体を見せる
+    if fm.get('coverFit') == 'contain' or w / h <= 1.05:
+      # 縦長・正方形（Instagramの表紙など）：全体をそのまま額に入れて見せる
+      visual = f'<div class="panel"><img class="whole" src="{data_uri(img)}"></div>'
+    else:
+      # 横長の写真：右の枠いっぱいに（上下左右の一部が枠の外に出るだけで、上に何も重ねない）
+      visual = f'<div class="panel"><div class="fill" style="background-image:url({data_uri(img)})"></div></div>'
   else:
-    visual = f'<div class="motif">{motif(color, sum(map(ord, pid)))}</div>'
+    # 画像のない記事：絵は使わず、カテゴリーの英字で見せる
+    en = {'guide': 'START', 'news': 'NEWS', 'event': 'EVENT', 'review': 'REVIEW', 'roundup': 'GUIDE'}.get(fm.get('category'), 'NEWS')
+    visual = f'<div class="panel type"><span style="color:{color}">{en}</span></div>'
   return f'''<html><head><meta charset="utf-8"><style>
 *{{box-sizing:border-box;margin:0}}
 .b{{width:{W}px;height:{H}px;background:{BG};position:relative;overflow:hidden;font-family:'Noto Sans CJK JP',sans-serif;color:#fff}}
-.photo{{position:absolute;right:0;top:0;width:700px;height:100%;background-size:cover;background-position:center}}
-.photo::after{{content:'';position:absolute;inset:0;background:linear-gradient(90deg,{BG} 0%,rgba(12,28,33,.75) 18%,rgba(12,28,33,.15) 50%,rgba(12,28,33,0) 70%)}}
+.panel{{position:absolute;right:0;top:0;width:640px;height:100%;background:#13292f;display:flex;align-items:center;justify-content:center;overflow:hidden}}
+.panel .whole{{max-width:580px;max-height:780px;border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.35);display:block}}
+.panel .fill{{position:absolute;inset:0;background-size:cover;background-position:center}}
+.panel.type span{{font-family:'Noto Sans',sans-serif;font-weight:900;font-size:150px;letter-spacing:-.02em;writing-mode:vertical-rl;transform:rotate(180deg);opacity:.9}}
 .credit{{position:absolute;right:20px;bottom:16px;z-index:2;font-size:18px;color:rgba(255,255,255,.75);text-shadow:0 1px 6px rgba(0,0,0,.5)}}
 .motif{{position:absolute;right:0;top:0;width:760px;height:100%}}
 .txt{{position:absolute;left:96px;top:0;bottom:0;width:{TW}px;display:flex;flex-direction:column;justify-content:center;z-index:2}}
