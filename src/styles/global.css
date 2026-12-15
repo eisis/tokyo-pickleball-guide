@@ -965,3 +965,43 @@ body.theme-mag { background: #fff; }
 .theme-mag .blog-feature .pcard-feature .pcard-title { font-size: clamp(1.3rem, 2.4vw, 1.8rem); }
 @media (max-width: 760px) { .theme-mag .blog-feature .pcard-feature .pcard-body { padding: 12px 0 0; } }
 .theme-mag .blog-head { background: #fff; border-bottom: 4px solid var(--ink); }
+
+/* ================= 記事ページ：誌面風の組み（body.theme-mag） ================= */
+/* 見出しまわり：カテゴリー色の札、黒の大見出し、太いリード */
+.theme-mag .article { padding-top: 34px; }
+.theme-mag .article-head { gap: 14px; }
+.theme-mag .article-head > .pcat { align-self: flex-start; background: none; padding: 0; border-radius: 0; font-size: .8rem; font-weight: 800; letter-spacing: .04em; display: inline-flex; align-items: center; gap: 7px; text-decoration: none; }
+.theme-mag .article-head > .pcat::before { content: ''; width: 9px; height: 9px; border-radius: 2px; background: currentColor; }
+.theme-mag .article-title { color: var(--ink); font-size: clamp(1.75rem, 4.6vw, 2.75rem); line-height: 1.32; letter-spacing: -.01em; }
+.theme-mag .article-lead { position: relative; padding-left: 18px; font-size: clamp(1.05rem, 2vw, 1.18rem); font-weight: 700; line-height: 1.9; color: var(--ink); }
+.theme-mag .article-lead::before { content: ''; position: absolute; left: 0; top: .35em; bottom: .35em; width: 4px; border-radius: 2px; background: var(--ball); }
+.theme-mag .article-meta { padding-top: 12px; border-top: 1px solid #e5e7eb; font-family: var(--display); letter-spacing: .02em; }
+.theme-mag .article-meta time { color: var(--ink); font-weight: 700; }
+/* 表紙の写真は大きく */
+.theme-mag .article-cover { max-width: 1100px; margin-top: 30px; }
+.theme-mag .article-cover img { border-radius: 4px; }
+/* この記事のポイント：誌面の囲み */
+.theme-mag .points { background: #fff; border: 0; border-top: 4px solid var(--ink); border-bottom: 1px solid #e5e7eb; border-radius: 0; padding: 16px 2px 18px; }
+.theme-mag .facts-box { border-radius: 0; border: 0; border-top: 4px solid var(--ink); border-bottom: 1px solid #e5e7eb; background: #fff; padding: 16px 2px 18px; }
+.theme-mag .points-label { font-family: var(--display); letter-spacing: .14em; }
+/* 目次 */
+.theme-mag .toc details { border-radius: 4px; border-color: #e5e7eb; background: #fafaf7; }
+.theme-mag .toc summary { color: var(--ink); }
+/* 本文：書き出しを大きく、見出しは大きな番号と黒の罫線 */
+.theme-mag .article-body .prose > p:first-of-type { font-size: 1.14rem; line-height: 2; }
+.theme-mag .article-body .prose h2 { color: var(--ink); border-bottom: 0; border-top: 3px solid var(--ink); padding: .7em 0 0; margin-top: 3.2em; }
+.theme-mag .article-body .prose h2::before { font-size: 2.6rem; line-height: 1; letter-spacing: -.02em; color: var(--ball); -webkit-text-stroke: 1.5px var(--ink); margin-bottom: 8px; }
+.theme-mag .article-body .prose h2::after { display: none; }
+.theme-mag .article-body .prose h3 { color: var(--ink); border-left-color: var(--ball); border-left-width: 5px; }
+/* 引用：誌面のプルクオート */
+.theme-mag .article-body .prose blockquote:not(.callout) { position: relative; margin: 2.2em 0; padding: 22px 8px 18px 58px; background: none; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); border-radius: 0; font-size: 1.14rem; font-weight: 700; line-height: 1.85; }
+.theme-mag .article-body .prose blockquote:not(.callout)::before { content: '“'; position: absolute; left: 4px; top: 4px; font-family: Georgia, serif; font-size: 4.2rem; line-height: 1; color: var(--teal); }
+.theme-mag .article-body .prose blockquote:not(.callout) p:last-child { margin-bottom: 0; }
+/* 写真と説明 */
+.theme-mag .article-body .prose img { border-radius: 4px; }
+.theme-mag .article-body .prose figcaption { font-size: .8rem; color: var(--ink-soft); }
+/* 囲み（POINT・TIPなど）は角を控えめに */
+.theme-mag .callout { border-radius: 6px; }
+/* 記事の下：関連記事の見出し */
+.theme-mag .article-section .section-title { color: var(--ink); padding-top: 12px; border-top: 4px solid var(--ink); }
+.theme-mag .article-sources { border-radius: 4px; border-color: #e5e7eb; }
