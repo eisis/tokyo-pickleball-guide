@@ -26,16 +26,19 @@ const jst = new Date(Date.now() + 9 * 3600 * 1000);
 const issueDate = `${jst.getUTCFullYear()}.${String(jst.getUTCMonth() + 1).padStart(2, '0')}.${String(jst.getUTCDate()).padStart(2, '0')} ${['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'][jst.getUTCDay()]}`;
 // カテゴリーのバー（題字の下）。今いるページを目立たせる
 const path = Astro.url.pathname;
+// 読む（記事のカテゴリー・連載）。色は記事のラベルと同じ（global.css の --c-*）
 const SECTIONS = [
-  { href: '/', ja: 'トップ', en: 'Top', on: path === '/' },
-  { href: '/blog/category/guide/', ja: 'はじめる', en: 'Start', on: path.startsWith('/blog/category/guide') },
-  { href: '/blog/category/news/', ja: 'ニュース・特集', en: 'News', on: path.startsWith('/blog/category/news') },
-  { href: '/blog/category/event/', ja: '大会・イベント', en: 'Tournaments', on: path.startsWith('/blog/category/event') },
-  { href: '/blog/category/review/', ja: 'コートレビュー', en: 'Reviews', on: path.startsWith('/blog/category/review') },
-  { href: '/courts/', ja: 'コートを探す', en: 'Courts', on: path.startsWith('/courts') || path.startsWith('/areas') || path.startsWith('/spots') },
-  { href: '/this-week/', ja: '今週どこで打てる？', en: 'This week', on: path.startsWith('/this-week') },
-  { href: '/events/', ja: 'イベント', en: 'Events', on: path.startsWith('/events') },
-  { href: '/blog/', ja: 'すべての記事', en: 'All stories', on: path === '/blog/' },
+  { href: '/blog/category/guide/', ja: 'はじめる', en: 'Start', c: 'guide', on: path.startsWith('/blog/category/guide') },
+  { href: '/blog/category/news/', ja: 'ニュース', en: 'News', c: 'news', on: path.startsWith('/blog/category/news') },
+  { href: '/blog/series/player-file/', ja: 'PLAYER FILE', en: 'PLAYER FILE', c: 'series', on: path.startsWith('/blog/series/player-file') },
+  { href: '/blog/series/gear-file/', ja: 'GEAR FILE', en: 'GEAR FILE', c: 'series', on: path.startsWith('/blog/series/gear-file') },
+  { href: '/blog/category/event/', ja: '大会', en: 'Tournaments', c: 'event', on: path.startsWith('/blog/category/event') },
+  { href: '/blog/category/review/', ja: 'コートレビュー', en: 'Court reviews', c: 'review', on: path.startsWith('/blog/category/review') },
+];
+// 探す（道具）。右端にボタンとして分けて置く
+const TOOLS = [
+  { href: '/courts/', ja: 'コートを探す', en: 'Find a court', icon: '📍', on: path.startsWith('/courts') || path.startsWith('/areas') || path.startsWith('/spots') },
+  { href: '/this-week/', ja: '今週どこで打てる？', en: 'This week', icon: '🗓', on: path.startsWith('/this-week') || path.startsWith('/events') },
 ];
 // SNS で共有したときの画像。ページごとの画像がなければサイト共通のカード画像（public/og-default.png）を使う
 const ogImage = new URL(image || '/og-default.png?v=2', Astro.site).href;
@@ -130,7 +133,9 @@ const siteLd = {
     </header>
     <nav class="section-bar" aria-label="カテゴリー">
       <div class="section-bar-inner">
-        {SECTIONS.map((s) => <a href={s.href} class={s.on ? 'on' : undefined} aria-current={s.on ? 'page' : undefined} data-ja={s.ja} data-en={s.en}>{s.ja}</a>)}
+        {SECTIONS.map((s) => <a href={s.href} class:list={['sec', `sec-${s.c}`, { on: s.on }]} aria-current={s.on ? 'page' : undefined}><span data-ja={s.ja} data-en={s.en}>{s.ja}</span></a>)}
+        <span class="section-bar-gap" aria-hidden="true"></span>
+        {TOOLS.map((t) => <a href={t.href} class:list={['tool', { on: t.on }]} aria-current={t.on ? 'page' : undefined}><span aria-hidden="true">{t.icon}</span><span data-ja={t.ja} data-en={t.en}>{t.ja}</span></a>)}
       </div>
     </nav>
 

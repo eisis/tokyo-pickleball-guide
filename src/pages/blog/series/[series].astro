@@ -1,0 +1,23 @@
+---
+// 連載ごとの記事一覧（例: /blog/series/player-file/）。連載は src/lib/posts.ts の SERIES で管理
+import Base from '../../../layouts/Base.astro';
+import BlogArchive from '../../../components/BlogArchive.astro';
+import { getPosts, SERIES } from '../../../lib/posts';
+
+type SeriesId = keyof typeof SERIES;
+// 記事が1本以上ある連載だけページを作る
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return (Object.keys(SERIES) as SeriesId[])
+    .filter((s) => posts.some((p) => p.data.series === s))
+    .map((series) => ({ params: { series } }));
+}
+const series = Astro.params.series as SeriesId;
+const all = await getPosts();
+const posts = all.filter((p) => p.data.series === series);
+const s = SERIES[series];
+---
+
+<Base title={`${s.ja}｜${s.desc}`} description={`${s.desc}。Pickleball Tokyo の連載「${s.ja}」の記事一覧。`} mag>
+  <BlogArchive posts={posts} allPosts={all} eyebrow="Series" title={s.ja} lead={`${s.desc}。`} />
+</Base>

@@ -1005,3 +1005,30 @@ body.theme-mag { background: #fff; }
 /* 記事の下：関連記事の見出し */
 .theme-mag .article-section .section-title { color: var(--ink); padding-top: 12px; border-top: 4px solid var(--ink); }
 .theme-mag .article-sources { border-radius: 4px; border-color: #e5e7eb; }
+
+/* ================= カテゴリーバー：読む（色の印）＋ 探す（ボタン） ================= */
+:root { --c-series: var(--ball); }
+.section-bar-inner { align-items: center; gap: 0; }
+.section-bar a.sec { display: inline-flex; align-items: center; gap: 7px; padding: 12px 13px 11px; }
+.section-bar a.sec::before { content: ''; width: 7px; height: 7px; border-radius: 2px; background: var(--sec-c, #fff); opacity: .9; }
+.section-bar a.sec-guide { --sec-c: #3dd3c0; }
+.section-bar a.sec-news { --sec-c: #ff8a6e; }
+.section-bar a.sec-series { --sec-c: var(--ball); font-family: var(--display); letter-spacing: .04em; font-size: .82rem; }
+.section-bar a.sec-event { --sec-c: #ab97ff; }
+.section-bar a.sec-review { --sec-c: #f5b847; }
+.section-bar a.sec:hover { color: #fff; background: rgba(255, 255, 255, .06); }
+.section-bar a.sec.on { color: #fff; border-bottom-color: var(--sec-c); }
+.section-bar-gap { flex: 1 0 18px; }
+.section-bar a.tool { display: inline-flex; align-items: center; gap: 6px; margin: 7px 0 7px 8px; padding: 6px 14px; border: 1.5px solid var(--ball); border-radius: 999px; color: var(--ball); font-size: .82rem; }
+.section-bar a.tool:hover { background: var(--ball); color: var(--ball-ink); }
+.section-bar a.tool.on { background: var(--ball); color: var(--ball-ink); border-bottom-color: var(--ball); }
+.section-bar a.tool:last-child { margin-right: 4px; }
+@media (max-width: 760px) {
+  .section-bar-gap { flex: 0 0 6px; border-left: 1px solid rgba(255,255,255,.2); height: 22px; margin-left: 6px; }
+  .section-bar a.sec { padding: 11px 10px 10px; font-size: .82rem; }
+}
+/* スマホ：「探す」ボタンを先頭に（横スクロールの奥に隠れないように） */
+@media (max-width: 760px) {
+  .section-bar a.tool { order: -2; margin: 7px 6px 7px 0; padding: 5px 11px; font-size: .78rem; }
+  .section-bar-gap { order: -1; margin: 0 6px 0 0; }
+}
