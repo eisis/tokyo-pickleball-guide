@@ -13,6 +13,6 @@ const all = await getPosts();
 const posts = all.filter((p) => p.data.tags.includes(tag));
 ---
 
-<Base title={`#${tag} の記事`} description={`「${tag}」に関するピックルボールの記事一覧。東京近郊のコート情報サイト Pickleball Tokyo。`}>
+<Base title={`#${tag} の記事`} description={`「${tag}」に関するピックルボールの記事一覧。東京近郊のコート情報サイト Pickleball Tokyo。`} mag>
   <BlogArchive posts={posts} allPosts={all} eyebrow="Tag" title={`#${tag}`} lead={`「${tag}」に関する記事をまとめています。`} activeTag={tag} />
 </Base>

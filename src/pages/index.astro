@@ -1,13 +1,13 @@
 ---
-// トップページ（総合メディアの表紙）
-// ①表紙（動画の帯＋検索）→ ②特集と新着 → ③はじめる → ④特集・連載 → ⑤今週・イベント → ⑥コートを探す → ⑦コートレビュー → ⑧運営者へ
+// トップページ（総合マガジンの表紙）
+// ①特集（写真の上に見出し：大1＋小2）→ ②新着 → ③はじめる → ④連載（紺の帯）→ ⑤イベント → ⑥コートを探す（動画の帯）→ ⑦コートレビュー → ⑧運営者へ
 // 記事の足りないコーナーは自動で出ない。コートの地図と一覧は /courts/ にある
 import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
 import EventCard from '../components/EventCard.astro';
 import AdSlot from '../components/AdSlot.astro';
 import { ADS } from '../lib/monetize';
-import { getPosts, postUrl, ymd, POST_CATEGORIES, SERIES, START_GUIDE, categoryUrl, type Post } from '../lib/posts';
+import { getPosts, postUrl, SERIES, START_GUIDE, categoryUrl, type Post } from '../lib/posts';
 import { getUpcomingEvents } from '../lib/events';
 import { getCourts, PREFECTURES, isPublic } from '../lib/courts';
 import { SITE } from '../lib/site';
@@ -21,92 +21,54 @@ const take = (list: Post[], n: number) => {
   return out;
 };
 
-// ② 特集（featured があればそれ、なければ最新）＋ 新着の一覧
-const cover = posts.find((p) => p.data.featured) ?? posts[0];
-if (cover) used.add(cover.id);
-const latest = posts.filter((p) => p !== cover).slice(0, 6);
-
+// ① 特集：featured があれば先頭、残りは新しい順で3本
+const top = take([...posts.filter((p) => p.data.featured), ...posts], 3);
+// ② 新着
+const latest = take(posts, 8);
 // ③ はじめる（START_GUIDE の順 → 残りは新しい順）
 const guides = posts.filter((p) => p.data.category === 'guide');
 const startGuide = [
   ...START_GUIDE.map((id) => guides.find((p) => p.id === id)).filter((p): p is Post => !!p),
   ...guides.filter((p) => !START_GUIDE.includes(p.id)),
 ].slice(0, 6);
-
-// ④ 特集・連載（連載を先に、続いてニュース・特集）
-const features = take([...posts.filter((p) => p.data.series), ...posts.filter((p) => p.data.category === 'news' && !p.data.series)], 4);
-
+// ④ 連載（表紙・新着に出たものも、連載の棚には並べる）
+const series = posts.filter((p) => p.data.series).slice(0, 4);
 // ⑦ コートレビュー・まとめ
-const reviews = take(posts.filter((p) => p.data.category === 'review' || p.data.category === 'roundup'), 3);
-
+// 表紙の大きな特集と同じ記事は除く（新着と重なるのはよい）
+const reviews = posts.filter((p) => (p.data.category === 'review' || p.data.category === 'roundup') && p.id !== top[0]?.id).slice(0, 3);
 // ⑤ イベント
 const upcoming = (await getUpcomingEvents()).slice(0, 4);
-
 // ⑥ エリア（コートを掲載している都道府県だけ）
 const areas = (Object.keys(PREFECTURES) as (keyof typeof PREFECTURES)[])
   .filter((p) => courts.some((c) => c.data.prefecture === p))
-  .map((p) => {
-    const list = courts.filter((c) => c.data.prefecture === p && !isPublic(c));
-    return { id: p, ...PREFECTURES[p], count: courts.filter((c) => c.data.prefecture === p).length, spots: [...new Set(list.map((c) => c.data.area.ja))].slice(0, 4) };
-  });
+  .map((p) => ({ id: p, ...PREFECTURES[p], count: courts.filter((c) => c.data.prefecture === p).length }));
 ---
 
-<Base title="ピックルボールの総合マガジン｜はじめ方・プロ・コート情報" description={SITE.description} en>
-  <!-- ① 表紙 -->
-  <section class="hero hero-cover">
-    <video class="hero-video" autoplay muted loop playsinline preload="metadata">
-      <source src="/pickleball-hero.mp4" type="video/mp4" />
-    </video>
-    <div class="hero-overlay"></div>
-    <div class="hero-content">
-      <p class="hero-eyebrow">Pickleball Magazine from Tokyo</p>
-      <h1 data-ja="始めよう、<br>ピックルボールを。" data-en="Start playing<br>pickleball." set:html="始めよう、<br>ピックルボールを。" />
-      <p class="hero-lead" data-ja="はじめ方から、世界のプロの話、東京近郊のコート探しまで。" data-en="From first steps to the pro tour and courts around Tokyo.">はじめ方から、世界のプロの話、東京近郊のコート探しまで。</p>
-      <form class="hero-search" action="/courts/" method="get" role="search">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-        <input name="q" type="search" autocomplete="off" placeholder="駅名・エリアでコートを探す（例：豊洲）" aria-label="駅名・エリアでコートを探す" />
-        <button type="submit" data-ja="探す" data-en="Search">探す</button>
-      </form>
-    </div>
-  </section>
+<Base title="ピックルボールの総合マガジン｜はじめ方・プロ・コート情報" description={SITE.description} en mag>
+  <main class="mag-page">
+    <h1 class="visually-hidden">Pickleball Tokyo｜東京発のピックルボール・マガジン</h1>
 
-  <main class="container mag">
-    <!-- ② 特集と新着 -->
-    {cover && (
-      <section class="mag-top" aria-label="特集と新着">
-        <div class="mag-cover"><PostCard post={cover} variant="feature" /></div>
-        <div class="mag-latest">
-          <p class="mag-label">Latest</p>
-          <h2 class="mag-latest-title" data-ja="新着" data-en="Latest">新着</h2>
-          <ol class="news-list">
-            {latest.map((p) => (
-              <li>
-                <a href={postUrl(p)}>
-                  <span class="news-meta">
-                    <time datetime={p.data.publishedAt.toISOString()}>{ymd(p.data.publishedAt)}</time>
-                    <span class="news-cat">{p.data.series ? SERIES[p.data.series].ja : POST_CATEGORIES[p.data.category].ja}</span>
-                  </span>
-                  <span class="news-title">{p.data.title}</span>
-                </a>
-              </li>
-            ))}
-          </ol>
-          <a class="more-link" href="/blog/" data-ja="マガジンをすべて見る →" data-en="All stories →">マガジンをすべて見る →</a>
-        </div>
+    <!-- ① 特集 -->
+    {top.length > 0 && (
+      <section class="mag-hero" aria-label="特集">
+        <div class="mag-hero-main"><PostCard post={top[0]} variant="overlay" /></div>
+        {top.length > 1 && <div class="mag-hero-side">{top.slice(1).map((p) => <PostCard post={p} variant="overlay" />)}</div>}
+      </section>
+    )}
+
+    <!-- ② 新着 -->
+    {latest.length > 0 && (
+      <section class="mag-section">
+        <header class="mag-head"><h2 data-ja="新着" data-en="Latest">新着</h2><span class="mag-head-en">Latest</span><a href="/blog/" data-ja="すべての記事 →" data-en="All stories →">すべての記事 →</a></header>
+        <div class="mag-grid4">{latest.map((p) => <PostCard post={p} variant="compact" />)}</div>
       </section>
     )}
 
     <!-- ③ はじめる -->
     {startGuide.length >= 3 && (
-      <section class="home-block mag-section" id="start">
-        <div class="block-head">
-          <div>
-            <p class="eyebrow">Start Here</p>
-            <h2 class="section-title" data-ja="はじめる" data-en="Start here">はじめる</h2>
-          </div>
-          <a class="more-link" href={categoryUrl('guide')} data-ja="ガイドをすべて見る →" data-en="All guides →">ガイドをすべて見る →</a>
-        </div>
-        <p class="description mag-desc" data-ja="はじめての人が、この順番で読めば迷わない。ルールから道具、最初の一歩まで。" data-en="Read in this order and you will be ready to play: rules, gear and your first game.">はじめての人が、この順番で読めば迷わない。ルールから道具、最初の一歩まで。</p>
+      <section class="mag-section" id="start">
+        <header class="mag-head"><h2 data-ja="はじめる" data-en="Start here">はじめる</h2><span class="mag-head-en">Start Here</span><a href={categoryUrl('guide')} data-ja="ガイドをすべて見る →" data-en="All guides →">ガイドをすべて見る →</a></header>
+        <p class="mag-lead" data-ja="はじめての人が、この順番で読めば迷わない。ルールから道具、最初の一歩まで。" data-en="Read in this order and you will be ready to play.">はじめての人が、この順番で読めば迷わない。ルールから道具、最初の一歩まで。</p>
         <ol class="guide-steps">
           {startGuide.map((p, i) => (
             <li>
@@ -120,76 +82,65 @@ const areas = (Object.keys(PREFECTURES) as (keyof typeof PREFECTURES)[])
         </ol>
       </section>
     )}
+  </main>
 
-    <!-- ④ 特集・連載 -->
-    {features.length >= 2 && (
-      <section class="home-block mag-section" id="features">
-        <div class="block-head">
-          <div>
-            <p class="eyebrow">Features</p>
-            <h2 class="section-title" data-ja="特集・連載" data-en="Features">特集・連載</h2>
-          </div>
-          <a class="more-link" href={categoryUrl('news')} data-ja="特集をすべて見る →" data-en="All features →">特集をすべて見る →</a>
-        </div>
-        <div class="feature-grid">{features.map((p) => <PostCard post={p} />)}</div>
-      </section>
-    )}
+  <!-- ④ 連載（紺の帯） -->
+  {series.length >= 2 && (
+    <section class="mag-band" aria-label="連載">
+      <div class="mag-band-inner">
+        <header class="mag-head mag-head-dark"><h2 data-ja="連載" data-en="Series">連載</h2><span class="mag-head-en">Series</span><a href={categoryUrl('news')} data-ja="特集をすべて見る →" data-en="All features →">特集をすべて見る →</a></header>
+        <p class="mag-band-lead">{Object.values(SERIES).map((s) => <span><b>{s.ja}</b>{s.desc}</span>)}</p>
+        <div class={series.length === 4 ? 'mag-grid4' : 'mag-grid3'}>{series.map((p) => <PostCard post={p} />)}</div>
+      </div>
+    </section>
+  )}
 
-    <!-- 広告（ID が入るまでは何も出ない） -->
+  <main class="mag-page">
     <AdSlot slot={ADS.homeSlot} />
 
-    <!-- ⑤ 今週・イベント -->
+    <!-- ⑤ イベント -->
     {upcoming.length > 0 && (
-      <section class="home-block mag-section" id="events">
-        <div class="block-head">
-          <div>
-            <p class="eyebrow">Events</p>
-            <h2 class="section-title" data-ja="近日のイベント" data-en="Upcoming Events">近日のイベント</h2>
-          </div>
-          <a class="more-link" href="/this-week/" data-ja="今週どこで打てる？ →" data-en="This week →">今週どこで打てる？ →</a>
-        </div>
+      <section class="mag-section" id="events">
+        <header class="mag-head"><h2 data-ja="近日のイベント" data-en="Upcoming events">近日のイベント</h2><span class="mag-head-en">Events</span><a href="/this-week/" data-ja="今週どこで打てる？ →" data-en="This week →">今週どこで打てる？ →</a></header>
         <div class="event-list">{upcoming.map((e) => <EventCard event={e} />)}</div>
         <p class="meta" style="margin-top:12px"><a href="/events/">イベント一覧</a>　／　<a href="/events/submit/">イベントを掲載する</a></p>
       </section>
     )}
+  </main>
 
-    <!-- ⑥ コートを探す -->
-    <section class="home-block mag-section" id="areas">
-      <div class="block-head">
-        <div>
-          <p class="eyebrow">Find a Court</p>
-          <h2 class="section-title" data-ja="コートを探す" data-en="Find a court">コートを探す</h2>
-        </div>
-        <a class="more-link" href="/courts/" data-ja="地図で探す →" data-en="Open the map →">地図で探す →</a>
-      </div>
-      <div class="area-grid">
+  <!-- ⑥ コートを探す（動画の帯） -->
+  <section class="court-band" id="areas" aria-label="コートを探す">
+    <video class="hero-video" autoplay muted loop playsinline preload="metadata"><source src="/pickleball-hero.mp4" type="video/mp4" /></video>
+    <div class="hero-overlay"></div>
+    <div class="court-band-inner">
+      <p class="court-band-en">Find a Court</p>
+      <h2 data-ja="始めよう、ピックルボールを。" data-en="Start playing pickleball.">始めよう、ピックルボールを。</h2>
+      <p class="court-band-lead" data-ja="東京近郊のコートを、地図とエリアから。" data-en="Courts around Tokyo, by map and area.">東京近郊のコートを、地図とエリアから。</p>
+      <form class="hero-search" action="/courts/" method="get" role="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+        <input name="q" type="search" autocomplete="off" placeholder="駅名・エリア（例：豊洲）" aria-label="駅名・エリアでコートを探す" />
+        <button type="submit" data-ja="探す" data-en="Search">探す</button>
+      </form>
+      <div class="court-band-areas">
         {areas.map((a) => (
-          <a class={`area-tile area-${a.id}`} href={`/areas/${a.id}/`}>
-            <span class="area-en">{a.en}</span>
-            <span class="area-ja">{a.ja}</span>
-            <span class="area-count">{a.count}<small data-ja="か所" data-en="places">か所</small></span>
-            <span class="area-spots">{a.spots.join('・')}</span>
-          </a>
+          <a href={`/areas/${a.id}/`}><b data-ja={a.ja} data-en={a.en}>{a.ja}</b><span>{a.count}</span></a>
         ))}
+        <a class="court-band-map" href="/courts/" data-ja="地図で探す →" data-en="Open the map →">地図で探す →</a>
       </div>
-    </section>
+    </div>
+  </section>
 
+  <main class="mag-page">
     <!-- ⑦ コートレビュー -->
     {reviews.length > 0 && (
-      <section class="home-block mag-section" id="reviews">
-        <div class="block-head">
-          <div>
-            <p class="eyebrow">Court Reviews</p>
-            <h2 class="section-title" data-ja="行ってきた" data-en="Court reviews">行ってきた</h2>
-          </div>
-          <a class="more-link" href={categoryUrl('review')} data-ja="レビューをすべて見る →" data-en="All reviews →">レビューをすべて見る →</a>
-        </div>
-        <div class="post-grid">{reviews.map((p) => <PostCard post={p} />)}</div>
+      <section class="mag-section" id="reviews">
+        <header class="mag-head"><h2 data-ja="行ってきた" data-en="Court reviews">行ってきた</h2><span class="mag-head-en">Court Reviews</span><a href={categoryUrl('review')} data-ja="レビューをすべて見る →" data-en="All reviews →">レビューをすべて見る →</a></header>
+        <div class="mag-grid3">{reviews.map((p) => <PostCard post={p} />)}</div>
       </section>
     )}
 
     <!-- ⑧ コート運営者へ -->
-    <section class="home-block">
+    <section class="mag-section">
       <div class="owner-band">
         <div class="owner-band-text">
           <p class="eyebrow">For Court Owners</p>

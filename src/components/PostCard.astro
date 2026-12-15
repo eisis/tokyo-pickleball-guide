@@ -1,16 +1,18 @@
 ---
 // 記事1件分のカード。記事一覧・トップ・関連記事で使い回す。
-// variant: feature=大きく1枚 / default=写真つき / compact=写真を小さく横に
+// variant: feature=大きく1枚 / default=写真つき / compact=写真を小さく横に / overlay=写真の上に見出し（トップの特集）
 import { POST_CATEGORIES, SERIES, postUrl, cardImageOf, ymd, readingMinutes, searchText, type Post } from '../lib/posts';
 
 interface Props {
   post: Post;
-  variant?: 'feature' | 'default' | 'compact';
+  variant?: 'feature' | 'default' | 'compact' | 'overlay';
 }
 const { post, variant = 'default' } = Astro.props;
 const d = post.data;
 const cover = await cardImageOf(post); // 横長（16:9）の画像
 const cat = POST_CATEGORIES[d.category];
+// 公開から3日以内は NEW（毎朝の再ビルドで外れる）
+const isNew = Date.now() - d.publishedAt.getTime() < 3 * 86400000;
 ---
 
 <article class={`pcard pcard-${variant}`} data-post-item data-category={d.category} data-search={searchText(post).toLowerCase()}>
@@ -19,11 +21,12 @@ const cat = POST_CATEGORIES[d.category];
   </a>
   <div class="pcard-body">
     <p class="pcard-kicker">
+      {isNew && <span class="pnew">NEW</span>}
       {d.series ? <span class="pseries">{SERIES[d.series].ja}</span> : <span class={`pcat pcat-${d.category}`}>{cat.ja}</span>}
       <time datetime={d.publishedAt.toISOString()}>{ymd(d.publishedAt)}</time>
     </p>
     <h3 class="pcard-title"><a href={postUrl(post)}>{d.title}</a></h3>
-    {variant !== 'compact' && <p class="pcard-desc">{d.description}</p>}
+    {(variant === 'feature' || variant === 'default') && <p class="pcard-desc">{d.description}</p>}
     <p class="pcard-meta">{readingMinutes(post)}分で読めます</p>
   </div>
 </article>

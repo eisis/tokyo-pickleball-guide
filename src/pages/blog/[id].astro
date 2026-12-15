@@ -76,7 +76,7 @@ const jsonLd = {
 };
 ---
 
-<Base title={d.title} description={d.description} image={shareImage}>
+<Base title={d.title} description={d.description} image={shareImage} mag>
   <script slot="head" type="application/ld+json" set:html={ldJson(jsonLd)} />
 
   <article class="article">
