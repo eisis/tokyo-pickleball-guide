@@ -67,7 +67,7 @@ const jsonLd = {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'トップ', item: SITE.url + '/' },
-        { '@type': 'ListItem', position: 2, name: '記事', item: SITE.url + '/blog/' },
+        { '@type': 'ListItem', position: 2, name: 'マガジン', item: SITE.url + '/blog/' },
         { '@type': 'ListItem', position: 3, name: cat.ja, item: SITE.url + categoryUrl(d.category) },
         { '@type': 'ListItem', position: 4, name: d.title, item: url },
       ],
@@ -83,7 +83,7 @@ const jsonLd = {
     <header class="article-head">
       <nav class="crumbs" aria-label="パンくず">
         <a href="/">トップ</a><span aria-hidden="true">›</span>
-        <a href="/blog/">記事</a><span aria-hidden="true">›</span>
+        <a href="/blog/">マガジン</a><span aria-hidden="true">›</span>
         <a href={categoryUrl(d.category)}>{cat.ja}</a>
       </nav>
       <a class={`pcat pcat-${d.category}`} href={categoryUrl(d.category)}>{cat.ja}</a>

@@ -1,17 +1,13 @@
 // コートに関する共通の決まりごと。表示名・並び順・リンクの作り方はここだけで管理する。
-// 都道府県を増やすときは PREFECTURES に1行足し、content.config.ts の prefecture にも追加する。
+// 都道府県は全国47を api/_lib/prefectures.js で管理（サイトの一覧には掲載があるところだけ出る）。
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { PREFECTURES as ALL_PREFECTURES } from '../../api/_lib/prefectures.js';
 
 export type Court = CollectionEntry<'courts'>;
 export type Environment = 'indoor' | 'outdoor';
 
-// 並び順もこの順番になる
-export const PREFECTURES = {
-  tokyo: { ja: '東京', full: '東京都', en: 'Tokyo' },
-  kanagawa: { ja: '神奈川', full: '神奈川県', en: 'Kanagawa' },
-  saitama: { ja: '埼玉', full: '埼玉県', en: 'Saitama' },
-  chiba: { ja: '千葉', full: '千葉県', en: 'Chiba' },
-} as const;
+// 並び順もこの順番になる（北から）
+export const PREFECTURES = ALL_PREFECTURES;
 
 // 施設の種類（専用コート以外はカードに小さく表示）
 export const CATEGORIES = {

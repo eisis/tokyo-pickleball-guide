@@ -20,10 +20,13 @@ const publicCourts = courts.filter(isPublic);
 // 数字はすべて「一覧・地図に出るコート」で数える（下の絞り込みの件数と合わせる）。公共施設は別に数える
 const indoor = listed.filter((c) => c.data.environment.includes('indoor')).length;
 const outdoor = listed.filter((c) => c.data.environment.includes('outdoor')).length;
-const areas = (Object.keys(PREFECTURES) as (keyof typeof PREFECTURES)[]).map((p) => {
-  const list = listed.filter((c) => c.data.prefecture === p);
-  return { id: p, ...PREFECTURES[p], count: list.length, spots: [...new Set(list.map((c) => c.data.area.ja))] };
-});
+// エリアのタイルは、コート（公共施設を含む）を掲載している都道府県だけ出す
+const areas = (Object.keys(PREFECTURES) as (keyof typeof PREFECTURES)[])
+  .filter((p) => courts.some((c) => c.data.prefecture === p))
+  .map((p) => {
+    const list = listed.filter((c) => c.data.prefecture === p);
+    return { id: p, ...PREFECTURES[p], count: list.length, spots: [...new Set(list.map((c) => c.data.area.ja))] };
+  });
 const allPosts = await getPosts();
 const top = allPosts.find((p) => p.data.featured) ?? allPosts[0];
 const posts = top ? [top, ...allPosts.filter((p) => p !== top).slice(0, 3)] : [];
@@ -58,6 +61,25 @@ const upcoming = (await getUpcomingEvents()).slice(0, 4);
       <div><dt data-ja="自治体の施設" data-en="Public centers">自治体の施設</dt><dd><a href="#public" style="color:inherit">{publicCourts.length}</a></dd></div>
     </dl>
   </section>
+
+  <!-- 入口：始める・知る・探す（総合メディアとしての3つの柱） -->
+  <nav class="home-entry" aria-label="目的から選ぶ">
+    <a class="entry-card" href="/blog/category/guide/" data-track="home_entry" data-track-from="はじめる">
+      <span class="entry-en">Start</span>
+      <strong data-ja="始める" data-en="Start">始める</strong>
+      <span class="entry-sub" data-ja="ルール・道具・最初の一歩" data-en="Rules, gear, first steps">ルール・道具・最初の一歩</span>
+    </a>
+    <a class="entry-card" href="/blog/" data-track="home_entry" data-track-from="マガジン">
+      <span class="entry-en">Read</span>
+      <strong data-ja="知る" data-en="Read">知る</strong>
+      <span class="entry-sub" data-ja="プロ・ギア・海外の動き" data-en="Pros, gear, global scene">プロ・ギア・海外の動き</span>
+    </a>
+    <a class="entry-card" href="#courts" data-track="home_entry" data-track-from="探す">
+      <span class="entry-en">Play</span>
+      <strong data-ja="探す" data-en="Play">探す</strong>
+      <span class="entry-sub" data-ja="コートとイベント" data-en="Courts and events">コートとイベント</span>
+    </a>
+  </nav>
 
   <section id="courts" class="finder-section">
     <CourtFilters courts={listed} />
@@ -148,10 +170,10 @@ const upcoming = (await getUpcomingEvents()).slice(0, 4);
       <section class="home-block" id="posts">
         <div class="block-head">
           <div>
-            <p class="eyebrow">Journal</p>
-            <h2 class="section-title" data-ja="新着記事" data-en="Latest Articles">新着記事</h2>
+            <p class="eyebrow">Magazine</p>
+            <h2 class="section-title" data-ja="マガジン" data-en="Magazine">マガジン</h2>
           </div>
-          <a class="more-link" href="/blog/" data-ja="記事一覧 →" data-en="All articles →">記事一覧 →</a>
+          <a class="more-link" href="/blog/" data-ja="もっと読む →" data-en="More stories →">もっと読む →</a>
         </div>
         <div class="post-grid">
           {posts.map((p, i) => <PostCard post={p} variant={i === 0 ? 'feature' : 'compact'} />)}

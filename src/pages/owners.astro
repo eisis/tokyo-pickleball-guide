@@ -339,7 +339,7 @@ const attrs = (f) => ({
     function renderPreview(v) {
       $('#pvName').textContent = v.name || '施設名';
       $('#pvArea').textContent = v.areaJa || 'エリア';
-      $('#pvPref').textContent = v.prefecture ? (DATA.prefLabel[v.prefecture] || '').replace(/[都県]$/, '') : '都道府県';
+      $('#pvPref').textContent = v.prefecture ? (DATA.prefLabel[v.prefecture] || '').replace(/[都府県]$/, '') : '都道府県';
       $('#pvDesc').textContent = v.descriptionJa || 'ひとこと紹介がここに入ります。';
       const tags = (v.environment || []).map((e) => `<span class="tag ${e}">${e === 'indoor' ? '屋内' : '屋外'}</span>`);
       if (v.category && v.category !== 'dedicated') tags.push(`<span class="tag category">${{ fitness: 'ジム・スクール', public: '公共施設', circle: 'サークル' }[v.category]}</span>`);

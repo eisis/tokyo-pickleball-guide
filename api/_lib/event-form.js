@@ -25,12 +25,9 @@ export const ENTRY_OPTIONS = [
   { v: 'walkin', label: '予約不要（当日参加OK）' },
 ];
 
-export const PREFECTURE_OPTIONS = [
-  { v: 'tokyo', label: '東京都' },
-  { v: 'kanagawa', label: '神奈川県' },
-  { v: 'chiba', label: '千葉県' },
-  { v: 'saitama', label: '埼玉県' },
-];
+// 全国47都道府県（首都圏が先頭）。一覧は api/_lib/prefectures.js
+import { PREFECTURE_SELECT } from './prefectures.js';
+export const PREFECTURE_OPTIONS = PREFECTURE_SELECT;
 
 // 申請者の立場。主催者本人か代理なら、承認後は「承認済みの主催者」として次回から即時公開になる
 export const ROLE_OPTIONS = [

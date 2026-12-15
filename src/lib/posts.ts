@@ -6,10 +6,10 @@ export type Post = CollectionEntry<'posts'>;
 
 // 並び順もこの順番になる
 export const POST_CATEGORIES = {
+  guide: { ja: 'はじめる', en: 'Start Here', desc: 'ルールや道具選び、どこで打てるかまで。これからピックルボールを始める人のためのガイド。' },
+  news: { ja: 'ニュース・特集', en: 'News & Features', desc: 'プロ選手、ギア、海外の動き、新しいコートのオープンなど、ピックルボールの今がわかる読みもの。' },
   review: { ja: 'コートレビュー', en: 'Court Reviews', desc: '実際に打ちに行ったコートの体験レビュー。景色、混み具合、レンタル、予約のコツまで。' },
-  guide: { ja: 'はじめ方・ルール', en: 'Guides', desc: 'ルールや道具選び、上達のコツなど、これから始める人のためのガイド。' },
   roundup: { ja: 'まとめ', en: 'Roundups', desc: 'エリアやテーマごとに、コートを比べて選べるまとめ記事。' },
-  news: { ja: 'ニュース', en: 'News', desc: '新しいコートのオープンなど、東京近郊のピックルボールの話題。' },
   event: { ja: '大会・イベント', en: 'Events', desc: '大会や体験会の情報と、参加してきたレポート。' },
 } as const;
 export type PostCategory = keyof typeof POST_CATEGORIES;

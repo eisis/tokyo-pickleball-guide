@@ -5,13 +5,9 @@
 // ・項目を足すとき：ここに1行足す → court-markdown.js の toCourtData / fromCourtData に対応を足す
 // ============================================================
 
-export const PREFECTURE_OPTIONS = [
-  { v: 'tokyo', label: '東京都' },
-  { v: 'kanagawa', label: '神奈川県' },
-  { v: 'chiba', label: '千葉県' },
-  { v: 'saitama', label: '埼玉県' },
-  { v: 'other', label: 'それ以外の地域' }, // 掲載エリア外：台帳に記録だけして、エリア拡大時に連絡する
-];
+// 全国47都道府県（首都圏が先頭）。一覧は api/_lib/prefectures.js
+import { PREFECTURE_SELECT } from './prefectures.js';
+export const PREFECTURE_OPTIONS = PREFECTURE_SELECT;
 
 export const CATEGORY_OPTIONS = [
   { v: 'dedicated', label: 'ピックルボール専用コート' },
@@ -88,7 +84,7 @@ export const SECTIONS = [
       { name: 'environment', label: '屋内 / 屋外', type: 'checkbox', required: true, options: ENVIRONMENT_OPTIONS, help: '両方ある場合は両方を選んでください。' },
       { name: 'courts', label: 'ピックルボールのコート面数', type: 'number', required: false, min: 1, max: 99 },
       { name: 'prefecture', label: '都道府県', type: 'select', required: true, options: PREFECTURE_OPTIONS,
-        help: '現在は東京・神奈川・千葉・埼玉のコートを掲載しています。それ以外の地域は、掲載エリアを広げるときにご連絡します。' },
+        help: '全国のコートを受け付けています。' },
       { name: 'areaJa', label: 'エリア表示', type: 'text', required: true, maxLength: 20, placeholder: '新橋',
         help: '一覧カードに出る地名です。駅名や地域名がおすすめです。' },
       { name: 'areaEn', label: 'エリア表示（英語）', type: 'text', required: false, maxLength: 30, placeholder: 'Shimbashi' },

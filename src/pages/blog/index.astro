@@ -7,12 +7,12 @@ import { getPosts } from '../../lib/posts';
 const posts = await getPosts();
 ---
 
-<Base title="記事" description="東京近郊のピックルボール情報。コートの体験レビュー、はじめ方やルールのガイド、新しいコートのニュースなど。">
+<Base title="マガジン" description="ピックルボールの総合マガジン。はじめ方やルールのガイド、プロ選手やギアの特集、海外の動き、コートの体験レビューまで。">
   <BlogArchive
     posts={posts}
     allPosts={posts}
-    eyebrow="Journal"
-    title="記事"
-    lead="実際にコートへ行って書いたレビューや、これから始める人のためのガイド、新しいコートのニュースを届けています。"
+    eyebrow="Magazine"
+    title="マガジン"
+    lead="これから始める人のためのガイド、プロ選手やギア、海外の動きの特集、実際にコートへ行って書いたレビューを届けています。"
   />
 </Base>

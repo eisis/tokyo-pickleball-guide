@@ -67,7 +67,7 @@ button { font: inherit; }
 .nav-links { display: flex; gap: inherit; align-items: center; }
 .menu-btn { display: none; }
 /* スマホ・小さめのタブレット：リンクは三本線ボタンの中にまとめ、縦に並べて開く（ヘッダーには ロゴ・言語・ボタン だけ） */
-@media (max-width: 860px) {
+@media (max-width: 960px) {
   .menu-btn { display: grid; place-items: center; width: 40px; height: 40px; margin-right: -6px; border: 0; background: transparent; cursor: pointer; }
   .menu-btn span, .menu-btn span::before, .menu-btn span::after { display: block; width: 20px; height: 2px; border-radius: 2px; background: var(--navy); transition: transform .2s, background .2s; }
   .menu-btn span { position: relative; }
@@ -744,4 +744,18 @@ html[lang="en"] .hero h1 { font-family: var(--display); font-weight: 800; letter
 @media (max-width: 560px) {
   .gear-list li { display: grid; grid-template-columns: 44px 1fr; column-gap: 12px; row-gap: 10px; }
   .gear-links { grid-column: 2; }
+}
+
+/* ---- トップの入口：始める・知る・探す ---- */
+.home-entry { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 1180px; margin: 22px auto 20px; padding: 0 20px; }
+.entry-card { display: flex; flex-direction: column; gap: 4px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(160deg, #fff 35%, var(--sand)); color: var(--ink); text-decoration: none; transition: transform .15s, border-color .15s; min-width: 0; }
+.entry-card:hover { transform: translateY(-3px); border-color: var(--teal); }
+.entry-en { font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); }
+.entry-card strong { font-size: 1.35rem; color: var(--navy); line-height: 1.2; }
+.entry-sub { font-size: .85rem; color: var(--ink-soft); }
+@media (max-width: 560px) {
+  .home-entry { gap: 8px; padding: 0 12px; margin-top: 14px; }
+  .entry-card { padding: 12px 10px; border-radius: 12px; }
+  .entry-card strong { font-size: 1.1rem; }
+  .entry-sub { font-size: .72rem; line-height: 1.35; }
 }
