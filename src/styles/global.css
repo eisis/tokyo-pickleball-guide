@@ -1055,3 +1055,5 @@ body.theme-mag { background: #fff; }
 /* カテゴリーバー：色の印はやめて白文字だけ。今いるカテゴリーの下線だけ、そのカテゴリーの色にする */
 .section-bar a.sec::before { content: none; }
 .section-bar a.sec { gap: 0; }
+/* マウスを乗せたときも、そのカテゴリーの色の下線を出す */
+.section-bar a.sec:hover { border-bottom-color: var(--sec-c); }
