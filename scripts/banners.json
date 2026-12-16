@@ -101,13 +101,8 @@
   ],
   "sub": "MLP Asia 2026、6チームが参戦",
   "thumb": {
-   "src": "/images/posts/sansan-ikebukuro-indoor.jpg",
-   "box": [
-    0,
-    560,
-    1210,
-    1240
-   ]
+   "src": "/images/posts/mlp-asia-2026.jpg",
+   "fit": "whole"
   }
  },
  "golf-to-pickleball": {

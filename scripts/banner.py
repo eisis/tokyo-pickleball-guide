@@ -165,9 +165,18 @@ while(over()&&s>40){{s-=4;h.querySelectorAll('.l').forEach(x=>x.style.fontSize=s
 </script></body></html>'''
 
 
-def photo_thumb(src, box, out):
-  """文字の入っていない写真・絵の範囲を 16:9 に切り出す（上に何も重ねない）"""
+def photo_thumb(src, box, out, fit=None):
+  """文字の入っていない写真・絵の範囲を 16:9 に切り出す（上に何も重ねない）。
+  fit='whole' のときは切り抜かず、画像全体を中央に置き、左右を画像の地の色でのばす（自作の表紙をそのまま使うとき）"""
   im = Image.open(os.path.join(PUB, src.lstrip('/'))).convert('RGB')
+  if fit == 'whole':
+    bg = im.getpixel((8, im.height // 2))
+    k = TH_ / im.height
+    im2 = im.resize((round(im.width * k), TH_), Image.LANCZOS)
+    canvas = Image.new('RGB', (TW_, TH_), bg)
+    canvas.paste(im2, ((TW_ - im2.width) // 2, 0))
+    canvas.save(out, 'JPEG', quality=88)
+    return
   if box: im = im.crop(tuple(box))
   # 16:9 に中央で合わせる
   w, h = im.size; r = TW_ / TH_
@@ -188,7 +197,7 @@ def main(ids):
       spec = SPEC.get(pid, {})
       out = f'/images/posts/{pid}-banner.jpg'
       if spec.get('thumb'):
-        photo_thumb(spec['thumb']['src'], spec['thumb'].get('box'), os.path.join(PUB, out.lstrip('/')))
+        photo_thumb(spec['thumb']['src'], spec['thumb'].get('box'), os.path.join(PUB, out.lstrip('/')), spec['thumb'].get('fit'))
       else:
         pg.set_viewport_size({'width': TW_, 'height': TH_})
         pg.set_content(thumb_html(pid, fm, spec)); pg.wait_for_timeout(150)
