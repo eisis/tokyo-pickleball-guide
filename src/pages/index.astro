@@ -24,7 +24,7 @@ const take = (list: Post[], n: number) => {
 // ① 特集：featured があれば先頭、残りは新しい順で3本
 const top = take([...posts.filter((p) => p.data.featured), ...posts], 3);
 // ② 新着
-const latest = take(posts, 8);
+const latest = take(posts, 9); // 大きな1本＋小さな8本で4列の升目がちょうど埋まる
 // ③ はじめる（START_GUIDE の順 → 残りは新しい順）
 const guides = posts.filter((p) => p.data.category === 'guide');
 const startGuide = [
@@ -68,7 +68,7 @@ const areas = (Object.keys(PREFECTURES) as (keyof typeof PREFECTURES)[])
     {latest.length > 0 && (
       <section class="mag-section">
         <header class="mag-head"><h2 data-ja="新着" data-en="Latest">新着</h2><span class="mag-head-en">Latest</span><a href="/blog/" data-ja="すべての記事 →" data-en="All stories →">すべての記事 →</a></header>
-        <div class="mag-grid4">{latest.map((p) => <PostCard post={p} variant="compact" />)}</div>
+        <div class="mag-mosaic">{latest.map((p, i) => <PostCard post={p} variant={i === 0 ? 'default' : 'compact'} />)}</div>
       </section>
     )}
 

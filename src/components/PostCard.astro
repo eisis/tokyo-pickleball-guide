@@ -11,6 +11,8 @@ const { post, variant = 'default' } = Astro.props;
 const d = post.data;
 const cover = await cardImageOf(post); // 横長（16:9）の画像
 const cat = POST_CATEGORIES[d.category];
+// タイトルは「｜」の前を見出し、後ろを小さな副題にして読みやすく
+const [mainTitle, subTitle] = d.title.split('｜');
 // 公開から3日以内は NEW（毎朝の再ビルドで外れる）
 const isNew = Date.now() - d.publishedAt.getTime() < 3 * 86400000;
 ---
@@ -25,7 +27,7 @@ const isNew = Date.now() - d.publishedAt.getTime() < 3 * 86400000;
       {d.series ? <span class="pseries">{SERIES[d.series].ja}</span> : <span class={`pcat pcat-${d.category}`}>{cat.ja}</span>}
       <time datetime={d.publishedAt.toISOString()}>{ymd(d.publishedAt)}</time>
     </p>
-    <h3 class="pcard-title"><a href={postUrl(post)}>{d.title}</a></h3>
+    <h3 class="pcard-title"><a href={postUrl(post)}>{mainTitle}{subTitle && <span class="pcard-subtitle">{subTitle}</span>}</a></h3>
     {(variant === 'feature' || variant === 'default') && <p class="pcard-desc">{d.description}</p>}
     <p class="pcard-meta">{readingMinutes(post)}分で読めます</p>
   </div>

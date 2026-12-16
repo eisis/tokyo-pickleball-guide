@@ -1,4 +1,4 @@
-# 記事のバナー（16:9・1600×900）を、すべて同じ型で作る。
+# 記事のサムネイル（一覧・トップ・SNSで使う16:9・1200×675）を作る。\n# ・banners.json の thumb（文字の入っていない写真・絵と、その範囲 box）があれば、それを切り出す（上に何も重ねない）\n# ・写真がない記事は、カテゴリーの色の地に大きな見出し（記事ごとに色が変わる）\n# 以下は以前の生成り色バナーの説明（html 関数。今は使っていない）
 #   python3 scripts/banner.py            … 全記事
 #   python3 scripts/banner.py 記事ID ...  … 指定した記事だけ
 #   python3 scripts/banner.py --og       … サイト共通のカード画像（public/og-default.png）
@@ -130,6 +130,52 @@ while(over()&&s>40){{s-=4;h.querySelectorAll('.l').forEach(x=>x.style.fontSize=s
 </script></body></html>'''
 
 
+TW_ = 1200; TH_ = 675  # サムネイル（16:9）
+
+
+def thumb_html(pid, fm, spec):
+  """写真がない記事のサムネイル：カテゴリーの色の地に、大きな見出し（記事ごとに色が変わり、一覧に変化が出る）"""
+  cat_ja, color = CAT.get(fm.get('category', 'news'), CAT['news'])
+  label = spec.get('label') or (SERIES.get(fm.get('series')) if fm.get('series') else cat_ja)
+  if spec.get('lines'):
+    lines = ''.join('<div class="l">' + ''.join(f'<span class="{"a" if acc else ""}">{esc(t)}</span>' for t, acc in l) + '</div>' for l in spec['lines'])
+  else:
+    lines = '<div class="l auto">' + '<wbr>'.join(esc(x) for x in PARSER.parse(fm['title'].split('｜')[0])) + '</div>'
+  return f'''<html><head><meta charset="utf-8"><style>
+*{{box-sizing:border-box;margin:0}}
+.b{{width:{TW_}px;height:{TH_}px;background:{color};position:relative;overflow:hidden;font-family:'Noto Sans CJK JP',sans-serif;color:#fff}}
+.ball{{position:absolute;right:-90px;bottom:-110px;width:420px;height:420px;border-radius:50%;background:{BALL};opacity:.95}}
+.ball i{{position:absolute;width:44px;height:44px;border-radius:50%;background:{color};opacity:.35}}
+.txt{{position:absolute;left:80px;top:70px;width:820px}}
+.lab{{display:inline-block;font-weight:800;font-size:26px;letter-spacing:.1em;padding:6px 14px;border:2px solid rgba(255,255,255,.85);border-radius:4px;margin-bottom:34px}}
+.h{{width:820px}}
+.l{{font-weight:900;font-size:88px;line-height:1.24;white-space:nowrap}}
+.l.auto{{white-space:normal;word-break:keep-all;font-size:76px}}
+.l .a{{color:{BALL}}}
+.brand{{position:absolute;left:80px;bottom:56px;font-family:'Noto Sans',sans-serif;font-weight:800;font-size:22px;letter-spacing:.22em;color:rgba(255,255,255,.9)}}
+</style></head><body><div class="b">
+<div class="ball"><i style="left:90px;top:80px"></i><i style="left:190px;top:50px"></i><i style="left:150px;top:160px"></i><i style="left:60px;top:200px"></i><i style="left:250px;top:150px"></i></div>
+<div class="txt"><div class="lab">{esc(label)}</div><div class="h">{lines}</div></div>
+<div class="brand">PICKLEBALL TOKYO</div>
+</div>
+<script>
+const h=document.querySelector('.h');let s=parseFloat(getComputedStyle(h.querySelector('.l')).fontSize);
+const over=()=>{{const ls=[...h.querySelectorAll('.l')];const wide=ls.some(l=>{{const r=document.createRange();r.selectNodeContents(l);return [...r.getClientRects()].some(x=>x.right-h.getBoundingClientRect().left>822);}});return wide||h.offsetHeight>s*1.3*3.1;}};
+while(over()&&s>40){{s-=4;h.querySelectorAll('.l').forEach(x=>x.style.fontSize=s+'px');}}
+</script></body></html>'''
+
+
+def photo_thumb(src, box, out):
+  """文字の入っていない写真・絵の範囲を 16:9 に切り出す（上に何も重ねない）"""
+  im = Image.open(os.path.join(PUB, src.lstrip('/'))).convert('RGB')
+  if box: im = im.crop(tuple(box))
+  # 16:9 に中央で合わせる
+  w, h = im.size; r = TW_ / TH_
+  if w / h > r: nw = round(h * r); im = im.crop(((w - nw) // 2, 0, (w - nw) // 2 + nw, h))
+  else: nh = round(w / r); im = im.crop((0, (h - nh) // 2, w, (h - nh) // 2 + nh))
+  im.resize((TW_, TH_), Image.LANCZOS).save(out, 'JPEG', quality=86)
+
+
 def main(ids):
   files = sorted(f[:-3] for f in os.listdir(POSTS) if f.endswith('.md') and not f.startswith('_'))
   ids = ids or files
@@ -139,9 +185,14 @@ def main(ids):
     for pid in ids:
       path = os.path.join(POSTS, pid + '.md')
       fm, text = front(path)
-      pg.set_content(html(pid, fm)); pg.wait_for_timeout(150)
+      spec = SPEC.get(pid, {})
       out = f'/images/posts/{pid}-banner.jpg'
-      pg.screenshot(path=os.path.join(PUB, out.lstrip('/')), type='jpeg', quality=88, clip={'x': 0, 'y': 0, 'width': W, 'height': H})
+      if spec.get('thumb'):
+        photo_thumb(spec['thumb']['src'], spec['thumb'].get('box'), os.path.join(PUB, out.lstrip('/')))
+      else:
+        pg.set_viewport_size({'width': TW_, 'height': TH_})
+        pg.set_content(thumb_html(pid, fm, spec)); pg.wait_for_timeout(150)
+        pg.screenshot(path=os.path.join(PUB, out.lstrip('/')), type='jpeg', quality=88, clip={'x': 0, 'y': 0, 'width': TW_, 'height': TH_})
       if not re.search(r'^banner:', text, re.M):
         text = text.replace('\n---\n', f'\nbanner: {out}\n---\n', 1)
         open(path, 'w', encoding='utf-8').write(text)

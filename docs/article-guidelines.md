@@ -42,7 +42,7 @@ Google は AI を使うこと自体ではなく、手間をかけずに大量生
 - お金（投資額・賞金）の話ばかりにしない。「ピックルボールってすごい」と思える話を中心に。PLAYER FILE（選手の連載）では日本人選手を取り上げない。国内大会のニュースやレポートで、結果として日本の選手の名前を公式発表どおりに書くのは問題ない。
 - 記事の最後に、関連する記事・コート・イベントへのリンクを入れる（/courts/、/this-week/、関連記事）。
 - front matter：title / description（60〜120字）/ publishedAt / category / tags / points（3つ）/ sources は必ず書く。連載は series。
-- バナー画像（記事一覧・トップ・SNSで使う16:9）は全記事同じ型で作る。`scripts/banners.json` に記事IDで見出しを書き（lines：1行8文字前後・3行まで、強調したい言葉だけ true、sub：ひとこと）、`python3 scripts/banner.py 記事ID` を実行する（初回は `pip install --break-system-packages budoux pyyaml playwright`）。右側の画像は記事の表紙（cover）を切り抜かずにそのまま使う（画像の上に文字や色を重ねない）。表紙がない記事はカテゴリーの英字だけになる。見出しに絵文字は使わない。
+- サムネイル（記事一覧・トップ・SNSで使う16:9）は、文字の入っていない写真か絵を1枚使う（他のメディアと同じく、写真で興味を引き、見出しは画像の下の文字に任せる）。`scripts/banners.json` に記事IDで thumb（src：画像のパス、box：使う範囲 [x1,y1,x2,y2]）を書き、`python3 scripts/banner.py 記事ID` を実行する（初回は `pip install --break-system-packages budoux pyyaml playwright`）。写真は自分たちで撮ったもの・使用が許可されたものだけ。どうしても写真がない記事は thumb を書かず、lines（見出し・強調）を書く（カテゴリーの色の地に見出しのサムネイルになる）。できた画像は必ず開いて、文字や枠が写り込んでいないか確認する。
 
 ## 5. 公開前の品質チェック（全部 Yes で公開）
 

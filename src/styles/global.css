@@ -1078,3 +1078,20 @@ body.theme-mag { background: #fff; }
 /* 明るいバナー（生成り色）に合わせて：特集の枠の地色、カードの写真に細い枠 */
 .mag-hero .pcard-overlay { background: #f4f1e8; }
 .theme-mag .pcard-media { box-shadow: 0 0 0 1px #e6e0d0; }
+
+/* ================= 写真のサムネイルに合わせた見せ方 ================= */
+/* 特集：写真の上に見出しを重ねる（サムネイルに文字は入っていない） */
+.mag-hero .pcard-overlay .pcard-body { position: absolute !important; width: auto; height: auto; overflow: visible; clip: auto; padding: 70px 22px 18px !important; }
+.mag-hero .mag-hero-main .pcard-overlay .pcard-body { padding: 120px 30px 26px !important; }
+.mag-hero .pcard-overlay { background: var(--deep); }
+.theme-mag .pcard-overlay .pcard-subtitle { display: none; }
+/* タイトル：見出し＋小さな副題 */
+.pcard-subtitle { display: block; margin-top: 4px; font-size: .82em; font-weight: 600; color: var(--ink-soft); line-height: 1.5; }
+.mag-band .pcard-subtitle { color: rgba(255,255,255,.7); }
+/* 新着：1本目を大きく、残りを小さく（雑誌のような強弱） */
+.mag-mosaic { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px 20px; }
+.mag-mosaic > :first-child { grid-column: span 2; grid-row: span 2; }
+.mag-mosaic > :first-child .pcard-title { font-size: clamp(1.25rem, 2vw, 1.55rem); line-height: 1.45; }
+.mag-mosaic > :first-child .pcard-desc { display: block; color: var(--ink-soft); font-size: .92rem; line-height: 1.8; }
+@media (max-width: 960px) { .mag-mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .mag-mosaic { gap: 20px 12px; } .theme-mag .pcard-compact .pcard-subtitle { display: none; } }
