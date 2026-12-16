@@ -1,0 +1,48 @@
+---
+// 編集モードの入口（/edit/）。合言葉を入れると、この端末のブラウザでサイト上の文字を直接書き換えられるようになる
+import Base from '../../layouts/Base.astro';
+---
+
+<Base title="編集モード" description="Pickleball Tokyo の編集モード" noindex mag>
+  <main class="ed-login">
+    <h1>編集モード</h1>
+    <div id="ed-out">
+      <p>合言葉を入れると、このブラウザでサイトの文字を直接書き換えられるようになります。</p>
+      <form id="ed-form">
+        <label>合言葉<input id="ed-pw" type="password" autocomplete="current-password" required /></label>
+        <button type="submit">編集モードを始める</button>
+        <p class="ed-err" id="ed-err" role="alert"></p>
+      </form>
+    </div>
+    <div id="ed-in" hidden>
+      <p>このブラウザは編集モードになっています。サイトのどのページでも、点線で囲まれる文字をクリックすると書き換えられます。</p>
+      <p><a class="ed-btn" href="/">トップページで編集する</a></p>
+      <p><button type="button" id="ed-logout">編集モードを終える</button></p>
+    </div>
+  </main>
+
+  <style>
+    .ed-login { max-width: 440px; margin: 40px auto 80px; padding: 0 20px; }
+    .ed-login h1 { font-size: 1.4rem; margin-bottom: 12px; }
+    .ed-login form { display: grid; gap: 12px; margin-top: 16px; }
+    .ed-login label { display: grid; gap: 6px; font-weight: 700; }
+    .ed-login input { font: inherit; padding: 10px 12px; border: 1px solid #cbd5d8; border-radius: 8px; }
+    .ed-login button, .ed-btn { font: inherit; font-weight: 700; padding: 11px 16px; border-radius: 10px; border: 0; background: var(--ink); color: #fff; cursor: pointer; text-decoration: none; display: inline-block; }
+    #ed-logout { background: #fff; color: var(--ink); border: 1.5px solid #cbd5d8; }
+    .ed-err { color: #c0392b; font-size: .9rem; min-height: 1.2em; }
+  </style>
+  <script>
+    const isEditor = () => document.cookie.split('; ').includes('pt_editor=1');
+    const show = () => { (document.getElementById('ed-out') as HTMLElement).hidden = isEditor(); (document.getElementById('ed-in') as HTMLElement).hidden = !isEditor(); };
+    show();
+    const call = (body: object) => fetch('/api/edit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-PT-Edit': '1' }, body: JSON.stringify(body) }).then((r) => r.json());
+    document.getElementById('ed-form')!.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const err = document.getElementById('ed-err')!;
+      err.textContent = '';
+      const r = await call({ action: 'login', password: (document.getElementById('ed-pw') as HTMLInputElement).value }).catch(() => ({ ok: false, error: 'つながりませんでした' }));
+      if (r.ok) location.href = '/'; else err.textContent = r.error || '入れませんでした';
+    });
+    document.getElementById('ed-logout')!.addEventListener('click', async () => { await call({ action: 'logout' }); show(); });
+  </script>
+</Base>

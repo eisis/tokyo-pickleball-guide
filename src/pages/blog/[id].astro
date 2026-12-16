@@ -2,6 +2,9 @@
 // 記事ページ：記事1ファイルにつき1ページ自動で作られる（例: /blog/tokyo-tower-review/）
 // 上から：パンくず → タイトル → カバー画像 → 本文（横に目次）→ タグ・共有 → 紹介したコート → 関連記事
 import { getEntries, render } from 'astro:content';
+import { getCollection } from 'astro:content';
+import { readFileSync } from 'node:fs';
+import { splitPost, textMark } from '../../../api/_lib/post-file.js';
 import Base from '../../layouts/Base.astro';
 import SnsLinks from '../../components/SnsLinks.astro';
 import CourtCard from '../../components/CourtCard.astro';
@@ -16,13 +19,16 @@ import {
 } from '../../lib/posts';
 
 export async function getStaticPaths() {
-  const posts = await getPosts();
+  // 下書き（draft: true）もページは作る。検索には出さず、どこからもリンクしない（編集モードで確認・公開するため）
+  const posts = await getCollection('posts');
   return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
 }
 
 const { post } = Astro.props as { post: Post };
 const d = post.data;
 const { Content, headings } = await render(post);
+// 編集モード用の印：本文が保存のときと同じか確かめるため
+const editMark = textMark(splitPost(readFileSync(post.filePath ?? `src/content/posts/${post.id}.md`, 'utf8')).body);
 const toc = headings.filter((h) => h.depth === 2);
 // 非表示・営業終了のコートは「この記事で紹介したコート」に出さない
 const courts = (await getEntries(d.courts.map((id) => ({ collection: 'courts' as const, id })))).filter((c) => c && !c.data.hidden && !isClosed(c));
@@ -76,10 +82,10 @@ const jsonLd = {
 };
 ---
 
-<Base title={d.title} description={d.description} image={shareImage} mag>
+<Base title={d.title} description={d.description} image={shareImage} noindex={d.draft} mag>
   <script slot="head" type="application/ld+json" set:html={ldJson(jsonLd)} />
 
-  <article class="article">
+  <article class="article" data-post-id={post.id} data-post-mark={editMark} data-draft={d.draft ? '1' : undefined}>
     <header class="article-head">
       <nav class="crumbs" aria-label="パンくず">
         <a href="/">トップ</a><span aria-hidden="true">›</span>
@@ -87,8 +93,8 @@ const jsonLd = {
         <a href={categoryUrl(d.category)}>{cat.ja}</a>
       </nav>
       <a class={`pcat pcat-${d.category}`} href={categoryUrl(d.category)}>{cat.ja}</a>
-      <h1 class="article-title">{d.title}</h1>
-      <p class="article-lead">{d.description}</p>
+      <h1 class="article-title" data-post-field="title">{d.title}</h1>
+      <p class="article-lead" data-post-field="description">{d.description}</p>
       <p class="article-meta">
         <time datetime={d.publishedAt.toISOString()}>{ymd(d.publishedAt)}</time>
         {d.updatedAt && <span>更新 {ymd(d.updatedAt)}</span>}

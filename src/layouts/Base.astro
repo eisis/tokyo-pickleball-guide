@@ -1,6 +1,7 @@
 ---
 // 全ページ共通の枠（ヘッダー・フッター・言語切替）。ページごとに title と description を渡す
 import '../styles/global.css';
+import { c } from '../lib/copy';
 import { SITE, ldJson } from '../lib/site';
 import { PREFECTURES, getCourts } from '../lib/courts';
 // ヘッダー・フッターのエリアのリンク（都道府県を足せば自動で増える）
@@ -28,17 +29,17 @@ const issueDate = `${jst.getUTCFullYear()}.${String(jst.getUTCMonth() + 1).padSt
 const path = Astro.url.pathname;
 // 読む（記事のカテゴリー・連載）。色の印は記事のラベルと同じ（global.css の --c-*）
 const SECTIONS = [
-  { href: '/blog/category/guide/', ja: 'はじめる', en: 'Start', c: 'guide', on: path.startsWith('/blog/category/guide') },
-  { href: '/blog/category/news/', ja: 'ニュース・特集', en: 'News & Features', c: 'news', on: path.startsWith('/blog/category/news') },
-  { href: '/blog/series/', ja: '連載', en: 'Series', c: 'series', on: path.startsWith('/blog/series') },
-  { href: '/blog/category/event/', ja: '大会・イベント', en: 'Tournaments & Events', c: 'event', on: path.startsWith('/blog/category/event') },
-  { href: '/blog/category/review/', ja: 'コートレビュー', en: 'Court Reviews', c: 'review', on: path.startsWith('/blog/category/review') },
+  { href: '/blog/category/guide/', k: 'nav.guide', ja: c('nav.guide'), en: 'Start', c: 'guide', on: path.startsWith('/blog/category/guide') },
+  { href: '/blog/category/news/', k: 'nav.news', ja: c('nav.news'), en: 'News & Features', c: 'news', on: path.startsWith('/blog/category/news') },
+  { href: '/blog/series/', k: 'nav.series', ja: c('nav.series'), en: 'Series', c: 'series', on: path.startsWith('/blog/series') },
+  { href: '/blog/category/event/', k: 'nav.event', ja: c('nav.event'), en: 'Tournaments & Events', c: 'event', on: path.startsWith('/blog/category/event') },
+  { href: '/blog/category/review/', k: 'nav.review', ja: c('nav.review'), en: 'Court Reviews', c: 'review', on: path.startsWith('/blog/category/review') },
 ];
 // 探す（道具）。右端に分けて置く
 const TOOLS = [
-  { href: '/courts/', ja: 'コート検索', en: 'Courts', on: path.startsWith('/courts') || path.startsWith('/areas') || path.startsWith('/spots') },
-  { href: '/this-week/', ja: '今週のスケジュール', en: 'This Week', on: path.startsWith('/this-week') || path.startsWith('/events') },
-  { href: '/tools/score/', ja: 'スコアカウンター', en: 'Score Counter', on: path.startsWith('/tools/score') },
+  { href: '/courts/', k: 'nav.courts', ja: c('nav.courts'), en: 'Courts', on: path.startsWith('/courts') || path.startsWith('/areas') || path.startsWith('/spots') },
+  { href: '/this-week/', k: 'nav.this-week', ja: c('nav.this-week'), en: 'This Week', on: path.startsWith('/this-week') || path.startsWith('/events') },
+  { href: '/tools/score/', k: 'nav.score', ja: c('nav.score'), en: 'Score Counter', on: path.startsWith('/tools/score') },
 ];
 // SNS で共有したときの画像。ページごとの画像がなければサイト共通のカード画像（public/og-default.png）を使う
 const ogImage = new URL(image || '/og-default.png?v=3', Astro.site).href;
@@ -106,23 +107,23 @@ const siteLd = {
   <body class={mag ? 'theme-mag' : undefined}>
     <header class="site-header">
       <a class="logo" href="/" aria-label={SITE.name}><img src="/logo-mark.png" alt="" width="30" height="30" /><span class="logo-word">Pickleball<span class="logo-accent">Tokyo</span></span></a>
-      <p class="masthead-tag" data-ja="東京発のピックルボール・マガジン｜毎日更新" data-en="The pickleball magazine from Tokyo">東京発のピックルボール・マガジン｜毎日更新</p>
+      <p class="masthead-tag" data-copy="site.the-pickleball-magazine-from-tokyo" data-ja={c('site.the-pickleball-magazine-from-tokyo')} data-en="The pickleball magazine from Tokyo">{c('site.the-pickleball-magazine-from-tokyo')}</p>
       <p class="masthead-date"><span class="masthead-dot" aria-hidden="true"></span>{issueDate}</p>
       <nav>
         {/* 画面幅960px以下では右の三本線ボタンで、このリンク群が縦に開く */}
         <div class="nav-links" id="nav-links">
-          <a href="/blog/category/guide/" data-ja="はじめる" data-en="Start">はじめる</a>
-          <a href="/courts/" data-ja="コート" data-en="Courts">コート</a>
+          <a href="/blog/category/guide/" data-copy="site.start" data-ja={c('site.start')} data-en="Start">{c('site.start')}</a>
+          <a href="/courts/" data-copy="site.courts" data-ja={c('site.courts')} data-en="Courts">{c('site.courts')}</a>
           <div class="nav-drop">
-            <a href="/#areas" aria-haspopup="true" data-ja="エリア ▾" data-en="Areas ▾">エリア ▾</a>
+            <a href="/#areas" aria-haspopup="true" data-copy="site.areas" data-ja={c('site.areas')} data-en="Areas ▾">{c('site.areas')}</a>
             <div class="nav-menu">
               {prefLinks.map((p) => <a href={p.href} data-ja={`${p.ja}のコート`} data-en={p.en}>{p.ja}のコート</a>)}
             </div>
           </div>
-          <a href="/this-week/" data-ja="今週" data-en="This week">今週</a>
-          <a href="/events/" data-ja="イベント" data-en="Events">イベント</a>
-          <a href="/blog/" data-ja="マガジン" data-en="Magazine">マガジン</a>
-          <a class="nav-cta" href="/owners/" data-ja="コート掲載" data-en="List your court">コート掲載</a>
+          <a href="/this-week/" data-copy="site.this-week" data-ja={c('site.this-week')} data-en="This week">{c('site.this-week')}</a>
+          <a href="/events/" data-copy="site.events" data-ja={c('site.events')} data-en="Events">{c('site.events')}</a>
+          <a href="/blog/" data-copy="site.magazine" data-ja={c('site.magazine')} data-en="Magazine">{c('site.magazine')}</a>
+          <a class="nav-cta" href="/owners/" data-copy="site.list-your-court" data-ja={c('site.list-your-court')} data-en="List your court">{c('site.list-your-court')}</a>
         </div>
         <div class="lang-switch">
           <button id="jpBtn" class="active" type="button">JP</button>
@@ -133,9 +134,9 @@ const siteLd = {
     </header>
     <nav class="section-bar" aria-label="カテゴリー">
       <div class="section-bar-inner">
-        {SECTIONS.map((s) => <a href={s.href} class:list={['sec', `sec-${s.c}`, { on: s.on }]} aria-current={s.on ? 'page' : undefined}><span data-ja={s.ja} data-en={s.en}>{s.ja}</span></a>)}
+        {SECTIONS.map((s) => <a href={s.href} class:list={['sec', `sec-${s.c}`, { on: s.on }]} aria-current={s.on ? 'page' : undefined}><span data-copy={s.k} data-ja={s.ja} data-en={s.en}>{s.ja}</span></a>)}
         <span class="section-bar-gap" aria-hidden="true"></span>
-        {TOOLS.map((t) => <a href={t.href} class:list={['tool', { on: t.on }]} aria-current={t.on ? 'page' : undefined}><span data-ja={t.ja} data-en={t.en}>{t.ja}</span></a>)}
+        {TOOLS.map((t) => <a href={t.href} class:list={['tool', { on: t.on }]} aria-current={t.on ? 'page' : undefined}><span data-copy={t.k} data-ja={t.ja} data-en={t.en}>{t.ja}</span></a>)}
       </div>
     </nav>
 
@@ -144,32 +145,36 @@ const siteLd = {
     )}
     <slot />
 
+    <script>
+      // 編集モード：/edit/ で合言葉を入れたブラウザだけ、編集の仕組みを読み込む（ふつうの読者には何も読み込まない）
+      if (document.cookie.split('; ').includes('pt_editor=1')) import('../scripts/edit-mode');
+    </script>
     <footer class="footer">
       <div class="footer-inner">
         <div>
           <p class="footer-name">{SITE.name}</p>
-          <p data-ja="ピックルボールの総合マガジン。はじめ方からプロの話題、東京近郊のコート情報まで、定期的に更新しています。" data-en="A pickleball magazine from Tokyo: first steps, the pro scene, and courts around Tokyo.">
-            ピックルボールの総合マガジン。はじめ方からプロの話題、東京近郊のコート情報まで、定期的に更新しています。
+          <p data-copy="site.a-pickleball-magazine-from-tokyo-first-s" data-ja={c('site.a-pickleball-magazine-from-tokyo-first-s')} data-en="A pickleball magazine from Tokyo: first steps, the pro scene, and courts around Tokyo.">
+            {c('site.a-pickleball-magazine-from-tokyo-first-s')}
           </p>
           <SnsLinks place="footer" />
         </div>
         <nav class="footer-nav" aria-label="フッター">
-          <a href="/blog/category/guide/" data-ja="はじめる" data-en="Start">はじめる</a>
-          <a href="/courts/" data-ja="コート一覧" data-en="Courts">コート一覧</a>
+          <a href="/blog/category/guide/" data-copy="site.start" data-ja={c('site.start')} data-en="Start">{c('site.start')}</a>
+          <a href="/courts/" data-copy="site.courts-2" data-ja={c('site.courts-2')} data-en="Courts">{c('site.courts-2')}</a>
           {prefLinks.map((p) => <a href={p.href} data-ja={`${p.ja}のコート`} data-en={`Courts in ${p.en}`}>{p.ja}のコート</a>)}
-          <a href="/this-week/" data-ja="今週のスケジュール" data-en="This week">今週のスケジュール</a>
-          <a href="/tools/score/" data-ja="スコアカウンター" data-en="Score counter">スコアカウンター</a>
-          <a href="/events/" data-ja="イベント" data-en="Events">イベント</a>
-          <a href="/events/submit/" data-ja="イベントの掲載" data-en="List your event">イベントの掲載</a>
-          <a href="/blog/" data-ja="マガジン" data-en="Magazine">マガジン</a>
-          <a href="/owners/" data-ja="コートの掲載・更新" data-en="List or update your court">コートの掲載・更新</a>
-          <a href="/contact/" data-ja="お問い合わせ" data-en="Contact">お問い合わせ</a>
-          <a href="/editorial/" data-ja="編集方針" data-en="Editorial policy">編集方針</a>
-          <a href="/privacy/" data-ja="プライバシーポリシー" data-en="Privacy">プライバシーポリシー</a>
+          <a href="/this-week/" data-copy="site.this-week-2" data-ja={c('site.this-week-2')} data-en="This week">{c('site.this-week-2')}</a>
+          <a href="/tools/score/" data-copy="site.score-counter" data-ja={c('site.score-counter')} data-en="Score counter">{c('site.score-counter')}</a>
+          <a href="/events/" data-copy="site.events" data-ja={c('site.events')} data-en="Events">{c('site.events')}</a>
+          <a href="/events/submit/" data-copy="site.list-your-event" data-ja={c('site.list-your-event')} data-en="List your event">{c('site.list-your-event')}</a>
+          <a href="/blog/" data-copy="site.magazine" data-ja={c('site.magazine')} data-en="Magazine">{c('site.magazine')}</a>
+          <a href="/owners/" data-copy="site.list-or-update-your-court" data-ja={c('site.list-or-update-your-court')} data-en="List or update your court">{c('site.list-or-update-your-court')}</a>
+          <a href="/contact/" data-copy="site.contact" data-ja={c('site.contact')} data-en="Contact">{c('site.contact')}</a>
+          <a href="/editorial/" data-copy="site.editorial-policy" data-ja={c('site.editorial-policy')} data-en="Editorial policy">{c('site.editorial-policy')}</a>
+          <a href="/privacy/" data-copy="site.privacy" data-ja={c('site.privacy')} data-en="Privacy">{c('site.privacy')}</a>
         </nav>
 
       </div>
-      <p class="footer-note" data-ja="料金・営業時間は変わることがあります。最新情報は各施設の公式サイトでご確認ください。" data-en="Prices and hours may change. Please check each facility's official site.">料金・営業時間は変わることがあります。最新情報は各施設の公式サイトでご確認ください。</p>
+      <p class="footer-note" data-copy="site.prices-and-hours-may-change-please-check" data-ja={c('site.prices-and-hours-may-change-please-check')} data-en="Prices and hours may change. Please check each facility's official site.">{c('site.prices-and-hours-may-change-please-check')}</p>
       {AFF.amazonTag && <p class="footer-note footer-aff">Amazonのアソシエイトとして、{SITE.name}は適格販売により収入を得ています。</p>}
     </footer>
 

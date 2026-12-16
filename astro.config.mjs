@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import rehypeArticle from './src/lib/rehype-article.mjs';
+import rehypeSrcline from './src/lib/rehype-srcline.mjs';
 import { readdirSync, readFileSync } from 'node:fs';
 
 // Pickleball Tokyo 主催のイベント（organizer の self: true）だけ検索・サイトマップに載せる。
@@ -22,9 +23,18 @@ const closedCourts = new Set(
     })
     .map((f) => f.replace(/\.md$/, '')),
 );
+// 下書きの記事（draft: true）はページはあるが、サイトマップには載せない
+const draftPosts = new Set(
+  readdirSync('./src/content/posts')
+    .filter((f) => f.endsWith('.md') && !f.startsWith('_'))
+    .filter((f) => /^draft:\s*true\s*$/m.test(readFileSync(`./src/content/posts/${f}`, 'utf8')))
+    .map((f) => f.replace(/\.md$/, '')),
+);
 const hideFromSitemap = (page) => {
   const path = new URL(page).pathname;
   if (/^\/(my-paddle|tokushoho|contact)\/$/.test(path)) return true; // 準備中・問い合わせページ
+  const b = path.match(/^\/blog\/([^/]+)\/$/);
+  if (b && draftPosts.has(decodeURIComponent(b[1]))) return true;
   const c = path.match(/^\/courts\/([^/]+)\/$/);
   if (c && closedCourts.has(c[1])) return true;
   const m = path.match(/^\/events\/([^/]+)\/$/);
@@ -63,6 +73,6 @@ export default defineConfig({
     }),
   ],
   markdown: {
-    rehypePlugins: [rehypeArticle], // 記事のボックス・写真の説明・表（src/lib/rehype-article.mjs）
+    rehypePlugins: [rehypeSrcline, rehypeArticle], // 記事のボックス・写真の説明・表（src/lib/rehype-article.mjs）
   },
 });

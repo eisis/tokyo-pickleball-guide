@@ -3,6 +3,7 @@
 // ①特集（写真の上に見出し：大1＋小2）→ ②新着 → ③はじめる → ④連載（紺の帯）→ ⑤イベント → ⑥コートを探す（動画の帯）→ ⑦コートレビュー → ⑧運営者へ
 // 記事の足りないコーナーは自動で出ない。コートの地図と一覧は /courts/ にある
 import Base from '../layouts/Base.astro';
+import { c } from '../lib/copy';
 import PostCard from '../components/PostCard.astro';
 import EventCard from '../components/EventCard.astro';
 import AdSlot from '../components/AdSlot.astro';
@@ -67,7 +68,7 @@ const areas = (Object.keys(PREFECTURES) as (keyof typeof PREFECTURES)[])
     <!-- ② 新着 -->
     {latest.length > 0 && (
       <section class="mag-section">
-        <header class="mag-head"><h2 data-ja="新着" data-en="Latest">新着</h2><span class="mag-head-en">Latest</span><a href="/blog/" data-ja="すべての記事 →" data-en="All stories →">すべての記事 →</a></header>
+        <header class="mag-head"><h2 data-copy="home.latest" data-ja={c('home.latest')} data-en="Latest">{c('home.latest')}</h2><span class="mag-head-en">Latest</span><a href="/blog/" data-copy="home.all-stories" data-ja={c('home.all-stories')} data-en="All stories →">{c('home.all-stories')}</a></header>
         <div class="mag-mosaic">{latest.map((p, i) => <PostCard post={p} variant={i === 0 ? 'default' : 'compact'} />)}</div>
       </section>
     )}
@@ -75,8 +76,8 @@ const areas = (Object.keys(PREFECTURES) as (keyof typeof PREFECTURES)[])
     <!-- ③ はじめる -->
     {startGuide.length >= 3 && (
       <section class="mag-section" id="start">
-        <header class="mag-head"><h2 data-ja="はじめる" data-en="Start here">はじめる</h2><span class="mag-head-en">Start Here</span><a href={categoryUrl('guide')} data-ja="ガイドをすべて見る →" data-en="All guides →">ガイドをすべて見る →</a></header>
-        <p class="mag-lead" data-ja="はじめての人が、この順番で読めば迷わない。ルールから道具、最初の一歩まで。" data-en="Read in this order and you will be ready to play.">はじめての人が、この順番で読めば迷わない。ルールから道具、最初の一歩まで。</p>
+        <header class="mag-head"><h2 data-copy="home.start-here" data-ja={c('home.start-here')} data-en="Start here">{c('home.start-here')}</h2><span class="mag-head-en">Start Here</span><a href={categoryUrl('guide')} data-copy="home.all-guides" data-ja={c('home.all-guides')} data-en="All guides →">{c('home.all-guides')}</a></header>
+        <p class="mag-lead" data-copy="home.read-in-this-order-and-you-will-be-ready" data-ja={c('home.read-in-this-order-and-you-will-be-ready')} data-en="Read in this order and you will be ready to play.">{c('home.read-in-this-order-and-you-will-be-ready')}</p>
         <ol class="guide-steps">
           {startGuide.map((p, i) => (
             <li>
@@ -96,7 +97,7 @@ const areas = (Object.keys(PREFECTURES) as (keyof typeof PREFECTURES)[])
   {series.length >= 2 && (
     <section class="mag-band" aria-label="連載">
       <div class="mag-band-inner">
-        <header class="mag-head mag-head-dark"><h2 data-ja="連載" data-en="Series">連載</h2><span class="mag-head-en">Series</span><a href="/blog/series/" data-ja="連載をすべて見る →" data-en="All series →">連載をすべて見る →</a></header>
+        <header class="mag-head mag-head-dark"><h2 data-copy="home.series" data-ja={c('home.series')} data-en="Series">{c('home.series')}</h2><span class="mag-head-en">Series</span><a href="/blog/series/" data-copy="home.all-series" data-ja={c('home.all-series')} data-en="All series →">{c('home.all-series')}</a></header>
         <p class="mag-band-lead">{Object.values(SERIES).map((s) => <span><b>{s.ja}</b>{s.desc}</span>)}</p>
         <div class={series.length === 4 ? 'mag-grid4' : 'mag-grid3'}>{series.map((p) => <PostCard post={p} />)}</div>
       </div>
@@ -109,7 +110,7 @@ const areas = (Object.keys(PREFECTURES) as (keyof typeof PREFECTURES)[])
     <!-- ⑤ イベント -->
     {upcoming.length > 0 && (
       <section class="mag-section" id="events">
-        <header class="mag-head"><h2 data-ja="近日のイベント" data-en="Upcoming events">近日のイベント</h2><span class="mag-head-en">Events</span><a href="/this-week/" data-ja="今週のスケジュール →" data-en="This week →">今週のスケジュール →</a></header>
+        <header class="mag-head"><h2 data-copy="home.upcoming-events" data-ja={c('home.upcoming-events')} data-en="Upcoming events">{c('home.upcoming-events')}</h2><span class="mag-head-en">Events</span><a href="/this-week/" data-copy="home.this-week" data-ja={c('home.this-week')} data-en="This week →">{c('home.this-week')}</a></header>
         <div class="event-list">{upcoming.map((e) => <EventCard event={e} />)}</div>
         <p class="meta" style="margin-top:12px"><a href="/events/">イベント一覧</a>　／　<a href="/events/submit/">イベントを掲載する</a></p>
       </section>
@@ -122,18 +123,18 @@ const areas = (Object.keys(PREFECTURES) as (keyof typeof PREFECTURES)[])
     <div class="hero-overlay"></div>
     <div class="court-band-inner">
       <p class="court-band-en">Find a Court</p>
-      <h2 data-ja="始めよう、ピックルボールを。" data-en="Start playing pickleball.">始めよう、ピックルボールを。</h2>
-      <p class="court-band-lead" data-ja="東京近郊のコートを、地図とエリアから。" data-en="Courts around Tokyo, by map and area.">東京近郊のコートを、地図とエリアから。</p>
+      <h2 data-copy="home.start-playing-pickleball" data-ja={c('home.start-playing-pickleball')} data-en="Start playing pickleball.">{c('home.start-playing-pickleball')}</h2>
+      <p class="court-band-lead" data-copy="home.courts-around-tokyo-by-map-and-area" data-ja={c('home.courts-around-tokyo-by-map-and-area')} data-en="Courts around Tokyo, by map and area.">{c('home.courts-around-tokyo-by-map-and-area')}</p>
       <form class="hero-search" action="/courts/" method="get" role="search">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
         <input name="q" type="search" autocomplete="off" placeholder="駅名・エリア（例：豊洲）" aria-label="駅名・エリアでコートを探す" />
-        <button type="submit" data-ja="探す" data-en="Search">探す</button>
+        <button type="submit" data-copy="home.search" data-ja={c('home.search')} data-en="Search">{c('home.search')}</button>
       </form>
       <div class="court-band-areas">
         {areas.map((a) => (
           <a href={`/areas/${a.id}/`}><b data-ja={a.ja} data-en={a.en}>{a.ja}</b><span>{a.count}</span></a>
         ))}
-        <a class="court-band-map" href="/courts/" data-ja="地図で探す →" data-en="Open the map →">地図で探す →</a>
+        <a class="court-band-map" href="/courts/" data-copy="home.open-the-map" data-ja={c('home.open-the-map')} data-en="Open the map →">{c('home.open-the-map')}</a>
       </div>
     </div>
   </section>
@@ -142,7 +143,7 @@ const areas = (Object.keys(PREFECTURES) as (keyof typeof PREFECTURES)[])
     <!-- ⑦ コートレビュー -->
     {reviews.length > 0 && (
       <section class="mag-section" id="reviews">
-        <header class="mag-head"><h2 data-ja="行ってきた" data-en="Court reviews">行ってきた</h2><span class="mag-head-en">Court Reviews</span><a href={categoryUrl('review')} data-ja="レビューをすべて見る →" data-en="All reviews →">レビューをすべて見る →</a></header>
+        <header class="mag-head"><h2 data-copy="home.court-reviews" data-ja={c('home.court-reviews')} data-en="Court reviews">{c('home.court-reviews')}</h2><span class="mag-head-en">Court Reviews</span><a href={categoryUrl('review')} data-copy="home.all-reviews" data-ja={c('home.all-reviews')} data-en="All reviews →">{c('home.all-reviews')}</a></header>
         <div class="mag-grid3">{reviews.map((p) => <PostCard post={p} />)}</div>
       </section>
     )}
@@ -152,12 +153,12 @@ const areas = (Object.keys(PREFECTURES) as (keyof typeof PREFECTURES)[])
       <div class="owner-band">
         <div class="owner-band-text">
           <p class="eyebrow">For Court Owners</p>
-          <h2 data-ja="コートを運営している方へ" data-en="Do you run a pickleball court?">コートを運営している方へ</h2>
-          <p data-ja="運営者の方がフォームから直接、新しいコートの掲載や掲載内容の更新を申し込めます。空き状況の表示や予約連携のご相談も受け付けています。" data-en="Court operators can list a new court or update their listing directly. We also welcome talks about showing availability and booking integration.">運営者の方がフォームから直接、新しいコートの掲載や掲載内容の更新を申し込めます。空き状況の表示や予約連携のご相談も受け付けています。</p>
+          <h2 data-copy="home.do-you-run-a-pickleball-court" data-ja={c('home.do-you-run-a-pickleball-court')} data-en="Do you run a pickleball court?">{c('home.do-you-run-a-pickleball-court')}</h2>
+          <p data-copy="home.court-operators-can-list-a-new-court-or-" data-ja={c('home.court-operators-can-list-a-new-court-or-')} data-en="Court operators can list a new court or update their listing directly. We also welcome talks about showing availability and booking integration.">{c('home.court-operators-can-list-a-new-court-or-')}</p>
         </div>
         <div class="owner-band-actions">
-          <a class="owner-btn" href="/owners/" data-track="owner_entry" data-track-from="トップ" data-ja="コートを掲載する" data-en="List your court">コートを掲載する</a>
-          <a class="owner-link" href="/owners/?mode=update" data-ja="掲載中のコートを更新する →" data-en="Update your listing →">掲載中のコートを更新する →</a>
+          <a class="owner-btn" href="/owners/" data-track="owner_entry" data-track-from="トップ" data-copy="home.list-your-court" data-ja={c('home.list-your-court')} data-en="List your court">{c('home.list-your-court')}</a>
+          <a class="owner-link" href="/owners/?mode=update" data-copy="home.update-your-listing" data-ja={c('home.update-your-listing')} data-en="Update your listing →">{c('home.update-your-listing')}</a>
         </div>
       </div>
     </section>
