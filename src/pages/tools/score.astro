@@ -6,11 +6,33 @@
 //         シングルスはサーバーの得点が偶数なら右、奇数なら左から。
 // 試合の途中経過はこの端末だけに保存（閉じても続きから）。サーバーには何も送らない
 import Base from '../../layouts/Base.astro';
+import { SITE } from '../../lib/site';
+const url = new URL('/tools/score/', SITE.url).href;
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebApplication', name: 'ピックルボール スコアカウンター', url, inLanguage: 'ja',
+      applicationCategory: 'SportsApplication', operatingSystem: 'Web（iPhone・Android・PC のブラウザ）', isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY' },
+      description: 'ラリーを取ったチームを押すだけで、ピックルボールのコール（0-0-2 など）、サーブを打つ人とレシーブする人、立ち位置を自動で表示する無料の点数表。ダブルス・シングルス、11・15・21点に対応。インストール不要。',
+      featureList: ['ダブルスの3つの数字のコールを自動表示', '4人の立ち位置とサーバー・レシーバーを図で表示', '最初にサーブするチームを選択', 'ひとつ戻す', 'シングルス対応', '11点・15点・21点（2点差）'],
+      publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: SITE.name, item: SITE.url },
+        { '@type': 'ListItem', position: 2, name: 'スコアカウンター', item: url },
+      ],
+    },
+  ],
+};
 ---
 
 <Base title="ピックルボール スコアカウンター｜コールと立ち位置を自動表示" description="コートでそのまま使える、ピックルボールの点数表。ラリーを取ったチームを押すだけで、ダブルスのコール（0-0-2）、サーバー、サーブを打つ位置を自動で表示します。インストール不要・無料。">
   <main class="sc" id="sc">
-    <h1 class="sc-title">スコアカウンター</h1>
+    <h1 class="sc-title">ピックルボール スコアカウンター</h1>
 
     <!-- コール -->
     <section class="sc-call" aria-live="polite">
@@ -82,7 +104,14 @@ import Base from '../../layouts/Base.astro';
       <p>ラリーが終わるたびに、そのラリーを取ったチームのボタンを押すだけです。コールの3つの数字は、サーブ側の点数、レシーブ側の点数、何人目のサーバーかの順です。コートの図では、黄緑のマスがサーブを打つ人、グレーのマスがレシーブする人です。選手名は設定で変えられます。押し間違えたときは「ひとつ戻す」で直せます。</p>
       <p>ダブルスは「0-0-2」から始まり、最初のチームはサーバー1人だけでスタートします。サーブ側がラリーを取ると1点が入り、サーブ側の2人が左右を入れ替えて、同じ人が続けてサーブします。レシーブ側がラリーを取ると、サーブ権がパートナー、そして相手チームへと移ります。くわしくは<a href="/blog/doubles-scoring/">ダブルスの点数と立つ場所の解説</a>と<a href="/blog/pickleball-rules-beginner/">ルールの記事</a>で、図つきで紹介しています。</p>
       <p>試合の途中経過はこのスマホの中だけに保存されるので、画面を閉じても続きから使えます。</p>
+
+      <h2>ピックルボールの点数の数え方</h2>
+      <p>このカウンターは、一般的なサイドアウト制（サーブ側だけが得点できる数え方）で動いています。点数を取れるのはサーブをしているチームだけで、1ゲームは11点先取、ただし2点差がつくまで続きます。大会では15点や21点のゲームもあります。</p>
+      <p>ダブルスのコールは「サーブ側の点数、レシーブ側の点数、サーバーの番号（1か2）」の順に3つの数字で言います。試合の最初だけは、先にサーブするチームが1人分しかサーブできないため「0-0-2」から始まります。サーブ権が相手に移るたびに、そのとき右側に立っている人が1人目のサーバーになり、右側のコートからサーブします。サーブ側がラリーを取るとサーバーとパートナーが左右を入れ替え、同じ人が続けてサーブします。</p>
+      <p>シングルスのコールは「サーバーの点数、レシーバーの点数」の2つの数字です。サーバーは自分の点数が偶数なら右、奇数なら左からサーブします。</p>
+      <p class="sc-src">出典：<a href="https://usapickleball.org/what-is-pickleball/official-rules/rules-summary/" target="_blank" rel="noopener">USA Pickleball「Rules Summary」</a>、<a href="https://usapickleball.org/pickleball-basics/scoring-position" target="_blank" rel="noopener">USA Pickleball「Scoring &amp; Positioning」</a></p>
     </section>
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   </main>
 
   <style is:global>
@@ -138,6 +167,8 @@ import Base from '../../layouts/Base.astro';
     .sc-help { margin-top: 28px; }
     .sc-help h2 { font-size: 1.05rem; }
     .sc-help p { font-size: .9rem; }
+    .sc-help h2 + p { margin-top: 6px; }
+    .sc-help .sc-src { font-size: .78rem; color: var(--ink-soft); }
   </style>
 
   <script>
