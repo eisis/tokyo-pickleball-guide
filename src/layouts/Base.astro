@@ -38,6 +38,7 @@ const SECTIONS = [
 const TOOLS = [
   { href: '/courts/', ja: 'コート検索', en: 'Courts', on: path.startsWith('/courts') || path.startsWith('/areas') || path.startsWith('/spots') },
   { href: '/this-week/', ja: '今週のスケジュール', en: 'This Week', on: path.startsWith('/this-week') || path.startsWith('/events') },
+  { href: '/tools/score/', ja: 'スコアカウンター', en: 'Score Counter', on: path.startsWith('/tools/score') },
 ];
 // SNS で共有したときの画像。ページごとの画像がなければサイト共通のカード画像（public/og-default.png）を使う
 const ogImage = new URL(image || '/og-default.png?v=3', Astro.site).href;
@@ -157,6 +158,7 @@ const siteLd = {
           <a href="/courts/" data-ja="コート一覧" data-en="Courts">コート一覧</a>
           {prefLinks.map((p) => <a href={p.href} data-ja={`${p.ja}のコート`} data-en={`Courts in ${p.en}`}>{p.ja}のコート</a>)}
           <a href="/this-week/" data-ja="今週のスケジュール" data-en="This week">今週のスケジュール</a>
+          <a href="/tools/score/" data-ja="スコアカウンター" data-en="Score counter">スコアカウンター</a>
           <a href="/events/" data-ja="イベント" data-en="Events">イベント</a>
           <a href="/events/submit/" data-ja="イベントの掲載" data-en="List your event">イベントの掲載</a>
           <a href="/blog/" data-ja="マガジン" data-en="Magazine">マガジン</a>
