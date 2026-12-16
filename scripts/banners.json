@@ -608,5 +608,49 @@
   "thumb": {
    "src": "/images/posts/sansan-ikebukuro-rooftop.jpg"
   }
+ },
+ "ppa-asia-tokyo-challenger-2026": {
+  "lines": [
+   [
+    [
+     "世界1位が",
+     false
+    ]
+   ],
+   [
+    [
+     "有明で",
+     false
+    ],
+    [
+     "2冠",
+     true
+    ]
+   ]
+  ],
+  "sub": "船水雄太と組んだ男子ダブルスも優勝"
+ },
+ "mlp-asia-2026-final": {
+  "lines": [
+   [
+    [
+     "MLP Asia",
+     false
+    ]
+   ],
+   [
+    [
+     "初代王者は",
+     false
+    ]
+   ],
+   [
+    [
+     "香港",
+     true
+    ]
+   ]
+  ],
+  "sub": "THE DOTS TOKYOは4位"
  }
 }
