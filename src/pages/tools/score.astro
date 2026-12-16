@@ -15,10 +15,10 @@ import Base from '../../layouts/Base.astro';
     <!-- コール -->
     <section class="sc-call" aria-live="polite">
       <p class="sc-call-num" id="call">0-0-2</p>
-      <p class="sc-call-note" id="note">Aチーム　右からサーブ</p>
+      <p class="sc-call-note" id="note">Aが右からサーブ、Cがレシーブ</p>
     </section>
 
-    <!-- コート：サーブとレシーブの場所だけを示す（上がBチーム、下がAチーム） -->
+    <!-- コート：サーブとレシーブの場所だけを示す（上が相手チームのC・D、下が自チームのA・B） -->
     <section class="sc-court" aria-label="サーブとレシーブの位置">
       <div class="sc-half"><div class="sc-cell" id="cB0"></div><div class="sc-cell" id="cB1"></div></div>
       <div class="sc-net"></div>
@@ -27,8 +27,8 @@ import Base from '../../layouts/Base.astro';
 
     <!-- 操作：ラリーを取ったチームを押す（上がB、下がA。コートの図と同じ並び） -->
     <section class="sc-btns">
-      <button type="button" class="sc-win b" data-win="B"><span class="sc-win-name" data-name="B">Bチーム</span><b id="scoreB">0</b></button>
-      <button type="button" class="sc-win a" data-win="A"><span class="sc-win-name" data-name="A">Aチーム</span><b id="scoreA">0</b></button>
+      <button type="button" class="sc-win b" data-win="B"><span class="sc-win-name" data-name="B">相手チーム</span><b id="scoreB">0</b></button>
+      <button type="button" class="sc-win a" data-win="A"><span class="sc-win-name" data-name="A">自チーム</span><b id="scoreA">0</b></button>
     </section>
     <p class="sc-hint">ラリーを取ったチームを押す</p>
     <div class="sc-sub">
@@ -50,19 +50,21 @@ import Base from '../../layouts/Base.astro';
 
     <!-- 設定 -->
     <details class="sc-settings">
-      <summary>設定（ダブルス・シングルス、チーム名、点数）</summary>
+      <summary>設定（ダブルス・シングルス、選手名、点数）</summary>
       <div class="sc-form">
         <div class="sc-mode" role="group" aria-label="種目">
           <button type="button" data-mode="doubles" class="on">ダブルス</button>
           <button type="button" data-mode="singles">シングルス</button>
         </div>
-        <label>Aチームの名前<input id="nameA" maxlength="12" placeholder="Aチーム" /></label>
-        <label>Bチームの名前<input id="nameB" maxlength="12" placeholder="Bチーム" /></label>
+        <div class="sc-players">
+          <span>自チーム</span><input id="pA0" maxlength="6" placeholder="A" aria-label="自チーム1人目" /><input id="pA1" maxlength="6" placeholder="B" aria-label="自チーム2人目" />
+          <span>相手チーム</span><input id="pB0" maxlength="6" placeholder="C" aria-label="相手チーム1人目" /><input id="pB1" maxlength="6" placeholder="D" aria-label="相手チーム2人目" />
+        </div>
         <label>何点先取
           <select id="target"><option value="11">11点（2点差）</option><option value="15">15点（2点差）</option><option value="21">21点（2点差）</option></select>
         </label>
         <label>最初にサーブするチーム
-          <select id="first"><option value="A">Aチーム</option><option value="B">Bチーム</option></select>
+          <select id="first"><option value="A">自チーム</option><option value="B">相手チーム</option></select>
         </label>
         <label class="sc-check"><input type="checkbox" id="keepAwake" checked />使っている間は画面を消さない</label>
       </div>
@@ -71,7 +73,7 @@ import Base from '../../layouts/Base.astro';
     <!-- 使い方 -->
     <section class="sc-help prose">
       <h2>使い方</h2>
-      <p>ラリーが終わるたびに、そのラリーを取ったチームのボタンを押すだけです。コールの3つの数字は、サーブ側の点数、レシーブ側の点数、何人目のサーバーかの順です。コートの図では、黄緑のマスがサーブを打つ位置、グレーのマスがレシーブする位置です。押し間違えたときは「ひとつ戻す」で直せます。</p>
+      <p>ラリーが終わるたびに、そのラリーを取ったチームのボタンを押すだけです。コールの3つの数字は、サーブ側の点数、レシーブ側の点数、何人目のサーバーかの順です。コートの図では、黄緑のマスがサーブを打つ人、グレーのマスがレシーブする人です。選手名は設定で変えられます。押し間違えたときは「ひとつ戻す」で直せます。</p>
       <p>ダブルスは「0-0-2」から始まり、最初のチームはサーバー1人だけでスタートします。サーブ側がラリーを取ると1点が入り、サーブ側の2人が左右を入れ替えて、同じ人が続けてサーブします。レシーブ側がラリーを取ると、サーブ権がパートナー、そして相手チームへと移ります。くわしくは<a href="/blog/doubles-scoring/">ダブルスの点数と立つ場所の解説</a>と<a href="/blog/pickleball-rules-beginner/">ルールの記事</a>で、図つきで紹介しています。</p>
       <p>試合の途中経過はこのスマホの中だけに保存されるので、画面を閉じても続きから使えます。</p>
     </section>
@@ -87,7 +89,11 @@ import Base from '../../layouts/Base.astro';
 
     .sc-court { width: 60%; margin: 0 auto 16px; border: 3px solid var(--ink); border-radius: 6px; overflow: hidden; }
     .sc-half { display: grid; grid-template-columns: 1fr 1fr; }
-    .sc-half + .sc-net + .sc-half .sc-cell, .sc-half .sc-cell { height: 44px; display: grid; place-items: center; font-size: .72rem; font-weight: 800; color: var(--ink); }
+    .sc-half .sc-cell { height: 54px; display: grid; place-items: center; font-size: .72rem; font-weight: 800; color: var(--ink); }
+    .sc-half .sc-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; color: #9aa8ab; }
+    .sc-half .sc-cell b { font-size: 1.1rem; line-height: 1.1; }
+    .sc-half .sc-cell small { font-size: .62rem; font-weight: 800; }
+    .sc-cell.serve, .sc-cell.recv { color: var(--ink) !important; }
     .sc-half .sc-cell + .sc-cell { border-left: 2px solid var(--ink); }
     .sc-net { height: 3px; background: var(--ink); }
     .sc-cell.serve { background: var(--ball); }
@@ -116,6 +122,8 @@ import Base from '../../layouts/Base.astro';
     .sc-mode { display: flex; border: 1.5px solid var(--ink); border-radius: 999px; overflow: hidden; justify-self: start; }
     .sc-mode button { padding: 7px 16px; font: inherit; font-size: .85rem; font-weight: 700; background: #fff; color: var(--ink); border: 0; cursor: pointer; }
     .sc-mode button.on { background: var(--ink); color: #fff; }
+    .sc-players { display: grid; grid-template-columns: auto 1fr 1fr; gap: 6px 8px; align-items: center; font-size: .85rem; font-weight: 700; color: var(--ink); }
+    .sc-players input { font: inherit; padding: 8px 10px; border: 1px solid #cbd5d8; border-radius: 8px; min-width: 0; }
     .sc-form label { display: grid; gap: 4px; font-size: .85rem; font-weight: 700; color: var(--ink); }
     .sc-form input:not([type=checkbox]), .sc-form select { font: inherit; padding: 9px 10px; border: 1px solid #cbd5d8; border-radius: 8px; }
     .sc-form .sc-check { display: flex; align-items: center; gap: 8px; font-weight: 600; }
@@ -126,7 +134,7 @@ import Base from '../../layouts/Base.astro';
 
   <script>
     type T = 'A' | 'B';
-    type S = { opening?: boolean; mode: 'doubles' | 'singles'; target: number; first: T; names: Record<T, string>; score: Record<T, number>; serving: T; num: 1 | 2; server: 0 | 1; right: Record<T, 0 | 1> };
+    type S = { opening?: boolean; mode: 'doubles' | 'singles'; target: number; first: T; names: Record<T, string>; players: Record<T, [string, string]>; score: Record<T, number>; serving: T; num: 1 | 2; server: 0 | 1; right: Record<T, 0 | 1> };
     const KEY = 'pt-score-v1';
     const $ = (id: string) => document.getElementById(id)!;
     const other = (t: T): T => (t === 'A' ? 'B' : 'A');
@@ -134,7 +142,7 @@ import Base from '../../layouts/Base.astro';
     const fresh = (prev?: Partial<S>): S => {
       const first = (prev?.first ?? 'A') as T;
       return {
-        mode: prev?.mode ?? 'doubles', target: prev?.target ?? 11, first, names: prev?.names ?? { A: 'Aチーム', B: 'Bチーム' },
+        mode: prev?.mode ?? 'doubles', target: prev?.target ?? 11, first, names: { A: '自チーム', B: '相手チーム' }, players: prev?.players ?? { A: ['A', 'B'], B: ['C', 'D'] },
         score: { A: 0, B: 0 }, serving: first,
         // ダブルスは 0-0-2 から（最初のチームはサーバー1人だけ）
         num: (prev?.mode ?? 'doubles') === 'doubles' ? 2 : 1,
@@ -147,6 +155,8 @@ import Base from '../../layouts/Base.astro';
     let s: S = fresh();
     let hist: S[] = [];
     try { const saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved?.s) { s = saved.s; hist = saved.hist || []; } } catch {}
+    s.names = { A: '自チーム', B: '相手チーム' };
+    if (!s.players) s.players = { A: ['A', 'B'], B: ['C', 'D'] };
     const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ s, hist: hist.slice(-200) })); } catch {} };
     const clone = (x: S): S => JSON.parse(JSON.stringify(x));
 
@@ -184,8 +194,12 @@ import Base from '../../layouts/Base.astro';
 
       // サーブの位置：ダブルスは今サーバーが立っている側、シングルスは得点が偶数なら右・奇数なら左
       const serveSide = s.mode === 'doubles' ? sideOf(sv, s.server) : (s.score[sv] % 2 === 0 ? 'R' : 'L');
-      const n = s.names[sv];
-      $('note').textContent = `${n}　${serveSide === 'R' ? '右' : '左'}からサーブ`;
+      // その側に立っている選手（ダブルス：right[t] が右側の人。シングルス：1人目だけ）
+      const who = (t: T, side: 'R' | 'L') => s.mode === 'doubles'
+        ? s.players[t][side === 'R' ? s.right[t] : (1 - s.right[t])]
+        : (side === serveSide ? s.players[t][0] : '');
+      const srv = who(sv, serveSide), rcv = who(rv, serveSide);
+      $('note').textContent = `${srv}が${serveSide === 'R' ? '右' : '左'}からサーブ、${rcv}がレシーブ`;
 
       // 図：A は下（画面の右＝Aの右）、B は上（画面の左＝Bの右）。サーブとレシーブのマスだけ示す
       (['A', 'B'] as T[]).forEach((t) => {
@@ -195,14 +209,19 @@ import Base from '../../layouts/Base.astro';
           const isServe = t === sv && side === serveSide;
           const isRecv = t === rv && side === serveSide;
           c.className = 'sc-cell' + (isServe ? ' serve' : isRecv ? ' recv' : '');
-          c.textContent = isServe ? 'サーブ' : isRecv ? 'レシーブ' : '';
+          c.innerHTML = '';
+          const nm = document.createElement('b'); nm.textContent = who(t, side as 'R' | 'L'); c.append(nm);
+          if (isServe || isRecv) { const tag = document.createElement('small'); tag.textContent = isServe ? 'サーブ' : 'レシーブ'; c.append(tag); }
         });
       });
       document.querySelectorAll<HTMLElement>('.sc-win').forEach((b) => b.classList.toggle('serving', b.dataset.win === sv));
 
       document.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach((b) => b.classList.toggle('on', b.dataset.mode === s.mode));
-      (document.getElementById('nameA') as HTMLInputElement).value = s.names.A === 'Aチーム' ? '' : s.names.A;
-      (document.getElementById('nameB') as HTMLInputElement).value = s.names.B === 'Bチーム' ? '' : s.names.B;
+      const DEF: Record<string, string> = { A0: 'A', A1: 'B', B0: 'C', B1: 'D' };
+      (['A', 'B'] as T[]).forEach((t) => [0, 1].forEach((i) => {
+        const inp = document.getElementById(`p${t}${i}`) as HTMLInputElement;
+        if (document.activeElement !== inp) inp.value = s.players[t][i] === DEF[`${t}${i}`] ? '' : s.players[t][i];
+      }));
       (document.getElementById('target') as HTMLSelectElement).value = String(s.target);
       (document.getElementById('first') as HTMLSelectElement).value = s.first;
 
@@ -231,9 +250,10 @@ import Base from '../../layouts/Base.astro';
       if (b.dataset.mode === s.mode) return;
       s.mode = b.dataset.mode as S['mode']; restart();
     }));
-    const setName = (t: T) => (e: Event) => { s.names[t] = (e.target as HTMLInputElement).value.trim() || `${t}チーム`; render(); save(); };
-    $('nameA').addEventListener('input', setName('A'));
-    $('nameB').addEventListener('input', setName('B'));
+    (['A', 'B'] as T[]).forEach((t) => [0, 1].forEach((i) => {
+      const inp = $(`p${t}${i}`) as HTMLInputElement;
+      inp.addEventListener('input', () => { s.players[t][i] = inp.value.trim() || inp.placeholder; render(); save(); });
+    }));
     $('target').addEventListener('change', (e) => { s.target = Number((e.target as HTMLSelectElement).value); render(); save(); });
     $('first').addEventListener('change', (e) => { s.first = (e.target as HTMLSelectElement).value as T; if (s.score.A + s.score.B === 0) restart(); else save(); });
 
