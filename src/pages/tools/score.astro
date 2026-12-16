@@ -40,31 +40,38 @@ const ld = {
       <p class="sc-call-note" id="note">Aが右からサーブ、Cがレシーブ</p>
     </section>
 
-    <!-- 試合前だけ：最初にサーブするチームを選ぶ -->
-    <div class="sc-first" id="firstBox">
-      <span>最初のサーブ</span>
-      <div class="sc-mode" role="group" aria-label="最初にサーブするチーム">
-        <button type="button" data-first="A">自チーム</button>
-        <button type="button" data-first="B">相手チーム</button>
+    <!-- 試合前だけ：種目と最初のサーブを選ぶ（1点目が入ると消える） -->
+    <div class="sc-pre" id="firstBox">
+      <div class="sc-seg" role="group" aria-label="種目">
+        <button type="button" data-mode="doubles">ダブルス</button>
+        <button type="button" data-mode="singles">シングルス</button>
+      </div>
+      <div class="sc-seg" role="group" aria-label="最初にサーブするチーム">
+        <button type="button" data-first="B">相手が先にサーブ</button>
+        <button type="button" data-first="A">自チームが先にサーブ</button>
       </div>
     </div>
 
-    <!-- コート：サーブとレシーブの場所だけを示す（上が相手チームのC・D、下が自チームのA・B） -->
-    <section class="sc-court" aria-label="サーブとレシーブの位置">
-      <div class="sc-half"><div class="sc-cell" id="cB0"></div><div class="sc-cell" id="cB1"></div></div>
-      <div class="sc-net"></div>
-      <div class="sc-half"><div class="sc-cell" id="cA0"></div><div class="sc-cell" id="cA1"></div></div>
+    <!-- コート（実際の比率 44×20ft を横向きに）。左半分が相手、右半分が自チーム。ラリーを取った側をタップ -->
+    <p class="sc-hint">ラリーを取ったチームの側をタップ</p>
+    <section class="sc-board">
+      <button type="button" class="sc-side" data-win="B" aria-label="相手チームがラリーを取った">
+        <span class="sc-head"><span data-name="B">相手チーム</span><b id="scoreB">0</b></span>
+        <span class="sc-surr"><span class="sc-half left">
+          <span class="sc-box top" id="cB0"></span><span class="sc-box bottom" id="cB1"></span><span class="sc-kit"></span>
+        </span></span>
+      </button>
+      <button type="button" class="sc-side" data-win="A" aria-label="自チームがラリーを取った">
+        <span class="sc-head"><span data-name="A">自チーム</span><b id="scoreA">0</b></span>
+        <span class="sc-surr"><span class="sc-half right">
+          <span class="sc-kit"></span><span class="sc-box top" id="cA0"></span><span class="sc-box bottom" id="cA1"></span>
+        </span></span>
+      </button>
     </section>
 
-    <!-- 操作：ラリーを取ったチームを押す（上がB、下がA。コートの図と同じ並び） -->
-    <section class="sc-btns">
-      <button type="button" class="sc-win b" data-win="B"><span class="sc-win-name" data-name="B">相手チーム</span><b id="scoreB">0</b></button>
-      <button type="button" class="sc-win a" data-win="A"><span class="sc-win-name" data-name="A">自チーム</span><b id="scoreA">0</b></button>
-    </section>
-    <p class="sc-hint">ラリーを取ったチームを押す</p>
     <div class="sc-sub">
-      <button type="button" id="undo">ひとつ戻す</button>
-      <button type="button" id="reset">最初から</button>
+      <button type="button" id="undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span>ひとつ戻す</span></button>
+      <button type="button" id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg><span id="resetLabel">最初から</span></button>
     </div>
 
     <div class="sc-over" id="over" hidden>
@@ -81,12 +88,8 @@ const ld = {
 
     <!-- 設定 -->
     <details class="sc-settings">
-      <summary>設定（ダブルス・シングルス、選手名、点数）</summary>
+      <summary>設定（選手名・何点先取）</summary>
       <div class="sc-form">
-        <div class="sc-mode" role="group" aria-label="種目">
-          <button type="button" data-mode="doubles" class="on">ダブルス</button>
-          <button type="button" data-mode="singles">シングルス</button>
-        </div>
         <div class="sc-players">
           <span>自チーム</span><input id="pA0" maxlength="6" placeholder="A" aria-label="自チーム1人目" /><input id="pA1" maxlength="6" placeholder="B" aria-label="自チーム2人目" />
           <span>相手チーム</span><input id="pB0" maxlength="6" placeholder="C" aria-label="相手チーム1人目" /><input id="pB1" maxlength="6" placeholder="D" aria-label="相手チーム2人目" />
@@ -101,7 +104,7 @@ const ld = {
     <!-- 使い方 -->
     <section class="sc-help prose">
       <h2>使い方</h2>
-      <p>ラリーが終わるたびに、そのラリーを取ったチームのボタンを押すだけです。コールの3つの数字は、サーブ側の点数、レシーブ側の点数、何人目のサーバーかの順です。コートの図では、黄緑のマスがサーブを打つ人、グレーのマスがレシーブする人です。選手名は設定で変えられます。押し間違えたときは「ひとつ戻す」で直せます。</p>
+      <p>ラリーが終わるたびに、そのラリーを取ったチームの側のコートをタップするだけです。コールの3つの数字は、サーブ側の点数、レシーブ側の点数、何人目のサーバーかの順です。コートの図では、黄緑のマスがサーブを打つ人、白いマスがレシーブする人です。選手名は設定で変えられます。押し間違えたときは「ひとつ戻す」で直せます。</p>
       <p>ダブルスは「0-0-2」から始まり、最初のチームはサーバー1人だけでスタートします。サーブ側がラリーを取ると1点が入り、サーブ側の2人が左右を入れ替えて、同じ人が続けてサーブします。レシーブ側がラリーを取ると、サーブ権がパートナー、そして相手チームへと移ります。くわしくは<a href="/blog/doubles-scoring/">ダブルスの点数と立つ場所の解説</a>と<a href="/blog/pickleball-rules-beginner/">ルールの記事</a>で、図つきで紹介しています。</p>
       <p>試合の途中経過はこのスマホの中だけに保存されるので、画面を閉じても続きから使えます。</p>
 
@@ -116,33 +119,57 @@ const ld = {
 
   <style is:global>
     /* 図の中は script で作るので global（.sc の中だけに効く書き方にしている） */
-    .sc { max-width: 480px; margin: 0 auto; padding: 14px 16px 40px; }
+    .sc { max-width: 440px; margin: 0 auto; padding: 14px 16px 40px; }
     .sc-title { font-size: .9rem; font-weight: 800; color: var(--ink-soft); text-align: center; letter-spacing: .08em; }
-    .sc-call { text-align: center; margin: 6px 0 14px; }
-    .sc-call-num { font-family: var(--display); font-weight: 800; font-size: clamp(4rem, 24vw, 6rem); line-height: 1; letter-spacing: .02em; color: var(--ink); font-variant-numeric: tabular-nums; }
-    .sc-call-note { margin-top: 8px; font-size: 1rem; font-weight: 700; color: var(--ink); }
+    .sc-call { text-align: center; margin: 4px 0 12px; }
+    .sc-call-num { font-family: var(--display); font-weight: 800; font-size: clamp(3.6rem, 20vw, 5.2rem); line-height: 1; letter-spacing: .02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .sc-call-note { margin-top: 6px; font-size: .95rem; font-weight: 700; color: var(--ink); }
 
-    .sc-court { width: 60%; margin: 0 auto 16px; border: 3px solid var(--ink); border-radius: 6px; overflow: hidden; }
-    .sc-half { display: grid; grid-template-columns: 1fr 1fr; }
-    .sc-half .sc-cell { height: 54px; display: grid; place-items: center; font-size: .72rem; font-weight: 800; color: var(--ink); }
-    .sc-half .sc-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; color: #9aa8ab; }
-    .sc-half .sc-cell b { font-size: 1.1rem; line-height: 1.1; }
-    .sc-half .sc-cell small { font-size: .62rem; font-weight: 800; }
-    .sc-cell.serve, .sc-cell.recv { color: var(--ink) !important; }
-    .sc-half .sc-cell + .sc-cell { border-left: 2px solid var(--ink); }
-    .sc-net { height: 3px; background: var(--ink); }
-    .sc-cell.serve { background: var(--ball); }
-    .sc-cell.recv { background: #e6eef0; }
+    /* 試合前の選択：コートと同じ幅の切り替え */
+    .sc-pre { display: grid; gap: 8px; margin-bottom: 12px; }
+    .sc-pre[hidden] { display: none; }
+    .sc-seg { display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--ink); border-radius: 10px; overflow: hidden; }
+    .sc-seg button { padding: 10px 6px; font: inherit; font-size: .85rem; font-weight: 700; background: #fff; color: var(--ink); border: 0; cursor: pointer; }
+    .sc-seg button + button { border-left: 1.5px solid var(--ink); }
+    .sc-seg button.on { background: var(--ink); color: #fff; }
 
-    .sc-btns { display: grid; gap: 10px; }
-    .sc-win { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; border-radius: 14px; border: 2px solid var(--ink); background: #fff; color: var(--ink); font: inherit; cursor: pointer; touch-action: manipulation; }
-    .sc-win-name { font-size: 1.05rem; font-weight: 800; }
-    .sc-win b { font-family: var(--display); font-size: 2.6rem; line-height: 1; font-variant-numeric: tabular-nums; }
-    .sc-win.serving { background: var(--ink); color: #fff; }
-    .sc-win:active { transform: scale(.985); }
-    .sc-hint { text-align: center; font-size: .8rem; color: var(--ink-soft); margin-top: 8px; }
-    .sc-sub { display: flex; gap: 10px; justify-content: center; margin-top: 10px; }
-    .sc-sub button { padding: 8px 16px; border-radius: 999px; border: 1.5px solid #cbd5d8; background: #fff; color: var(--ink); font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+    .sc-hint { text-align: center; font-size: .82rem; font-weight: 700; color: var(--ink-soft); margin-bottom: 6px; }
+
+    /* コート：左右の半分がそれぞれボタン */
+    .sc-board { position: relative; display: grid; grid-template-columns: 1fr 1fr; border-radius: 12px; overflow: hidden; border: 2px solid var(--ink); }
+    .sc-side { display: flex; flex-direction: column; padding: 0; border: 0; background: #fff; font: inherit; cursor: pointer; touch-action: manipulation; color: var(--ink); }
+    /* ネット：中央に1本（左右の幅をそろえるため枠線ではなく重ねて描く） */
+    .sc-board::after { content: ''; position: absolute; top: 0; bottom: 0; left: calc(50% - 2px); width: 4px; background: var(--ink); pointer-events: none; }
+    .sc-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; font-size: .9rem; font-weight: 800; }
+    .sc-head b { font-family: var(--display); font-size: 2rem; line-height: 1; font-variant-numeric: tabular-nums; }
+    .sc-side.serving .sc-head { background: var(--ink); color: #fff; }
+    .sc-side:active .sc-half { filter: brightness(1.12); }
+
+    /* 半面 22ft×20ft。ネット側 7ft がキッチン、残りを中央線で左右のサービスコートに分ける */
+    .sc-half { display: grid; aspect-ratio: 22 / 20; grid-template-rows: 1fr 1fr; background: #2c6e8f; border: 3px solid #fff; }
+    .sc-surr { display: block; background: #1b4a5f; padding: 8px 0 8px 8px; }
+    .sc-side:last-child .sc-surr { padding: 8px 8px 8px 0; }
+    .sc-side:first-child .sc-half { border-right: 0; }
+    .sc-side:last-child .sc-half { border-left: 0; }
+    .sc-half.left { grid-template-columns: 15fr 7fr; }
+    .sc-half.right { grid-template-columns: 7fr 15fr; }
+    .sc-half.left .sc-box { grid-column: 1; }
+    .sc-half.left .sc-kit { grid-column: 2; grid-row: 1 / 3; border-left: 3px solid #fff; }
+    .sc-half.right .sc-kit { grid-column: 1; grid-row: 1 / 3; border-right: 3px solid #fff; }
+    .sc-half.right .sc-box { grid-column: 2; }
+    .sc-box.top { grid-row: 1; border-bottom: 1.5px solid #fff; }
+    .sc-box.bottom { grid-row: 2; border-top: 1.5px solid #fff; }
+    .sc-kit { background: #3b86a6; }
+    .sc-box { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: rgba(255, 255, 255, .55); }
+    .sc-box b { font-size: 1.25rem; line-height: 1; }
+    .sc-box small { font-size: .66rem; font-weight: 800; }
+    .sc-box.serve { background: var(--ball); color: var(--ink); }
+    .sc-box.recv { background: #fff; color: var(--ink); }
+
+    /* 下の操作：コートと同じ幅で2等分 */
+    .sc-sub { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+    .sc-sub button { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 11px 8px; border-radius: 10px; border: 1.5px solid #cbd5d8; background: #fff; color: var(--ink); font: inherit; font-size: .88rem; font-weight: 700; cursor: pointer; }
+    .sc-sub svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
     .sc-sub button.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
 
     .sc-over { position: fixed; inset: 0; z-index: 60; background: rgba(7, 30, 36, .6); display: grid; place-items: center; padding: 20px; }
@@ -154,11 +181,6 @@ const ld = {
     .sc-settings { margin-top: 22px; border-top: 1px solid #e5e7eb; padding-top: 12px; }
     .sc-settings summary { cursor: pointer; font-size: .85rem; font-weight: 700; color: var(--ink-soft); }
     .sc-form { display: grid; gap: 10px; margin-top: 12px; }
-    .sc-mode { display: flex; border: 1.5px solid var(--ink); border-radius: 999px; overflow: hidden; justify-self: start; }
-    .sc-mode button { padding: 7px 16px; font: inherit; font-size: .85rem; font-weight: 700; background: #fff; color: var(--ink); border: 0; cursor: pointer; }
-    .sc-mode button.on { background: var(--ink); color: #fff; }
-    .sc-first { display: flex; align-items: center; justify-content: center; gap: 10px; margin: -4px 0 14px; font-size: .85rem; font-weight: 700; color: var(--ink); }
-    .sc-first[hidden] { display: none; }
     .sc-players { display: grid; grid-template-columns: auto 1fr 1fr; gap: 6px 8px; align-items: center; font-size: .85rem; font-weight: 700; color: var(--ink); }
     .sc-players input { font: inherit; padding: 8px 10px; border: 1px solid #cbd5d8; border-radius: 8px; min-width: 0; }
     .sc-form label { display: grid; gap: 4px; font-size: .85rem; font-weight: 700; color: var(--ink); }
@@ -244,16 +266,16 @@ const ld = {
       (['A', 'B'] as T[]).forEach((t) => {
         [0, 1].forEach((i) => {
           const c = $(`c${t}${i}`);
-          const side = t === 'A' ? (i === 1 ? 'R' : 'L') : (i === 0 ? 'R' : 'L');
+          const side = t === 'A' ? (i === 0 ? 'R' : 'L') : (i === 0 ? 'L' : 'R');
           const isServe = t === sv && side === serveSide;
           const isRecv = t === rv && side === serveSide;
-          c.className = 'sc-cell' + (isServe ? ' serve' : isRecv ? ' recv' : '');
+          c.className = `sc-box ${i === 0 ? 'top' : 'bottom'}` + (isServe ? ' serve' : isRecv ? ' recv' : '');
           c.innerHTML = '';
           const nm = document.createElement('b'); nm.textContent = who(t, side as 'R' | 'L'); c.append(nm);
           if (isServe || isRecv) { const tag = document.createElement('small'); tag.textContent = isServe ? 'サーブ' : 'レシーブ'; c.append(tag); }
         });
       });
-      document.querySelectorAll<HTMLElement>('.sc-win').forEach((b) => b.classList.toggle('serving', b.dataset.win === sv));
+      document.querySelectorAll<HTMLElement>('.sc-side').forEach((b) => b.classList.toggle('serving', b.dataset.win === sv));
 
       document.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach((b) => b.classList.toggle('on', b.dataset.mode === s.mode));
       const DEF: Record<string, string> = { A0: 'A', A1: 'B', B0: 'C', B1: 'D' };
@@ -281,9 +303,9 @@ const ld = {
     // 「最初から」は2回押しで確定（誤操作防止。ブラウザの確認ダイアログは使わない）
     let armed = 0;
     function confirmReset() {
-      const btn = $('reset');
+      const btn = $('resetLabel');
       if (Date.now() - armed < 3000) { btn.textContent = '最初から'; return true; }
-      armed = Date.now(); btn.textContent = 'もう一度押すとリセット';
+      armed = Date.now(); btn.textContent = 'もう一度押す';
       setTimeout(() => (btn.textContent = '最初から'), 3000);
       return false;
     }
