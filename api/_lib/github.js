@@ -44,7 +44,7 @@ export async function listDir(path) {
 }
 
 /** files から、base の上に積むコミットを作る（ブランチはまだ動かさない） */
-async function makeCommit(baseSha, message, files) {
+async function makeCommit(baseSha, message, files, authorName = 'Pickleball Tokyo 掲載フォーム') {
   const baseCommit = await gh(`/git/commits/${baseSha}`);
   const tree = [];
   for (const f of files) {
@@ -57,7 +57,7 @@ async function makeCommit(baseSha, message, files) {
   const newTree = await gh('/git/trees', { method: 'POST', body: { base_tree: baseCommit.tree.sha, tree } });
   return gh('/git/commits', {
     method: 'POST',
-    body: { message, tree: newTree.sha, parents: [baseSha], author: { name: 'Pickleball Tokyo 掲載フォーム', email: 'noreply@pickleball-tokyo.com' } },
+    body: { message, tree: newTree.sha, parents: [baseSha], author: { name: authorName, email: 'noreply@pickleball-tokyo.com' } },
   });
 }
 
@@ -96,4 +96,21 @@ export async function mergeBranch(branch, message) {
 
 export async function deleteBranch(branch) {
   try { await gh(`/git/refs/heads/${branch}`, { method: 'DELETE', allow404: true }); } catch (e) { console.error('delete branch failed', e.message); }
+}
+
+/**
+ * main に直接コミットして公開する（編集モードの保存）。
+ * 途中で main が進んでいたら（ほかの更新と重なったら）一度だけ最新の main で作り直す
+ */
+export async function commitToMain({ message, files, authorName }) {
+  for (let i = 0; i < 2; i++) {
+    const ref = await gh(`/git/ref/heads/${BASE}`);
+    const commit = await makeCommit(ref.object.sha, message, files, authorName);
+    try {
+      await gh(`/git/refs/heads/${BASE}`, { method: 'PATCH', body: { sha: commit.sha, force: false } });
+      return commit.sha;
+    } catch (e) {
+      if (i === 1) throw e;
+    }
+  }
 }
