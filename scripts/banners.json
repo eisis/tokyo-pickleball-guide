@@ -99,7 +99,16 @@
     ]
    ]
   ],
-  "sub": "MLP Asia 2026、6チームが参戦"
+  "sub": "MLP Asia 2026、6チームが参戦",
+  "thumb": {
+   "src": "/images/posts/sansan-ikebukuro-indoor.jpg",
+   "box": [
+    0,
+    560,
+    1210,
+    1240
+   ]
+  }
  },
  "golf-to-pickleball": {
   "lines": [
@@ -280,7 +289,10 @@
     ]
    ]
   ],
-  "sub": "夜遅くまで開いている駅近の屋内"
+  "sub": "夜遅くまで開いている駅近の屋内",
+  "thumb": {
+   "src": "/images/courts/pickle-bang-theory.jpg"
+  }
  },
  "asics-pickleball-connect": {
   "lines": [
@@ -433,7 +445,10 @@
     ]
    ]
   ],
-  "sub": "プレー人口・賞金・TV中継・セレブ"
+  "sub": "プレー人口・賞金・TV中継・セレブ",
+  "thumb": {
+   "src": "/images/posts/pickle-parks-otemachi-play.jpg"
+  }
  },
  "start-with-friends": {
   "lines": [
@@ -456,7 +471,10 @@
     ]
    ]
   ],
-  "sub": "道具がなくても、今週末から"
+  "sub": "道具がなくても、今週末から",
+  "thumb": {
+   "src": "/images/posts/sansan-ikebukuro-paddles.jpg"
+  }
  },
  "sansan-ikebukuro-review": {
   "image": "/images/posts/sansan-ikebukuro-cover.jpg",
@@ -572,7 +590,10 @@
     ]
    ]
   ],
-  "sub": "今年オープンしたピックルボールコート"
+  "sub": "今年オープンしたピックルボールコート",
+  "thumb": {
+   "src": "/images/courts/picklr-toyosu.jpg"
+  }
  },
  "pickleball-rules-beginner": {
   "lines": [
@@ -589,6 +610,9 @@
     ]
    ]
   ],
-  "sub": "初心者向けにやさしく解説"
+  "sub": "初心者向けにやさしく解説",
+  "thumb": {
+   "src": "/images/posts/sansan-ikebukuro-rooftop.jpg"
+  }
  }
 }
