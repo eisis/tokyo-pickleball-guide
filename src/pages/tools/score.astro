@@ -18,6 +18,15 @@ import Base from '../../layouts/Base.astro';
       <p class="sc-call-note" id="note">Aが右からサーブ、Cがレシーブ</p>
     </section>
 
+    <!-- 試合前だけ：最初にサーブするチームを選ぶ -->
+    <div class="sc-first" id="firstBox">
+      <span>最初のサーブ</span>
+      <div class="sc-mode" role="group" aria-label="最初にサーブするチーム">
+        <button type="button" data-first="A">自チーム</button>
+        <button type="button" data-first="B">相手チーム</button>
+      </div>
+    </div>
+
     <!-- コート：サーブとレシーブの場所だけを示す（上が相手チームのC・D、下が自チームのA・B） -->
     <section class="sc-court" aria-label="サーブとレシーブの位置">
       <div class="sc-half"><div class="sc-cell" id="cB0"></div><div class="sc-cell" id="cB1"></div></div>
@@ -62,9 +71,6 @@ import Base from '../../layouts/Base.astro';
         </div>
         <label>何点先取
           <select id="target"><option value="11">11点（2点差）</option><option value="15">15点（2点差）</option><option value="21">21点（2点差）</option></select>
-        </label>
-        <label>最初にサーブするチーム
-          <select id="first"><option value="A">自チーム</option><option value="B">相手チーム</option></select>
         </label>
         <label class="sc-check"><input type="checkbox" id="keepAwake" checked />使っている間は画面を消さない</label>
       </div>
@@ -122,6 +128,8 @@ import Base from '../../layouts/Base.astro';
     .sc-mode { display: flex; border: 1.5px solid var(--ink); border-radius: 999px; overflow: hidden; justify-self: start; }
     .sc-mode button { padding: 7px 16px; font: inherit; font-size: .85rem; font-weight: 700; background: #fff; color: var(--ink); border: 0; cursor: pointer; }
     .sc-mode button.on { background: var(--ink); color: #fff; }
+    .sc-first { display: flex; align-items: center; justify-content: center; gap: 10px; margin: -4px 0 14px; font-size: .85rem; font-weight: 700; color: var(--ink); }
+    .sc-first[hidden] { display: none; }
     .sc-players { display: grid; grid-template-columns: auto 1fr 1fr; gap: 6px 8px; align-items: center; font-size: .85rem; font-weight: 700; color: var(--ink); }
     .sc-players input { font: inherit; padding: 8px 10px; border: 1px solid #cbd5d8; border-radius: 8px; min-width: 0; }
     .sc-form label { display: grid; gap: 4px; font-size: .85rem; font-weight: 700; color: var(--ink); }
@@ -223,7 +231,9 @@ import Base from '../../layouts/Base.astro';
         if (document.activeElement !== inp) inp.value = s.players[t][i] === DEF[`${t}${i}`] ? '' : s.players[t][i];
       }));
       (document.getElementById('target') as HTMLSelectElement).value = String(s.target);
-      (document.getElementById('first') as HTMLSelectElement).value = s.first;
+      // 1点目が入るまでは最初のサーブを選べる
+      $('firstBox').hidden = hist.length > 0;
+      document.querySelectorAll<HTMLButtonElement>('[data-first]').forEach((b) => b.classList.toggle('on', b.dataset.first === s.first));
 
       const w = gameOver();
       $('over').hidden = !w;
@@ -255,7 +265,10 @@ import Base from '../../layouts/Base.astro';
       inp.addEventListener('input', () => { s.players[t][i] = inp.value.trim() || inp.placeholder; render(); save(); });
     }));
     $('target').addEventListener('change', (e) => { s.target = Number((e.target as HTMLSelectElement).value); render(); save(); });
-    $('first').addEventListener('change', (e) => { s.first = (e.target as HTMLSelectElement).value as T; if (s.score.A + s.score.B === 0) restart(); else save(); });
+    document.querySelectorAll<HTMLButtonElement>('[data-first]').forEach((b) => b.addEventListener('click', () => {
+      if (hist.length > 0 || b.dataset.first === s.first) return;
+      s.first = b.dataset.first as T; restart();
+    }));
 
     // 画面を消さない（対応しているブラウザのみ）
     let lock: any = null;
