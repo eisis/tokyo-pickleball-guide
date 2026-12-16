@@ -40,7 +40,7 @@ const TOOLS = [
   { href: '/this-week/', ja: '今週のスケジュール', en: 'This Week', on: path.startsWith('/this-week') || path.startsWith('/events') },
 ];
 // SNS で共有したときの画像。ページごとの画像がなければサイト共通のカード画像（public/og-default.png）を使う
-const ogImage = new URL(image || '/og-default.png?v=2', Astro.site).href;
+const ogImage = new URL(image || '/og-default.png?v=3', Astro.site).href;
 const siteName = SITE.name;
 const fullTitle = title === siteName ? title : `${title} | ${siteName}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -48,7 +48,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const siteLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'WebSite', '@id': `${SITE.url}/#website`, name: SITE.name, url: `${SITE.url}/`, inLanguage: 'ja', publisher: { '@id': `${SITE.url}/#org` } },
+    { '@type': 'WebSite', '@id': `${SITE.url}/#website`, name: SITE.name, alternateName: ['ピックルボール東京', '東京発のピックルボール・マガジン'], description: SITE.description, url: `${SITE.url}/`, inLanguage: 'ja', publisher: { '@id': `${SITE.url}/#org` } },
     {
       '@type': 'Organization',
       '@id': `${SITE.url}/#org`,

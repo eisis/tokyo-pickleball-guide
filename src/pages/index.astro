@@ -44,7 +44,7 @@ const areas = (Object.keys(PREFECTURES) as (keyof typeof PREFECTURES)[])
   .map((p) => ({ id: p, ...PREFECTURES[p], count: courts.filter((c) => c.data.prefecture === p).length }));
 ---
 
-<Base title="ピックルボールの総合マガジン｜はじめ方・プロ・コート情報" description={SITE.description} en mag>
+<Base title="東京発のピックルボール・マガジン｜プロ・ギア・大会・はじめ方・コート情報" description={SITE.description} en mag>
   <main class="mag-page">
     <h1 class="visually-hidden">Pickleball Tokyo｜東京発のピックルボール・マガジン</h1>
 

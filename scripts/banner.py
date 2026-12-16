@@ -1,6 +1,7 @@
 # 記事のバナー（16:9・1600×900）を、すべて同じ型で作る。
 #   python3 scripts/banner.py            … 全記事
 #   python3 scripts/banner.py 記事ID ...  … 指定した記事だけ
+#   python3 scripts/banner.py --og       … サイト共通のカード画像（public/og-default.png）
 # 型：深い色の背景／左にカテゴリーの印・見出し（大事な言葉だけボール色）・ひとこと／右に写真（なければコートの線の模様）／右下に誌名
 # 記事ごとの見出し・写真は scripts/banners.json に書く。書いていない記事は、タイトル（｜の前）とカテゴリーから自動で作る。
 # 作った画像は public/images/posts/<記事ID>-banner.jpg。記事の front matter に banner の行がなければ足す。
@@ -14,12 +15,13 @@ POSTS = os.path.join(ROOT, 'src/content/posts')
 PUB = os.path.join(ROOT, 'public')
 SPEC = json.load(open(os.path.join(ROOT, 'scripts/banners.json'), encoding='utf-8'))
 W, H = 1600, 900
-BG = '#0c1c21'
+BG = '#f4f1e8'   # 紙のような生成り色（明るく、威圧感のない誌面）
+INK = '#10262b'
 BALL = '#d7f23a'
 # カテゴリーの色（サイトのカテゴリーバーと同じ。暗い背景で読める明るさ）
 CAT = {
-  'guide': ('はじめる', '#3dd3c0'), 'news': ('ニュース・特集', '#ff8a6e'), 'event': ('大会・イベント', '#ab97ff'),
-  'review': ('コートレビュー', '#f5b847'), 'roundup': ('まとめ', '#7cc4ff'),
+  'guide': ('はじめる', '#0f8a7e'), 'news': ('ニュース・特集', '#e2553a'), 'event': ('大会・イベント', '#6d4fd6'),
+  'review': ('コートレビュー', '#c27c0e'), 'roundup': ('まとめ', '#1d5f86'),
 }
 SERIES = {'player-file': 'PLAYER FILE', 'gear-file': 'GEAR FILE'}
 PARSER = budoux.load_default_japanese_parser()
@@ -89,24 +91,24 @@ def html(pid, fm):
     visual = f'<div class="panel type"><span style="color:{color}">{en}</span></div>'
   return f'''<html><head><meta charset="utf-8"><style>
 *{{box-sizing:border-box;margin:0}}
-.b{{width:{W}px;height:{H}px;background:{BG};position:relative;overflow:hidden;font-family:'Noto Sans CJK JP',sans-serif;color:#fff}}
-.panel{{position:absolute;right:0;top:0;width:640px;height:100%;background:#13292f;display:flex;align-items:center;justify-content:center;overflow:hidden}}
-.panel .whole{{max-width:580px;max-height:780px;border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.35);display:block}}
+.b{{width:{W}px;height:{H}px;background:{BG};position:relative;overflow:hidden;font-family:'Noto Sans CJK JP',sans-serif;color:{INK}}}
+.panel{{position:absolute;right:0;top:0;width:640px;height:100%;background:#e9e4d6;display:flex;align-items:center;justify-content:center;overflow:hidden}}
+.panel .whole{{max-width:580px;max-height:780px;border-radius:10px;box-shadow:0 14px 34px rgba(16,38,43,.18);display:block}}
 .panel .fill{{position:absolute;inset:0;background-size:cover;background-position:center}}
 .panel.type span{{font-family:'Noto Sans',sans-serif;font-weight:900;font-size:150px;letter-spacing:-.02em;writing-mode:vertical-rl;transform:rotate(180deg);opacity:.9}}
 .credit{{position:absolute;right:20px;bottom:16px;z-index:2;font-size:18px;color:rgba(255,255,255,.75);text-shadow:0 1px 6px rgba(0,0,0,.5)}}
 .motif{{position:absolute;right:0;top:0;width:760px;height:100%}}
 .txt{{position:absolute;left:96px;top:0;bottom:0;width:{TW}px;display:flex;flex-direction:column;justify-content:center;z-index:2}}
-.kicker{{display:flex;align-items:center;gap:16px;font-weight:700;font-size:32px;letter-spacing:.04em;color:rgba(255,255,255,.88);margin-bottom:34px}}
+.kicker{{display:flex;align-items:center;gap:16px;font-weight:700;font-size:32px;letter-spacing:.04em;color:{INK};margin-bottom:34px}}
 .kicker i{{width:18px;height:18px;border-radius:4px;display:block}}
-.series{{align-self:flex-start;background:{BALL};color:#0f3d33;font-weight:900;font-size:28px;letter-spacing:.14em;padding:8px 20px;border-radius:6px;margin-bottom:34px}}
+.series{{align-self:flex-start;background:{INK};color:{BALL};font-weight:900;font-size:28px;letter-spacing:.14em;padding:8px 20px;border-radius:6px;margin-bottom:34px}}
 .l{{font-weight:900;font-size:96px;line-height:1.22;letter-spacing:-.01em;white-space:nowrap}}
 .h{{width:{TW}px}}
 .l.auto{{white-space:normal;word-break:keep-all;overflow-wrap:normal;font-size:84px;line-height:1.28}}
-.l .a{{color:{BALL}}}
-.sub{{font-weight:700;font-size:36px;line-height:1.5;color:rgba(255,255,255,.72);margin-top:34px}}
+.l .a{{background:linear-gradient(transparent 60%,{BALL} 60%,{BALL} 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}}
+.sub{{font-weight:700;font-size:36px;line-height:1.5;color:rgba(16,38,43,.66);margin-top:34px}}
 .brand{{position:absolute;left:96px;bottom:56px;z-index:3;display:flex;align-items:center;gap:12px;font-family:'Noto Sans',sans-serif;font-weight:800;font-size:24px;letter-spacing:.22em}}
-.brand i{{width:12px;height:12px;border-radius:50%;background:{BALL}}}
+.brand i{{width:14px;height:14px;border-radius:50%;background:{BALL};box-shadow:inset 0 0 0 2px {INK}}}
 .rule{{position:absolute;left:96px;top:72px;width:72px;height:6px;background:{color};z-index:3}}
 </style></head><body><div class="b">
 {visual}
@@ -147,5 +149,44 @@ def main(ids):
     b.close()
 
 
+
+
+
+def og_card():
+  """サイト共通のカード画像（public/og-default.png・1200×630）。検索結果のサムネイルや SNS で共有したときに出る"""
+  logo = 'data:image/png;base64,' + base64.b64encode(open(os.path.join(PUB, 'logo-mark.png'), 'rb').read()).decode()
+  html_ = f'''<html><head><meta charset="utf-8"><style>
+*{{box-sizing:border-box;margin:0}}
+.b{{width:1200px;height:630px;background:{BG};position:relative;overflow:hidden;font-family:'Noto Sans CJK JP',sans-serif;color:{INK}}}
+.rule{{position:absolute;left:80px;top:64px;width:64px;height:6px;background:{INK}}}
+.t{{position:absolute;left:80px;top:150px;width:700px}}
+.en{{font-family:'Noto Sans',sans-serif;font-weight:900;font-size:76px;letter-spacing:-.02em;line-height:1}}
+.en span{{color:#0f8a7e}}
+.ja{{margin-top:30px;font-weight:900;font-size:46px;line-height:1.35}}
+.ja b{{background:linear-gradient(transparent 60%,{BALL} 60%,{BALL} 92%,transparent 92%)}}
+.sub{{margin-top:22px;font-weight:700;font-size:26px;color:rgba(16,38,43,.66);line-height:1.6}}
+.panel{{position:absolute;right:0;top:0;width:340px;height:100%;background:#e9e4d6;display:flex;align-items:center;justify-content:center}}
+.panel img{{width:200px;height:200px;border-radius:40px;box-shadow:0 14px 34px rgba(16,38,43,.18)}}
+.brand{{position:absolute;left:80px;bottom:52px;font-family:'Noto Sans',sans-serif;font-weight:800;font-size:20px;letter-spacing:.22em;display:flex;align-items:center;gap:10px}}
+.brand i{{width:12px;height:12px;border-radius:50%;background:{BALL};box-shadow:inset 0 0 0 2px {INK}}}
+</style></head><body><div class="b">
+<div class="rule"></div>
+<div class="t"><div class="en">Pickleball <span>Tokyo</span></div>
+<div class="ja">東京発の<b>ピックルボール</b>・<br>マガジン</div>
+<div class="sub">プロ・ギア・大会・はじめ方・東京近郊のコート<br>毎日更新</div></div>
+<div class="panel"><img src="{logo}"></div>
+<div class="brand"><i></i>PICKLEBALL-TOKYO.COM</div>
+</div></body></html>'''
+  with sync_playwright() as p:
+    b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1200, 'height': 630})
+    pg.set_content(html_); pg.wait_for_timeout(200)
+    pg.screenshot(path=os.path.join(PUB, 'og-default.png'), clip={'x': 0, 'y': 0, 'width': 1200, 'height': 630})
+    b.close()
+  print('ok og-default.png')
+
+
 if __name__ == '__main__':
-  main(sys.argv[1:])
+  if sys.argv[1:] == ['--og']:
+    og_card()
+  else:
+    main(sys.argv[1:])

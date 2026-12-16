@@ -1074,3 +1074,7 @@ body.theme-mag { background: #fff; }
   .mag-hero .mag-hero-side .pcard-overlay .pcard-body { position: static !important; width: auto; height: auto; padding: 8px 0 0 !important; overflow: visible; clip: auto; }
 }
 @media (max-width: 760px) { .mag-hero .mag-hero-side .pcard-overlay { background: transparent; } }
+
+/* 明るいバナー（生成り色）に合わせて：特集の枠の地色、カードの写真に細い枠 */
+.mag-hero .pcard-overlay { background: #f4f1e8; }
+.theme-mag .pcard-media { box-shadow: 0 0 0 1px #e6e0d0; }
