@@ -18,6 +18,8 @@ sources:
   - { title: "PPA Tour Asia：2026 in the Books: Shimabukuro Tops the Medal Ladder", url: "https://www.ppatour-asia.com/2026-in-the-books-shimabukuro-tops-the-medal-ladder/" }
 draft: false
 banner: /images/posts/mlp-asia-2026-final-banner.jpg
+cover: /images/posts/mlp-asia-2026-final.jpg
+coverAlt: MLP Asiaの初代王者になり、トロフィーを掲げて喜ぶ香港キャノンズの選手たち
 ---
 
 アジアで初めてのピックルボールのプロチームリーグ「MLP Asia」の初代王者は、香港のHong Kong Cannons（香港キャノンズ）に決まりました。12月12日、マレーシア・クアラルンプールのTomaz Pickleball Clubで行われた決勝で、ベトナムのViet Panthersを3-1で破っています。東京代表のTHE DOTS TOKYOは、準決勝と3位決定戦に敗れて4位でした（[Pickleball.com](https://pickleball.com/news/hong-kong-cannons-defeat-viet-panthers-for-inaugural-mlp-asia-title)）。
