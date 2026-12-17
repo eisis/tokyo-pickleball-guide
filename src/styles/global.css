@@ -1135,3 +1135,6 @@ h1, h2, h3, h4, .pcard-title { font-family: var(--sans); font-weight: 700; lette
 .section-bar a.sec.on { border-bottom-color: var(--masthead); }
 /* スポーティさ：ヘッダーの下にボールの色の細い線。NEW は赤、リンクはコートの青 */
 .site-header { box-shadow: inset 0 -3px 0 var(--ball); }
+/* フッターの誌名もヘッダーと同じ斜体のセリフ体 */
+.footer-name, .theme-mag .footer-name { font-family: var(--serif-en); font-style: italic; font-weight: 400; letter-spacing: 0; }
+.footer-dot { color: var(--pickle); }
