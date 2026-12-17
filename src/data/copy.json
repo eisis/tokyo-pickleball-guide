@@ -276,5 +276,12 @@
   "site.foot.events": "イベント・ツール",
   "site.foot.about": "このサイトについて",
   "site.foot.all-posts": "すべての記事",
-  "site.foot.tokushoho": "特定商取引法に基づく表記"
+  "site.foot.tokushoho": "特定商取引法に基づく表記",
+  "page.c-AdSlot.1": "広告",
+  "site.other-areas": "ほかの地域のコート",
+  "page.404.title": "ページが見つかりませんでした",
+  "page.404.lead": "お探しのページは、移動したか、削除された可能性があります。トップページやコート検索、記事の一覧からお探しください。",
+  "page.404.home": "トップページへ",
+  "page.404.courts": "コート検索",
+  "page.404.blog": "記事の一覧"
 }
