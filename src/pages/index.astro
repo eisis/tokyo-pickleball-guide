@@ -229,6 +229,19 @@ const areas = (Object.keys(PREFECTURES) as (keyof typeof PREFECTURES)[])
       const SPEED = 58; // 1秒に進む px
       const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
       let x = 0, hover = false, drag: { id: number; x0: number; pos0: number; moved: boolean } | null = null, last = performance.now(), suppress = false;
+      // 項目が少なくても途切れないよう、帯の幅の2倍を超えるまで並びを複製する（複製は読み上げない）
+      const win = tk.querySelector<HTMLElement>('.ticker-window')!;
+      const fill = () => {
+        let guard = 0;
+        while (track.scrollWidth < win.offsetWidth * 2 + list.offsetWidth && guard++ < 20) {
+          const c = list.cloneNode(true) as HTMLElement;
+          c.setAttribute('aria-hidden', 'true');
+          c.querySelectorAll('a').forEach((a) => a.setAttribute('tabindex', '-1'));
+          track.append(c);
+        }
+      };
+      fill();
+      addEventListener('resize', fill);
       const wrap = () => { const w = list.offsetWidth; if (w > 0) { x %= w; if (x > 0) x -= w; } };
       const paint = () => { track.style.transform = `translateX(${x}px)`; };
       const tick = (t: number) => {

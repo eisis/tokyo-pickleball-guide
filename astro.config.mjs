@@ -32,7 +32,7 @@ const draftPosts = new Set(
 );
 const hideFromSitemap = (page) => {
   const path = new URL(page).pathname;
-  if (/^\/(my-paddle|tokushoho|contact)\/$/.test(path)) return true; // 準備中・問い合わせページ
+  if (/^\/(my-paddle|tokushoho|contact|edit)\/$/.test(path)) return true; // 準備中・問い合わせ・編集モードの入口
   const b = path.match(/^\/blog\/([^/]+)\/$/);
   if (b && draftPosts.has(decodeURIComponent(b[1]))) return true;
   const c = path.match(/^\/courts\/([^/]+)\/$/);

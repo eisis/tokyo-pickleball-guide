@@ -1,0 +1,27 @@
+---
+// 存在しないURLを開いたときのページ（Vercel が自動でこのページを返す）
+import Base from '../layouts/Base.astro';
+import { c as tx } from '../lib/copy';
+---
+
+<Base title={tx('page.404.title')} description={tx('page.404.lead')} noindex mag>
+  <main class="nf">
+    <p class="nf-code">404</p>
+    <h1 data-copy="page.404.title">{tx('page.404.title')}</h1>
+    <p class="nf-lead" data-copy="page.404.lead">{tx('page.404.lead')}</p>
+    <p class="nf-links">
+      <a class="nf-btn" href="/" data-copy="page.404.home">{tx('page.404.home')}</a>
+      <a href="/courts/" data-copy="page.404.courts">{tx('page.404.courts')}</a>
+      <a href="/blog/" data-copy="page.404.blog">{tx('page.404.blog')}</a>
+    </p>
+  </main>
+  <style>
+    .nf { max-width: 640px; margin: 64px auto 96px; padding: 0 20px; text-align: center; }
+    .nf-code { font-family: var(--serif-en); font-size: clamp(4rem, 14vw, 6rem); line-height: 1; color: var(--navy); margin: 0 0 12px; }
+    .nf h1 { font-size: 1.4rem; color: var(--navy); margin: 0 0 12px; }
+    .nf-lead { color: var(--ink-soft); line-height: 1.8; margin: 0 0 28px; }
+    .nf-links { display: flex; flex-wrap: wrap; gap: 12px 20px; justify-content: center; align-items: center; }
+    .nf-links a { color: var(--navy); font-weight: 700; }
+    .nf-links .nf-btn { padding: 11px 22px; border-radius: 3px; background: var(--ball); color: var(--ball-ink); text-decoration: none; }
+  </style>
+</Base>

@@ -7,7 +7,11 @@ import { PREFECTURES, getCourts } from '../lib/courts';
 // ヘッダー・フッターのエリアのリンク（都道府県を足せば自動で増える）
 const navCourts = await getCourts();
 // エリアのメニューには、コートを掲載している都道府県だけを出す
-const prefLinks = (Object.keys(PREFECTURES) as (keyof typeof PREFECTURES)[]).filter((p) => navCourts.some((c) => c.data.prefecture === p)).map((p) => ({ href: `/areas/${p}/`, ...PREFECTURES[p] }));
+// 全国のコートが増えてもメニューが長くならないよう、掲載の多い順に6つまで。7つ目以降は「ほかの地域のコート」（コート検索）へ
+const prefCount = (p: string) => navCourts.filter((c) => c.data.prefecture === p).length;
+const prefAll = (Object.keys(PREFECTURES) as (keyof typeof PREFECTURES)[]).filter((p) => prefCount(p) > 0).sort((a, b) => prefCount(b) - prefCount(a));
+const prefLinks = prefAll.slice(0, 6).map((p) => ({ href: `/areas/${p}/`, ...PREFECTURES[p] }));
+const morePrefs = prefAll.length > 6;
 import SnsLinks from '../components/SnsLinks.astro';
 import Analytics from '@vercel/analytics/astro';
 import { AFF, ADS } from '../lib/monetize';
@@ -118,6 +122,7 @@ const siteLd = {
             <a href="/#areas" aria-haspopup="true" data-copy="site.areas" data-ja={tx('site.areas')} data-en="Areas ▾">{tx('site.areas')}</a>
             <div class="nav-menu">
               {prefLinks.map((p) => <a href={p.href} data-ja={`${p.ja}のコート`} data-en={p.en}>{p.ja}のコート</a>)}
+              {morePrefs && <a href="/courts/" data-copy="site.other-areas" data-ja={tx('site.other-areas')} data-en="Other areas">{tx('site.other-areas')}</a>}
             </div>
           </div>
           <a href="/this-week/" data-copy="site.this-week" data-ja={tx('site.this-week')} data-en="This week">{tx('site.this-week')}</a>
@@ -176,6 +181,7 @@ const siteLd = {
             <ul>
               <li><a href="/courts/" data-copy="nav.courts" data-ja={tx('nav.courts')} data-en="Court finder">{tx('nav.courts')}</a></li>
               {prefLinks.map((p) => <li><a href={p.href} data-ja={`${p.ja}のコート`} data-en={`Courts in ${p.en}`}>{p.ja}のコート</a></li>)}
+              {morePrefs && <li><a href="/courts/" data-copy="site.other-areas" data-ja={tx('site.other-areas')} data-en="Other areas">{tx('site.other-areas')}</a></li>}
             </ul>
           </div>
           <div class="footer-col">
