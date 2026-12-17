@@ -216,6 +216,42 @@ const siteLd = {
           if (a && window.gtag) gtag('event', 'sns_click', { sns: a.dataset.sns, sns_place: a.dataset.snsPlace });
         }, true);
         document.addEventListener('auxclick', send, true);
+
+        // ---- 記事の計測：記事カードのクリック・記事内リンクのクリックを受付台帳「記事ログ」へ、読了は GA4 にだけ送る ----
+        function placeOf(el) {
+          var sec = el.closest('section, .blog-feature, .post-cards, main');
+          if (!sec) return '';
+          var h = sec.querySelector('h2');
+          return (sec.getAttribute('aria-label') || (h && h.textContent.trim()) || sec.id || sec.className || '').slice(0, 30);
+        }
+        function sendArticle(e) {
+          if (e.type === 'auxclick' && e.button !== 1) return;
+          var a = e.target.closest && e.target.closest('a[href]');
+          if (!a) return;
+          var card = a.closest('[data-card-post-id]');
+          var art = a.closest('article[data-post-id]');
+          var d;
+          if (card) {
+            d = { kind: 'article_card', postId: card.dataset.cardPostId, postTitle: card.dataset.cardPostTitle || '', from: placeOf(card) };
+          } else if (art && !a.closest('.article-share, [data-post-field]')) {
+            d = { kind: 'article_link', postId: art.dataset.postId, postTitle: art.dataset.postTitle || '', from: placeOf(a) };
+          } else return;
+          d.url = a.href; d.page = location.pathname;
+          try { navigator.sendBeacon('/api/track', JSON.stringify(d)); } catch (err) {}
+          if (window.gtag) gtag('event', d.kind + '_click', { post_id: d.postId, link_place: d.from, link_url: d.url });
+        }
+        document.addEventListener('click', sendArticle, true);
+        document.addEventListener('auxclick', sendArticle, true);
+        var readEnd = document.querySelector('[data-read-end]');
+        var artEl = document.querySelector('article[data-post-id]');
+        if (readEnd && artEl && 'IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function (es) {
+            if (!es[0].isIntersecting) return;
+            io.disconnect();
+            if (window.gtag) gtag('event', 'article_read', { post_id: artEl.dataset.postId });
+          });
+          io.observe(readEnd);
+        }
       })();
     </script>
     <script is:inline>

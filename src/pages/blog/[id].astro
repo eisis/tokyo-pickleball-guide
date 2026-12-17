@@ -85,7 +85,7 @@ const jsonLd = {
 <Base title={d.title} description={d.description} image={shareImage} noindex={d.draft} mag>
   <script slot="head" type="application/ld+json" set:html={ldJson(jsonLd)} />
 
-  <article class="article" data-post-id={post.id} data-post-mark={editMark} data-draft={d.draft ? '1' : undefined}>
+  <article class="article" data-post-id={post.id} data-post-title={d.title} data-post-mark={editMark} data-draft={d.draft ? '1' : undefined}>
     <header class="article-head">
       <nav class="crumbs" aria-label="パンくず">
         <a href="/">トップ</a><span aria-hidden="true">›</span>
@@ -139,6 +139,7 @@ const jsonLd = {
 
       <div class="article-body">
         <div class="prose"><Content /></div>
+        <span data-read-end aria-hidden="true"></span>
         <GearLinks items={d.gear} />
 
         <footer class="article-foot">
