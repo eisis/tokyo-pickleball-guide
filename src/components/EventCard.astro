@@ -2,6 +2,7 @@
 // イベント1件分のカード。イベント一覧・トップ・コート詳細で使い回す。
 // 日付が過ぎたかどうかは、見た人の「今日」でスクリプトがもう一度判定する（サイトを更新しなくても終わったイベントは消える）
 import { EVENT_TYPES, LEVELS, eventUrl, upcomingDates, venueOf, iso, beginnerOk, type Event } from '../lib/events';
+import { c as tx } from '../lib/copy';
 import { PREFECTURES } from '../lib/courts';
 
 interface Props {
@@ -35,10 +36,10 @@ const pref = venue.prefecture ? PREFECTURES[venue.prefecture] : null;
   <div class="event-body">
     <p class="event-tags">
       <span class={`etag etag-${d.type}`} data-ja={type.ja} data-en={type.en}>{type.ja}</span>
-      {d.organizer.self && <span class="etag etag-self">Pickleball Tokyo 主催</span>}
-      {d.organizerPosted && !d.organizer.self && <span class="etag etag-posted">主催者掲載</span>}
+      {d.organizer.self && <span class="etag etag-self" data-copy="page.c-EventCard.1">{tx('page.c-EventCard.1')}</span>}
+      {d.organizerPosted && !d.organizer.self && <span class="etag etag-posted" data-copy="page.c-EventCard.2">{tx('page.c-EventCard.2')}</span>}
       {d.level && beginnerOk(event) && <span class="etag etag-level" data-ja={LEVELS[d.level].ja} data-en={LEVELS[d.level].en}>{LEVELS[d.level].ja}</span>}
-      {!d.entry.required && <span class="etag etag-level">予約不要</span>}
+      {!d.entry.required && <span class="etag etag-level" data-copy="page.c-EventCard.3">{tx('page.c-EventCard.3')}</span>}
     </p>
     <h3><a href={eventUrl(event)}>{d.title}</a></h3>
     <p class="event-where">

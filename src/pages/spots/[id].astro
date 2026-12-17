@@ -2,6 +2,7 @@
 // 駅・街の単位のコートまとめ（例: /spots/toyosu/）。「豊洲 ピックルボール」のような地名検索の受け皿
 // 料金・時間・アクセスはコートのファイルの値をそのまま出す（推測の文章は書かない）
 import Base from '../../layouts/Base.astro';
+import { c as tx } from '../../lib/copy';
 import CourtCard from '../../components/CourtCard.astro';
 import CourtMap from '../../components/CourtMap.astro';
 import CourtTable from '../../components/CourtTable.astro';
@@ -41,7 +42,7 @@ const jsonLd = {
 >
   <script slot="head" type="application/ld+json" set:html={ldJson(jsonLd)} />
   <main class="container">
-    <nav class="crumbs" aria-label="パンくず"><a href="/" data-ja="トップ" data-en="Home">トップ</a><span aria-hidden="true">›</span><a href={`/areas/${S.pref}/`} data-ja={`${P.ja}のコート`} data-en={`Courts in ${P.en}`}>{P.ja}のコート</a><span aria-hidden="true">›</span><span data-ja={S.ja} data-en={S.en}>{S.ja}</span></nav>
+    <nav class="crumbs" aria-label="パンくず"><a href="/" data-copy="page.spots.id.home" data-ja={tx('page.spots.id.home')} data-en="Home">{tx('page.spots.id.home')}</a><span aria-hidden="true">›</span><a href={`/areas/${S.pref}/`} data-ja={`${P.ja}のコート`} data-en={`Courts in ${P.en}`}>{P.ja}のコート</a><span aria-hidden="true">›</span><span data-ja={S.ja} data-en={S.en}>{S.ja}</span></nav>
     <h1 style="margin:0 0 12px;color:var(--navy)" data-ja={`${S.ja}でピックルボールができる場所`} data-en={`Where to play pickleball in ${S.en}`}>{S.ja}でピックルボールができる場所</h1>
     <p class="description" data-ja={`${S.lead}掲載しているのは${courts.length}か所で、屋内が${indoor}か所、屋外が${outdoor}か所です。`} data-en={`${S.leadEn} We list ${courts.length} places: ${indoor} indoor and ${outdoor} outdoor.`}>{S.lead}掲載しているのは{courts.length}か所で、屋内が{indoor}か所、屋外が{outdoor}か所です。</p>
     <p class="meta" data-ja={`情報の最終確認日：${latest}`} data-en={`Last checked: ${latest}`}>情報の最終確認日：{latest}</p>
@@ -52,9 +53,9 @@ const jsonLd = {
     {courts.some((c) => c.data.location) && <div style="margin-top:28px"><CourtMap courts={courts} /></div>}
 
     <section style="margin-top:36px">
-      <h2 style="font-size:1.1rem;color:var(--navy);margin-bottom:10px" data-ja="ほかの場所から探す" data-en="Find more places">ほかの場所から探す</h2>
-      <p class="meta"><a href={`/areas/${S.pref}/`} data-ja={`${P.ja}のコート一覧へ`} data-en={`All courts in ${P.en}`}>{P.ja}のコート一覧へ</a>　<a href="/this-week/" data-ja="今週参加できる練習会・体験会" data-en="Open play &amp; clinics this week">今週参加できる練習会・体験会</a></p>
+      <h2 style="font-size:1.1rem;color:var(--navy);margin-bottom:10px" data-copy="page.spots.id.find-more-places" data-ja={tx('page.spots.id.find-more-places')} data-en="Find more places">{tx('page.spots.id.find-more-places')}</h2>
+      <p class="meta"><a href={`/areas/${S.pref}/`} data-ja={`${P.ja}のコート一覧へ`} data-en={`All courts in ${P.en}`}>{P.ja}のコート一覧へ</a>　<a href="/this-week/" data-copy="page.spots.id.open-play-amp-clinics-this-week" data-ja={tx('page.spots.id.open-play-amp-clinics-this-week')} data-en="Open play &amp; clinics this week">{tx('page.spots.id.open-play-amp-clinics-this-week')}</a></p>
     </section>
-    <p class="meta" data-ja="料金・営業時間は変わることがあります。最新情報は各施設の公式サイトでご確認ください。" data-en="Prices and hours may change. Please check each official site.">料金・営業時間は変わることがあります。最新情報は各施設の公式サイトでご確認ください。</p>
+    <p class="meta" data-copy="page.spots.id.prices-and-hours-may-change-please-c" data-ja={tx('page.spots.id.prices-and-hours-may-change-please-c')} data-en="Prices and hours may change. Please check each official site.">{tx('page.spots.id.prices-and-hours-may-change-please-c')}</p>
   </main>
 </Base>

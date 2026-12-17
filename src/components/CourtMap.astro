@@ -3,6 +3,7 @@
 // ピンの色：屋内=青、屋外=緑、両方=半々（色は global.css の --indoor / --outdoor）
 // 地図データは OpenStreetMap（無料・APIキー不要）
 import 'leaflet/dist/leaflet.css';
+import { c as tx } from '../lib/copy';
 import { PREFECTURES, ENVIRONMENTS, courtUrl, mapUrl, bookingLabel, envKind, type Court } from '../lib/courts';
 
 interface Props {
@@ -34,9 +35,9 @@ const points = courts
 <section class="court-map-wrap">
   <div id="court-map" class="court-map" data-points={JSON.stringify(points)}></div>
   <div class="map-legend">
-    <span><i class="legend-dot indoor"></i><span data-ja="屋内" data-en="Indoor">屋内</span></span>
-    <span><i class="legend-dot outdoor"></i><span data-ja="屋外" data-en="Outdoor">屋外</span></span>
-    <span><i class="legend-dot both"></i><span data-ja="屋内・屋外あり" data-en="Both">屋内・屋外あり</span></span>
+    <span><i class="legend-dot indoor"></i><span data-copy="page.c-CourtMap.indoor" data-ja={tx('page.c-CourtMap.indoor')} data-en="Indoor">{tx('page.c-CourtMap.indoor')}</span></span>
+    <span><i class="legend-dot outdoor"></i><span data-copy="page.c-CourtMap.outdoor" data-ja={tx('page.c-CourtMap.outdoor')} data-en="Outdoor">{tx('page.c-CourtMap.outdoor')}</span></span>
+    <span><i class="legend-dot both"></i><span data-copy="page.c-CourtMap.both" data-ja={tx('page.c-CourtMap.both')} data-en="Both">{tx('page.c-CourtMap.both')}</span></span>
   </div>
 </section>
 

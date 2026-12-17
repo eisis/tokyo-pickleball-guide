@@ -4,6 +4,7 @@
 // 本文の数字・コート名はすべて掲載データから自動で作る（推測の文章は書かない）
 // 4都県とも同じこのテンプレートで作る。上から「カードと地図 → 今週の開催 → 自治体の施設 → よくある質問」の順
 import Base from '../../layouts/Base.astro';
+import { c as tx } from '../../lib/copy';
 import CourtCard from '../../components/CourtCard.astro';
 import CourtMap from '../../components/CourtMap.astro';
 import { getCourts, PREFECTURES, courtUrl, hasRental, isPublic, type Court } from '../../lib/courts';
@@ -88,7 +89,7 @@ const jsonLd = {
 >
   <script slot="head" type="application/ld+json" set:html={ldJson(jsonLd)} />
   <main class="container">
-    <nav class="crumbs" aria-label="パンくず"><a href="/" data-ja="トップ" data-en="Home">トップ</a><span aria-hidden="true">›</span><span data-ja={`${P.ja}のコート`} data-en={`Courts in ${P.en}`}>{P.ja}のコート</span></nav>
+    <nav class="crumbs" aria-label="パンくず"><a href="/" data-copy="page.areas.pref.home" data-ja={tx('page.areas.pref.home')} data-en="Home">{tx('page.areas.pref.home')}</a><span aria-hidden="true">›</span><span data-ja={`${P.ja}のコート`} data-en={`Courts in ${P.en}`}>{P.ja}のコート</span></nav>
     <h1 style="margin:0 0 12px;color:var(--navy)" data-ja={`${P.ja}でピックルボールができる場所`} data-en={`Where to play pickleball in ${P.en}`}>{P.ja}でピックルボールができる場所</h1>
     <p class="description" data-ja={`${P.full}でピックルボールができる場所を${courts.length}か所掲載しています。屋内コートが${indoor.length}か所、屋外コートが${outdoor.length}か所です。料金・営業時間・予約方法は各施設の公式情報で確認したものだけを載せています。`} data-en={`We list ${courts.length} places to play pickleball in ${P.en}: ${indoor.length} indoor and ${outdoor.length} outdoor. Prices, hours and booking details come only from each facility's official information.`}>
       {P.full}でピックルボールができる場所を{courts.length}か所掲載しています。屋内コートが{indoor.length}か所、屋外コートが{outdoor.length}か所です。料金・営業時間・予約方法は各施設の公式情報で確認したものだけを載せています。
@@ -115,7 +116,7 @@ const jsonLd = {
             <div><p class="area-day">{dayLabel(x.date)}</p><TwItem {...x} /></div>
           ))}
         </div>
-        <p class="meta"><a href={`/this-week/?pref=${pref}`} data-ja="今週の予定をすべて見る →" data-en="See the full week →">今週の予定をすべて見る →</a></p>
+        <p class="meta"><a href={`/this-week/?pref=${pref}`} data-copy="page.areas.pref.see-the-full-week" data-ja={tx('page.areas.pref.see-the-full-week')} data-en="See the full week →">{tx('page.areas.pref.see-the-full-week')}</a></p>
       </section>
     )}
 
@@ -140,15 +141,15 @@ const jsonLd = {
 
     {(Object.keys(SPOTS) as SpotId[]).some((k) => SPOTS[k].pref === pref) && (
       <section style="margin-top:36px">
-        <h2 style="font-size:1.1rem;color:var(--navy);margin-bottom:10px" data-ja="駅・街から探す" data-en="Browse by neighborhood">駅・街から探す</h2>
+        <h2 style="font-size:1.1rem;color:var(--navy);margin-bottom:10px" data-copy="page.areas.pref.browse-by-neighborhood" data-ja={tx('page.areas.pref.browse-by-neighborhood')} data-en="Browse by neighborhood">{tx('page.areas.pref.browse-by-neighborhood')}</h2>
         <p class="area-links">{(Object.keys(SPOTS) as SpotId[]).filter((k) => SPOTS[k].pref === pref).map((k) => <a href={`/spots/${k}/`} data-ja={`${SPOTS[k].ja}のコート`} data-en={SPOTS[k].en}>{SPOTS[k].ja}のコート</a>)}</p>
       </section>
     )}
 
     <section style="margin-top:36px">
-      <h2 style="font-size:1.1rem;color:var(--navy);margin-bottom:10px" data-ja="ほかのエリアから探す" data-en="Other areas">ほかのエリアから探す</h2>
+      <h2 style="font-size:1.1rem;color:var(--navy);margin-bottom:10px" data-copy="page.areas.pref.other-areas" data-ja={tx('page.areas.pref.other-areas')} data-en="Other areas">{tx('page.areas.pref.other-areas')}</h2>
       <p class="area-links">{others.map((p) => <a href={`/areas/${p}/`} data-ja={`${PREFECTURES[p].ja}のコート`} data-en={PREFECTURES[p].en}>{PREFECTURES[p].ja}のコート</a>)}</p>
-      <p class="meta"><a href="/this-week/" data-ja="今週参加できる練習会・体験会を見る" data-en="Open play &amp; clinics this week">今週参加できる練習会・体験会を見る</a>　<a href="/events/" data-ja="大会・イベント一覧を見る" data-en="All events">大会・イベント一覧を見る</a></p>
+      <p class="meta"><a href="/this-week/" data-copy="page.areas.pref.open-play-amp-clinics-this-week" data-ja={tx('page.areas.pref.open-play-amp-clinics-this-week')} data-en="Open play &amp; clinics this week">{tx('page.areas.pref.open-play-amp-clinics-this-week')}</a>　<a href="/events/" data-copy="page.areas.pref.all-events" data-ja={tx('page.areas.pref.all-events')} data-en="All events">{tx('page.areas.pref.all-events')}</a></p>
     </section>
   </main>
 </Base>

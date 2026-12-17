@@ -1,6 +1,7 @@
 ---
 // 連載ごとの記事一覧（例: /blog/series/player-file/）。連載は src/lib/posts.ts の SERIES で管理
 import Base from '../../../layouts/Base.astro';
+import { c as tx } from '../../../lib/copy';
 import BlogArchive from '../../../components/BlogArchive.astro';
 import { getPosts, SERIES } from '../../../lib/posts';
 
@@ -19,5 +20,5 @@ const s = SERIES[series];
 ---
 
 <Base title={`${s.ja}｜${s.desc}`} description={`${s.desc}。Pickleball Tokyo の連載「${s.ja}」の記事一覧。`} mag>
-  <BlogArchive posts={posts} allPosts={all} eyebrow="Series" title={s.ja} lead={`${s.desc}。`} />
+  <BlogArchive posts={posts} allPosts={all} eyebrow="Series" title={s.ja} lead={tx(`series.${series}.lead`)} titleKey={s.k} leadKey={`series.${series}.lead`} />
 </Base>

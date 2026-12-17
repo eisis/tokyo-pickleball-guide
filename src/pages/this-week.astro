@@ -4,6 +4,7 @@
 //   （サイトを更新しなくても、毎日正しい「今週」になる）
 // ・同じ日の中は Pickleball Tokyo 主催 → 開始時刻の順
 import Base from '../layouts/Base.astro';
+import { c as tx } from '../lib/copy';
 import TwItem from '../components/TwItem.astro';
 import { EVENT_TYPES } from '../lib/events';
 import { PREFECTURES } from '../lib/courts';
@@ -38,9 +39,9 @@ const prefs = (Object.keys(PREFECTURES) as (keyof typeof PREFECTURES)[]).filter(
 >
   <header class="blog-head">
     <div class="blog-head-inner">
-      <nav class="crumbs" aria-label="パンくず"><a href="/" data-ja="トップ" data-en="Home">トップ</a><span aria-hidden="true">›</span><a href="/events/" data-ja="イベント" data-en="Events">イベント</a><span aria-hidden="true">›</span><span data-ja="今週のスケジュール" data-en="This week">今週のスケジュール</span></nav>
+      <nav class="crumbs" aria-label="パンくず"><a href="/" data-copy="page.this-week.home" data-ja={tx('page.this-week.home')} data-en="Home">{tx('page.this-week.home')}</a><span aria-hidden="true">›</span><a href="/events/" data-copy="page.this-week.events" data-ja={tx('page.this-week.events')} data-en="Events">{tx('page.this-week.events')}</a><span aria-hidden="true">›</span><span data-copy="page.this-week.this-week" data-ja={tx('page.this-week.this-week')} data-en="This week">{tx('page.this-week.this-week')}</span></nav>
       <p class="eyebrow">This Week</p>
-      <h1 class="blog-title" data-ja="今週のスケジュール" data-en="This week">今週のスケジュール</h1>
+      <h1 class="blog-title" data-copy="page.this-week.this-week" data-ja={tx('page.this-week.this-week')} data-en="This week">{tx('page.this-week.this-week')}</h1>
       <p class="blog-lead" id="tw-range">今日から7日間に参加できる練習会・体験会・レッスン・大会です。コートを借りなくても、ひとりで行っても打てる場所が見つかります。</p>
     </div>
   </header>
@@ -48,18 +49,18 @@ const prefs = (Object.keys(PREFECTURES) as (keyof typeof PREFECTURES)[]).filter(
   <main class="container events-page">
     <div class="event-filters" id="tw-filters">
       <div class="chips" role="group" aria-label="種類">
-        <button type="button" class="chip active" data-type="all"><span data-ja="すべて" data-en="All">すべて</span> <span class="n" data-type-n="all"></span></button>
+        <button type="button" class="chip active" data-type="all"><span data-copy="page.this-week.all" data-ja={tx('page.this-week.all')} data-en="All">{tx('page.this-week.all')}</span> <span class="n" data-type-n="all"></span></button>
         {TYPE_ORDER.map((t) => <button type="button" class="chip" data-type={t}><span data-ja={EVENT_TYPES[t].ja} data-en={EVENT_TYPES[t].en}>{EVENT_TYPES[t].ja}</span> <span class="n" data-type-n={t}></span></button>)}
       </div>
       {prefs.length > 1 && (
         <div class="chips" role="group" aria-label="エリア">
-          <button type="button" class="chip active" data-key="pref" data-value="all"><span data-ja="全エリア" data-en="All areas">全エリア</span></button>
+          <button type="button" class="chip active" data-key="pref" data-value="all"><span data-copy="page.this-week.all-areas" data-ja={tx('page.this-week.all-areas')} data-en="All areas">{tx('page.this-week.all-areas')}</span></button>
           {prefs.map((p) => <button type="button" class="chip" data-key="pref" data-value={p}><span data-ja={PREFECTURES[p].ja} data-en={PREFECTURES[p].en}>{PREFECTURES[p].ja}</span></button>)}
         </div>
       )}
       <div class="chips" role="group" aria-label="条件">
-        <button type="button" class="chip" data-toggle="beginner" aria-pressed="false"><span data-ja="初心者OK" data-en="Beginner OK">初心者OK</span></button>
-        <button type="button" class="chip" data-toggle="walkin" aria-pressed="false"><span data-ja="予約不要" data-en="No booking">予約不要</span></button>
+        <button type="button" class="chip" data-toggle="beginner" aria-pressed="false"><span data-copy="page.this-week.beginner-ok" data-ja={tx('page.this-week.beginner-ok')} data-en="Beginner OK">{tx('page.this-week.beginner-ok')}</span></button>
+        <button type="button" class="chip" data-toggle="walkin" aria-pressed="false"><span data-copy="page.this-week.no-booking" data-ja={tx('page.this-week.no-booking')} data-en="No booking">{tx('page.this-week.no-booking')}</span></button>
       </div>
     </div>
 
@@ -69,7 +70,7 @@ const prefs = (Object.keys(PREFECTURES) as (keyof typeof PREFECTURES)[]).filter(
         <section class={`tw-day wd-${w.wd}${w.list.length ? '' : ' empty-day'}`}>
           <h2><span class="tw-head" data-ja={w.head} data-en={w.headEn}>{w.head}</span><span class="tw-sub" data-ja={w.sub} data-en={w.subEn}>{w.sub}</span><span class="tw-count">{w.list.length ? `${w.list.length}件` : ''}</span></h2>
           <div class="tw-list">{w.list.map((x) => <TwItem {...x} />)}</div>
-          <p class="tw-none" data-ja="この日の掲載イベントはまだありません。" data-en="Nothing listed for this day yet.">この日の掲載イベントはまだありません。</p>
+          <p class="tw-none" data-copy="page.this-week.nothing-listed-for-this-day-yet" data-ja={tx('page.this-week.nothing-listed-for-this-day-yet')} data-en="Nothing listed for this day yet.">{tx('page.this-week.nothing-listed-for-this-day-yet')}</p>
         </section>
       ))}
     </div>
@@ -82,20 +83,20 @@ const prefs = (Object.keys(PREFECTURES) as (keyof typeof PREFECTURES)[]).filter(
       <div class="owner-band">
         <div class="owner-band-text">
           <p class="eyebrow">For Organizers</p>
-          <h2 data-ja="練習会・体験会を載せませんか" data-en="List your open play or clinic">練習会・体験会を載せませんか</h2>
-          <p data-ja="主催者の方がフォームから直接掲載できます。初回だけ内容を確認し、2回目からは同じメールアドレスで申し込むとすぐに公開されます。定期開催は日付をまとめて入れられます。" data-en="Organizers can list events directly through our form. We review your first submission; after that, submissions from the same email are published right away.">主催者の方がフォームから直接掲載できます。初回だけ内容を確認し、2回目からは同じメールアドレスで申し込むとすぐに公開されます。定期開催は日付をまとめて入れられます。</p>
+          <h2 data-copy="page.this-week.list-your-open-play-or-clinic" data-ja={tx('page.this-week.list-your-open-play-or-clinic')} data-en="List your open play or clinic">{tx('page.this-week.list-your-open-play-or-clinic')}</h2>
+          <p data-copy="page.this-week.organizers-can-list-events-directly-" data-ja={tx('page.this-week.organizers-can-list-events-directly-')} data-en="Organizers can list events directly through our form. We review your first submission; after that, submissions from the same email are published right away.">{tx('page.this-week.organizers-can-list-events-directly-')}</p>
         </div>
         <div class="owner-band-actions">
-          <a class="owner-btn" href="/events/submit/" data-track="event_submit" data-track-from="今週" data-ja="イベントを掲載する" data-en="List an event">イベントを掲載する</a>
+          <a class="owner-btn" href="/events/submit/" data-track="event_submit" data-track-from="今週" data-copy="page.this-week.list-an-event" data-ja={tx('page.this-week.list-an-event')} data-en="List an event">{tx('page.this-week.list-an-event')}</a>
         </div>
       </div>
       <div class="event-note">
         <p data-ja="<b>決まった相手がいなくても大丈夫です。</b>練習会やオープンプレーは、集まった人同士で試合を回すものが多く、ひとりでの参加も歓迎されています。参加条件は各イベントのページでご確認ください。" data-en="<b>No partner? No problem.</b> Most open play sessions rotate games among whoever shows up, and solo players are welcome. Check each event page for details."><b>決まった相手がいなくても大丈夫です。</b>練習会やオープンプレーは、集まった人同士で試合を回すものが多く、ひとりでの参加も歓迎されています。参加条件は各イベントのページでご確認ください。</p>
-        <a class="event-note-link" href="/courts/" data-ja="コートを借りて打つなら、コート一覧へ →" data-en="Want to rent a court? See the court list →">コートを借りて打つなら、コート一覧へ →</a>
+        <a class="event-note-link" href="/courts/" data-copy="page.this-week.want-to-rent-a-court-see-the-court-l" data-ja={tx('page.this-week.want-to-rent-a-court-see-the-court-l')} data-en="Want to rent a court? See the court list →">{tx('page.this-week.want-to-rent-a-court-see-the-court-l')}</a>
       </div>
     </section>
 
-    <p class="meta" data-ja="内容は変更されることがあります。参加前に必ず主催者のページで最新情報をご確認ください。" data-en="Details may change. Please check the organizer's page before you go.">内容は変更されることがあります。参加前に必ず主催者のページで最新情報をご確認ください。</p>
+    <p class="meta" data-copy="page.this-week.details-may-change-please-check-the-" data-ja={tx('page.this-week.details-may-change-please-check-the-')} data-en="Details may change. Please check the organizer's page before you go.">{tx('page.this-week.details-may-change-please-check-the-')}</p>
   </main>
 </Base>
 

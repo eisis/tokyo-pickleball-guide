@@ -3,6 +3,7 @@
 // 上から：なぜ載せるのか → 公開までの流れ（初回だけ確認・2回目から即時公開）→ フォーム（入力 → 確認 → 完了）→ よくある質問
 // 項目の定義は api/_lib/event-form.js（受付APIと共通）。受付は api/event-submit.js
 import Base from '../../layouts/Base.astro';
+import { c as tx } from '../../lib/copy';
 import '../../styles/form.css';
 import '../../styles/owners.css';
 import { SECTIONS, GUIDELINES, DATE_LIMIT, PREFECTURE_OPTIONS } from '../../../api/_lib/event-form.js';
@@ -30,18 +31,18 @@ const badge = (f) => (f.required ? '<span class="req">必須</span>' : '<span cl
       <h1>練習会・体験会・大会を、<br class="sp" />主催者の方が直接載せられます</h1>
       <p class="contact-lead">今週プレーできる場所を探している人に、あなたのイベントを届けます。いま {upcoming} 件のイベントを掲載中です。</p>
       <ul class="owners-points">
-        <li><b>申込は主催者のページへ</b><span>参加の申し込みは、主催者のページ（LINE・フォーム・予約サイトなど）へそのまま案内します。</span></li>
-        <li><b>2回目からは即時公開</b><span>初回だけ内容を確認します。承認後は、同じメールアドレスで申し込むと、届いたメールのボタンを押すだけですぐに公開されます。</span></li>
-        <li><b>定期開催もまとめて</b><span>「毎週土曜」のような開催は、くり返しで日付をまとめて入れられます。主催者ごとのページにも一覧で並びます。</span></li>
+        <li><b>申込は主催者のページへ</b><span data-copy="page.events.submit.1">{tx('page.events.submit.1')}</span></li>
+        <li><b>2回目からは即時公開</b><span data-copy="page.events.submit.2">{tx('page.events.submit.2')}</span></li>
+        <li><b>定期開催もまとめて</b><span data-copy="page.events.submit.3">{tx('page.events.submit.3')}</span></li>
       </ul>
-      <div class="owners-cta"><a class="contact-btn" href="#apply">イベントを掲載する</a><a class="contact-btn ghost" href="/this-week/">今週の掲載イベントを見る</a></div>
+      <div class="owners-cta"><a class="contact-btn" href="#apply" data-copy="page.events.submit.4">{tx('page.events.submit.4')}</a><a class="contact-btn ghost" href="/this-week/" data-copy="page.events.submit.5">{tx('page.events.submit.5')}</a></div>
     </header>
 
     <section class="owners-flow" aria-label="公開までの流れ">
       <ol>
-        <li><span>1</span><b>フォームに入力</b><small>日時・会場・参加費・申込ページ（3分ほど）</small></li>
-        <li><span>2</span><b>初回だけ確認</b><small>運営チームが申込ページと照らして確認（通常1〜2営業日）</small></li>
-        <li><span>3</span><b>公開・お知らせ</b><small>2回目からは送信してすぐ公開。URLをメールでお送りします</small></li>
+        <li><span>1</span><b>フォームに入力</b><small data-copy="page.events.submit.6">{tx('page.events.submit.6')}</small></li>
+        <li><span>2</span><b>初回だけ確認</b><small data-copy="page.events.submit.7">{tx('page.events.submit.7')}</small></li>
+        <li><span>3</span><b>公開・お知らせ</b><small data-copy="page.events.submit.8">{tx('page.events.submit.8')}</small></li>
       </ol>
     </section>
 
@@ -71,7 +72,7 @@ const badge = (f) => (f.required ? '<span class="req">必須</span>' : '<span cl
                       <div class="ev-repeat">
                         <button type="button" class="chip" id="addDate">＋ 日付を追加</button>
                         <span class="ev-repeat-box">
-                          <label for="repeat">くり返し</label>
+                          <label for="repeat" data-copy="page.events.submit.9">{tx('page.events.submit.9')}</label>
                           <select id="repeat">
                             <option value="">なし（日付を1つずつ入れる）</option>
                             {[4, 8, 12].map((n) => <option value={`7:${n}`}>毎週・{n}回分</option>)}
@@ -120,26 +121,26 @@ const badge = (f) => (f.required ? '<span class="req">必須</span>' : '<span cl
           ))}
 
           <div class="owners-guide">
-            <p class="lbl">掲載基準</p>
+            <p class="lbl" data-copy="page.events.submit.10">{tx('page.events.submit.10')}</p>
             <ul>{GUIDELINES.map((g) => <li>{g}</li>)}</ul>
           </div>
           <div class="contact-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
           <div class="contact-field" id="f-agree">
-            <label class="contact-agree"><input type="checkbox" id="agree" /> <span>掲載基準と<a href="/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>に同意します</span></label>
+            <label class="contact-agree"><input type="checkbox" id="agree" /> <span>掲載基準と<a href="/privacy/" target="_blank" rel="noopener" data-copy="page.events.submit.11">{tx('page.events.submit.11')}</a>に同意します</span></label>
             <div class="error" hidden></div>
           </div>
-          <div class="contact-actions"><button class="contact-btn" type="submit">入力内容を確認する</button></div>
+          <div class="contact-actions"><button class="contact-btn" type="submit" data-copy="page.events.submit.12">{tx('page.events.submit.12')}</button></div>
           <p class="owners-saved meta" id="saved" hidden>入力内容はこの端末に一時保存しています。</p>
         </form>
 
         <aside class="owners-preview" aria-label="一覧での見え方">
-          <p class="owners-preview-title">一覧での見え方</p>
+          <p class="owners-preview-title" data-copy="page.events.submit.13">{tx('page.events.submit.13')}</p>
           <article class="event-card" id="pv">
             <span class="event-date"><span class="event-m" id="pvM">月</span><span class="event-d" id="pvD">–</span><span class="event-w" id="pvW"></span></span>
             <div class="event-body">
               <p class="event-tags" id="pvTags"></p>
               <h3 id="pvTitle">イベント名</h3>
-              <p class="event-where" id="pvWhere"><span>会場</span></p>
+              <p class="event-where" id="pvWhere"><span data-copy="page.events.submit.14">{tx('page.events.submit.14')}</span></p>
               <p class="event-when" id="pvWhen"></p>
             </div>
           </article>
@@ -148,7 +149,7 @@ const badge = (f) => (f.required ? '<span class="req">必須</span>' : '<span cl
       </div>
 
       <section class="contact-panel owners-narrow" id="step3" hidden>
-        <h2>入力内容のご確認</h2>
+        <h2 data-copy="page.events.submit.15">{tx('page.events.submit.15')}</h2>
         <div class="contact-alert" id="sendError" hidden></div>
         <div id="confirm"></div>
         <div id="ts"></div>
@@ -172,12 +173,12 @@ const badge = (f) => (f.required ? '<span class="req">必須</span>' : '<span cl
     </section>
 
     <section class="owners-faq">
-      <h2>よくあるご質問</h2>
-      <details><summary>掲載に費用はかかりますか？</summary><p>現在、掲載料はいただいていません。申込は主催者のページへそのまま案内するので、申込の手数料もかかりません。</p></details>
-      <details><summary>なぜ初回だけ確認があるのですか？</summary><p>実在しないイベントや、参加者に誤解を招く内容が載らないようにするためです。初回に申込ページと照らして確認し、承認した主催者の方は、次回から同じメールアドレスでお申し込みいただくとすぐに公開されます。</p></details>
-      <details><summary>日程の変更・中止はどうすればいいですか？</summary><p>受付メールにそのまま返信してお知らせください。確認のうえ、ページを直します。次の開催日を追加するときは、このフォームから新しく申し込んでください。</p></details>
-      <details><summary>主催者ではないのですが、イベントを紹介できますか？</summary><p>はい、お立場で「参加者・情報提供」を選んでお申し込みください。主催者のページで内容を確認してから掲載します。</p></details>
-      <details><summary>コートも掲載できますか？</summary><p>コートの掲載・更新は<a href="/owners/">コート運営者の方へ</a>のフォームからお申し込みいただけます。</p></details>
+      <h2 data-copy="page.events.submit.16">{tx('page.events.submit.16')}</h2>
+      <details><summary data-copy="page.events.submit.17">{tx('page.events.submit.17')}</summary><p data-copy="page.events.submit.18">{tx('page.events.submit.18')}</p></details>
+      <details><summary data-copy="page.events.submit.19">{tx('page.events.submit.19')}</summary><p data-copy="page.events.submit.20">{tx('page.events.submit.20')}</p></details>
+      <details><summary data-copy="page.events.submit.21">{tx('page.events.submit.21')}</summary><p data-copy="page.events.submit.22">{tx('page.events.submit.22')}</p></details>
+      <details><summary data-copy="page.events.submit.23">{tx('page.events.submit.23')}</summary><p data-copy="page.events.submit.24">{tx('page.events.submit.24')}</p></details>
+      <details><summary data-copy="page.events.submit.25">{tx('page.events.submit.25')}</summary><p>コートの掲載・更新は<a href="/owners/" data-copy="page.events.submit.26">{tx('page.events.submit.26')}</a>のフォームからお申し込みいただけます。</p></details>
     </section>
   </main>
 

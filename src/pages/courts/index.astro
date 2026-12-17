@@ -3,6 +3,7 @@
 // 以前はトップにあった内容。トップの検索窓からは ?q= / ?pref= / ?here=1 / ?env=indoor で条件を受け取る
 // コートは src/content/courts/ のファイルから自動で読み込まれる
 import Base from '../../layouts/Base.astro';
+import { c as tx } from '../../lib/copy';
 import CourtMap from '../../components/CourtMap.astro';
 import CourtFilters from '../../components/CourtFilters.astro';
 import CourtCard from '../../components/CourtCard.astro';
@@ -24,23 +25,23 @@ const outdoor = listed.filter((c) => c.data.environment.includes('outdoor')).len
     </video>
     <div class="hero-overlay"></div>
     <div class="hero-content">
-      <p class="hero-eyebrow" data-ja="東京・神奈川・千葉・埼玉" data-en="Tokyo · Kanagawa · Chiba · Saitama">東京・神奈川・千葉・埼玉</p>
-      <h1 data-ja="コートを探す" data-en="Find a court">コートを探す</h1>
+      <p class="hero-eyebrow" data-copy="page.courts.index.tokyo-kanagawa-chiba-saitama" data-ja={tx('page.courts.index.tokyo-kanagawa-chiba-saitama')} data-en="Tokyo · Kanagawa · Chiba · Saitama">{tx('page.courts.index.tokyo-kanagawa-chiba-saitama')}</p>
+      <h1 data-copy="page.courts.index.find-a-court" data-ja={tx('page.courts.index.find-a-court')} data-en="Find a court">{tx('page.courts.index.find-a-court')}</h1>
       <form class="hero-search" id="hero-search" role="search">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
         <input id="hero-q" type="search" list="court-places" autocomplete="off" placeholder="駅名・エリア（例：豊洲）" aria-label="駅名・エリアでコートを探す" />
-        <button type="submit" data-ja="探す" data-en="Search">探す</button>
+        <button type="submit" data-copy="page.courts.index.search" data-ja={tx('page.courts.index.search')} data-en="Search">{tx('page.courts.index.search')}</button>
       </form>
       <div class="hero-quick">
-        <button type="button" data-hero-set="here"><span data-ja="現在地から近い順" data-en="Near me">現在地から近い順</span></button>
-        <button type="button" data-hero-set="indoor"><span data-ja="屋内のコート" data-en="Indoor courts">屋内のコート</span></button>
+        <button type="button" data-hero-set="here"><span data-copy="page.courts.index.near-me" data-ja={tx('page.courts.index.near-me')} data-en="Near me">{tx('page.courts.index.near-me')}</span></button>
+        <button type="button" data-hero-set="indoor"><span data-copy="page.courts.index.indoor-courts" data-ja={tx('page.courts.index.indoor-courts')} data-en="Indoor courts">{tx('page.courts.index.indoor-courts')}</span></button>
       </div>
     </div>
     <dl class="hero-stats">
-      <div><dt data-ja="掲載コート" data-en="Courts">掲載コート</dt><dd>{listed.length}</dd></div>
-      <div><dt data-ja="屋内" data-en="Indoor">屋内</dt><dd>{indoor}</dd></div>
-      <div><dt data-ja="屋外" data-en="Outdoor">屋外</dt><dd>{outdoor}</dd></div>
-      <div><dt data-ja="自治体の施設" data-en="Public centers">自治体の施設</dt><dd><a href="#public" style="color:inherit">{publicCourts.length}</a></dd></div>
+      <div><dt data-copy="page.courts.index.courts" data-ja={tx('page.courts.index.courts')} data-en="Courts">{tx('page.courts.index.courts')}</dt><dd>{listed.length}</dd></div>
+      <div><dt data-copy="page.courts.index.indoor" data-ja={tx('page.courts.index.indoor')} data-en="Indoor">{tx('page.courts.index.indoor')}</dt><dd>{indoor}</dd></div>
+      <div><dt data-copy="page.courts.index.outdoor" data-ja={tx('page.courts.index.outdoor')} data-en="Outdoor">{tx('page.courts.index.outdoor')}</dt><dd>{outdoor}</dd></div>
+      <div><dt data-copy="page.courts.index.public-centers" data-ja={tx('page.courts.index.public-centers')} data-en="Public centers">{tx('page.courts.index.public-centers')}</dt><dd><a href="#public" style="color:inherit">{publicCourts.length}</a></dd></div>
     </dl>
   </section>
 
@@ -53,8 +54,8 @@ const outdoor = listed.filter((c) => c.data.environment.includes('outdoor')).len
           {listed.map((court) => <CourtCard court={court} />)}
         </div>
         <div class="empty" id="court-empty" hidden>
-          <p data-ja="条件に合うコートが見つかりませんでした。" data-en="No courts match these filters.">条件に合うコートが見つかりませんでした。</p>
-          <button type="button" class="chip" data-reset data-ja="条件をリセット" data-en="Reset filters">条件をリセット</button>
+          <p data-copy="page.courts.index.no-courts-match-these-filters" data-ja={tx('page.courts.index.no-courts-match-these-filters')} data-en="No courts match these filters.">{tx('page.courts.index.no-courts-match-these-filters')}</p>
+          <button type="button" class="chip" data-reset data-copy="page.courts.index.reset-filters" data-ja={tx('page.courts.index.reset-filters')} data-en="Reset filters">{tx('page.courts.index.reset-filters')}</button>
         </div>
       </div>
       <aside class="explore-map" aria-label="コートマップ">
@@ -69,10 +70,10 @@ const outdoor = listed.filter((c) => c.data.environment.includes('outdoor')).len
         <div class="block-head">
           <div>
             <p class="eyebrow">Public Facilities</p>
-            <h2 class="section-title" data-ja="自治体の体育館・スポーツセンター" data-en="Public sports centers">自治体の体育館・スポーツセンター</h2>
+            <h2 class="section-title" data-copy="page.courts.index.public-sports-centers" data-ja={tx('page.courts.index.public-sports-centers')} data-en="Public sports centers">{tx('page.courts.index.public-sports-centers')}</h2>
           </div>
         </div>
-        <p class="description" style="margin:-8px 0 16px" data-ja="自治体の施設でも、ピックルボールができる日があります。公式に案内が出ている施設だけを載せています。" data-en="Some public sports centers offer pickleball sessions. Only facilities with official announcements are listed.">自治体の施設でも、ピックルボールができる日があります。公式に案内が出ている施設だけを載せています。</p>
+        <p class="description" style="margin:-8px 0 16px" data-copy="page.courts.index.some-public-sports-centers-offer-pic" data-ja={tx('page.courts.index.some-public-sports-centers-offer-pic')} data-en="Some public sports centers offer pickleball sessions. Only facilities with official announcements are listed.">{tx('page.courts.index.some-public-sports-centers-offer-pic')}</p>
         <PublicCourtList courts={publicCourts} />
       </section>
     </main>

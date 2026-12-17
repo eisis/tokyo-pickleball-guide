@@ -1,7 +1,7 @@
 ---
 // 全ページ共通の枠（ヘッダー・フッター・言語切替）。ページごとに title と description を渡す
 import '../styles/global.css';
-import { c } from '../lib/copy';
+import { c as tx } from '../lib/copy';
 import { SITE, ldJson } from '../lib/site';
 import { PREFECTURES, getCourts } from '../lib/courts';
 // ヘッダー・フッターのエリアのリンク（都道府県を足せば自動で増える）
@@ -29,17 +29,17 @@ const issueDate = `${jst.getUTCFullYear()}.${String(jst.getUTCMonth() + 1).padSt
 const path = Astro.url.pathname;
 // 読む（記事のカテゴリー・連載）。色の印は記事のラベルと同じ（global.css の --c-*）
 const SECTIONS = [
-  { href: '/blog/category/guide/', k: 'nav.guide', ja: c('nav.guide'), en: 'Start', c: 'guide', on: path.startsWith('/blog/category/guide') },
-  { href: '/blog/category/news/', k: 'nav.news', ja: c('nav.news'), en: 'News & Features', c: 'news', on: path.startsWith('/blog/category/news') },
-  { href: '/blog/series/', k: 'nav.series', ja: c('nav.series'), en: 'Series', c: 'series', on: path.startsWith('/blog/series') },
-  { href: '/blog/category/event/', k: 'nav.event', ja: c('nav.event'), en: 'Tournaments & Events', c: 'event', on: path.startsWith('/blog/category/event') },
-  { href: '/blog/category/review/', k: 'nav.review', ja: c('nav.review'), en: 'Court Reviews', c: 'review', on: path.startsWith('/blog/category/review') },
+  { href: '/blog/category/guide/', k: 'nav.guide', ja: tx('nav.guide'), en: 'Start', c: 'guide', on: path.startsWith('/blog/category/guide') },
+  { href: '/blog/category/news/', k: 'nav.news', ja: tx('nav.news'), en: 'News & Features', c: 'news', on: path.startsWith('/blog/category/news') },
+  { href: '/blog/series/', k: 'nav.series', ja: tx('nav.series'), en: 'Series', c: 'series', on: path.startsWith('/blog/series') },
+  { href: '/blog/category/event/', k: 'nav.event', ja: tx('nav.event'), en: 'Tournaments & Events', c: 'event', on: path.startsWith('/blog/category/event') },
+  { href: '/blog/category/review/', k: 'nav.review', ja: tx('nav.review'), en: 'Court Reviews', c: 'review', on: path.startsWith('/blog/category/review') },
 ];
 // 探す（道具）。右端に分けて置く
 const TOOLS = [
-  { href: '/courts/', k: 'nav.courts', ja: c('nav.courts'), en: 'Courts', on: path.startsWith('/courts') || path.startsWith('/areas') || path.startsWith('/spots') },
-  { href: '/this-week/', k: 'nav.this-week', ja: c('nav.this-week'), en: 'This Week', on: path.startsWith('/this-week') || path.startsWith('/events') },
-  { href: '/tools/score/', k: 'nav.score', ja: c('nav.score'), en: 'Score Counter', on: path.startsWith('/tools/score') },
+  { href: '/courts/', k: 'nav.courts', ja: tx('nav.courts'), en: 'Courts', on: path.startsWith('/courts') || path.startsWith('/areas') || path.startsWith('/spots') },
+  { href: '/this-week/', k: 'nav.this-week', ja: tx('nav.this-week'), en: 'This Week', on: path.startsWith('/this-week') || path.startsWith('/events') },
+  { href: '/tools/score/', k: 'nav.score', ja: tx('nav.score'), en: 'Score Counter', on: path.startsWith('/tools/score') },
 ];
 // SNS で共有したときの画像。ページごとの画像がなければサイト共通のカード画像（public/og-default.png）を使う
 const ogImage = new URL(image || '/og-default.png?v=3', Astro.site).href;
@@ -107,23 +107,23 @@ const siteLd = {
   <body class={mag ? 'theme-mag' : undefined}>
     <header class="site-header">
       <a class="logo" href="/" aria-label={SITE.name}><img src="/logo-mark.png" alt="" width="30" height="30" /><span class="logo-word">Pickleball<span class="logo-accent">Tokyo</span></span></a>
-      <p class="masthead-tag" data-copy="site.the-pickleball-magazine-from-tokyo" data-ja={c('site.the-pickleball-magazine-from-tokyo')} data-en="The pickleball magazine from Tokyo">{c('site.the-pickleball-magazine-from-tokyo')}</p>
+      <p class="masthead-tag" data-copy="site.the-pickleball-magazine-from-tokyo" data-ja={tx('site.the-pickleball-magazine-from-tokyo')} data-en="The pickleball magazine from Tokyo">{tx('site.the-pickleball-magazine-from-tokyo')}</p>
       <p class="masthead-date"><span class="masthead-dot" aria-hidden="true"></span>{issueDate}</p>
       <nav>
         {/* 画面幅960px以下では右の三本線ボタンで、このリンク群が縦に開く */}
         <div class="nav-links" id="nav-links">
-          <a href="/blog/category/guide/" data-copy="site.start" data-ja={c('site.start')} data-en="Start">{c('site.start')}</a>
-          <a href="/courts/" data-copy="site.courts" data-ja={c('site.courts')} data-en="Courts">{c('site.courts')}</a>
+          <a href="/blog/category/guide/" data-copy="site.start" data-ja={tx('site.start')} data-en="Start">{tx('site.start')}</a>
+          <a href="/courts/" data-copy="site.courts" data-ja={tx('site.courts')} data-en="Courts">{tx('site.courts')}</a>
           <div class="nav-drop">
-            <a href="/#areas" aria-haspopup="true" data-copy="site.areas" data-ja={c('site.areas')} data-en="Areas ▾">{c('site.areas')}</a>
+            <a href="/#areas" aria-haspopup="true" data-copy="site.areas" data-ja={tx('site.areas')} data-en="Areas ▾">{tx('site.areas')}</a>
             <div class="nav-menu">
               {prefLinks.map((p) => <a href={p.href} data-ja={`${p.ja}のコート`} data-en={p.en}>{p.ja}のコート</a>)}
             </div>
           </div>
-          <a href="/this-week/" data-copy="site.this-week" data-ja={c('site.this-week')} data-en="This week">{c('site.this-week')}</a>
-          <a href="/events/" data-copy="site.events" data-ja={c('site.events')} data-en="Events">{c('site.events')}</a>
-          <a href="/blog/" data-copy="site.magazine" data-ja={c('site.magazine')} data-en="Magazine">{c('site.magazine')}</a>
-          <a class="nav-cta" href="/owners/" data-copy="site.list-your-court" data-ja={c('site.list-your-court')} data-en="List your court">{c('site.list-your-court')}</a>
+          <a href="/this-week/" data-copy="site.this-week" data-ja={tx('site.this-week')} data-en="This week">{tx('site.this-week')}</a>
+          <a href="/events/" data-copy="site.events" data-ja={tx('site.events')} data-en="Events">{tx('site.events')}</a>
+          <a href="/blog/" data-copy="site.magazine" data-ja={tx('site.magazine')} data-en="Magazine">{tx('site.magazine')}</a>
+          <a class="nav-cta" href="/owners/" data-copy="site.list-your-court" data-ja={tx('site.list-your-court')} data-en="List your court">{tx('site.list-your-court')}</a>
         </div>
         <div class="lang-switch">
           <button id="jpBtn" class="active" type="button">JP</button>
@@ -153,28 +153,28 @@ const siteLd = {
       <div class="footer-inner">
         <div>
           <p class="footer-name">Pickleball Tokyo<span class="footer-dot">.</span></p>
-          <p data-copy="site.a-pickleball-magazine-from-tokyo-first-s" data-ja={c('site.a-pickleball-magazine-from-tokyo-first-s')} data-en="A pickleball magazine from Tokyo: first steps, the pro scene, and courts around Tokyo.">
-            {c('site.a-pickleball-magazine-from-tokyo-first-s')}
+          <p data-copy="site.a-pickleball-magazine-from-tokyo-first-s" data-ja={tx('site.a-pickleball-magazine-from-tokyo-first-s')} data-en="A pickleball magazine from Tokyo: first steps, the pro scene, and courts around Tokyo.">
+            {tx('site.a-pickleball-magazine-from-tokyo-first-s')}
           </p>
           <SnsLinks place="footer" />
         </div>
         <nav class="footer-nav" aria-label="フッター">
-          <a href="/blog/category/guide/" data-copy="site.start" data-ja={c('site.start')} data-en="Start">{c('site.start')}</a>
-          <a href="/courts/" data-copy="site.courts-2" data-ja={c('site.courts-2')} data-en="Courts">{c('site.courts-2')}</a>
+          <a href="/blog/category/guide/" data-copy="site.start" data-ja={tx('site.start')} data-en="Start">{tx('site.start')}</a>
+          <a href="/courts/" data-copy="site.courts-2" data-ja={tx('site.courts-2')} data-en="Courts">{tx('site.courts-2')}</a>
           {prefLinks.map((p) => <a href={p.href} data-ja={`${p.ja}のコート`} data-en={`Courts in ${p.en}`}>{p.ja}のコート</a>)}
-          <a href="/this-week/" data-copy="site.this-week-2" data-ja={c('site.this-week-2')} data-en="This week">{c('site.this-week-2')}</a>
-          <a href="/tools/score/" data-copy="site.score-counter" data-ja={c('site.score-counter')} data-en="Score counter">{c('site.score-counter')}</a>
-          <a href="/events/" data-copy="site.events" data-ja={c('site.events')} data-en="Events">{c('site.events')}</a>
-          <a href="/events/submit/" data-copy="site.list-your-event" data-ja={c('site.list-your-event')} data-en="List your event">{c('site.list-your-event')}</a>
-          <a href="/blog/" data-copy="site.magazine" data-ja={c('site.magazine')} data-en="Magazine">{c('site.magazine')}</a>
-          <a href="/owners/" data-copy="site.list-or-update-your-court" data-ja={c('site.list-or-update-your-court')} data-en="List or update your court">{c('site.list-or-update-your-court')}</a>
-          <a href="/contact/" data-copy="site.contact" data-ja={c('site.contact')} data-en="Contact">{c('site.contact')}</a>
-          <a href="/editorial/" data-copy="site.editorial-policy" data-ja={c('site.editorial-policy')} data-en="Editorial policy">{c('site.editorial-policy')}</a>
-          <a href="/privacy/" data-copy="site.privacy" data-ja={c('site.privacy')} data-en="Privacy">{c('site.privacy')}</a>
+          <a href="/this-week/" data-copy="site.this-week-2" data-ja={tx('site.this-week-2')} data-en="This week">{tx('site.this-week-2')}</a>
+          <a href="/tools/score/" data-copy="site.score-counter" data-ja={tx('site.score-counter')} data-en="Score counter">{tx('site.score-counter')}</a>
+          <a href="/events/" data-copy="site.events" data-ja={tx('site.events')} data-en="Events">{tx('site.events')}</a>
+          <a href="/events/submit/" data-copy="site.list-your-event" data-ja={tx('site.list-your-event')} data-en="List your event">{tx('site.list-your-event')}</a>
+          <a href="/blog/" data-copy="site.magazine" data-ja={tx('site.magazine')} data-en="Magazine">{tx('site.magazine')}</a>
+          <a href="/owners/" data-copy="site.list-or-update-your-court" data-ja={tx('site.list-or-update-your-court')} data-en="List or update your court">{tx('site.list-or-update-your-court')}</a>
+          <a href="/contact/" data-copy="site.contact" data-ja={tx('site.contact')} data-en="Contact">{tx('site.contact')}</a>
+          <a href="/editorial/" data-copy="site.editorial-policy" data-ja={tx('site.editorial-policy')} data-en="Editorial policy">{tx('site.editorial-policy')}</a>
+          <a href="/privacy/" data-copy="site.privacy" data-ja={tx('site.privacy')} data-en="Privacy">{tx('site.privacy')}</a>
         </nav>
 
       </div>
-      <p class="footer-note" data-copy="site.prices-and-hours-may-change-please-check" data-ja={c('site.prices-and-hours-may-change-please-check')} data-en="Prices and hours may change. Please check each facility's official site.">{c('site.prices-and-hours-may-change-please-check')}</p>
+      <p class="footer-note" data-copy="site.prices-and-hours-may-change-please-check" data-ja={tx('site.prices-and-hours-may-change-please-check')} data-en="Prices and hours may change. Please check each facility's official site.">{tx('site.prices-and-hours-may-change-please-check')}</p>
       {AFF.amazonTag && <p class="footer-note footer-aff">Amazonのアソシエイトとして、{SITE.name}は適格販売により収入を得ています。</p>}
     </footer>
 

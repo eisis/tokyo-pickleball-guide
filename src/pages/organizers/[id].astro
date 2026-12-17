@@ -2,6 +2,7 @@
 // 主催者ページ：主催者（src/content/organizers/）ごとに自動で作られる（例: /organizers/pickleball-tokyo/）
 // その主催者のイベントをまとめて見せる。終わったイベントは見た人の今日でスクリプトが隠す
 import Base from '../../layouts/Base.astro';
+import { c as tx } from '../../lib/copy';
 import EventCard from '../../components/EventCard.astro';
 import { getOrganizers, getAllEvents, type Organizer } from '../../lib/events';
 
@@ -16,21 +17,21 @@ const host = o.url ? new URL(o.url).hostname.replace(/^www\./, '') : '';
 
 <Base title={`${o.name}のピックルボールイベント`} description={o.description ?? `${o.name}が主催する、東京近郊のピックルボールの練習会・体験会・大会の一覧です。`}>
   <main class="container narrow">
-    <nav class="crumbs" aria-label="パンくず"><a href="/">トップ</a><span aria-hidden="true">›</span><a href="/events/">イベント</a><span aria-hidden="true">›</span><span>主催者</span></nav>
+    <nav class="crumbs" aria-label="パンくず"><a href="/" data-copy="page.organizers.id.1">{tx('page.organizers.id.1')}</a><span aria-hidden="true">›</span><a href="/events/" data-copy="page.organizers.id.2">{tx('page.organizers.id.2')}</a><span aria-hidden="true">›</span><span data-copy="page.organizers.id.3">{tx('page.organizers.id.3')}</span></nav>
     <div class="org-head" style="margin-top:16px">
       <h1 style="color:var(--navy)">{o.name}</h1>
-      {o.self && <span class="etag etag-self">Pickleball Tokyo 主催</span>}
+      {o.self && <span class="etag etag-self" data-copy="page.organizers.id.4">{tx('page.organizers.id.4')}</span>}
     </div>
     {o.description && <p class="description" style="margin-top:8px">{o.description}</p>}
     {o.url && <p class="org-link meta"><a href={o.url} target="_blank" rel="noopener">{host} →</a></p>}
 
-    <h2 style="font-size:1.1rem;color:var(--navy);margin:28px 0 12px">開催予定のイベント</h2>
+    <h2 style="font-size:1.1rem;color:var(--navy);margin:28px 0 12px" data-copy="page.organizers.id.5">{tx('page.organizers.id.5')}</h2>
     <div class="event-list" id="event-list">
       {events.map((e) => <EventCard event={e} />)}
     </div>
     <p class="empty" id="org-empty" hidden>いま開催予定のイベントはありません。</p>
 
-    <p class="meta" style="margin-top:24px">この主催者の方へ：次の開催日は<a href="/events/submit/">掲載フォーム</a>から追加できます（同じメールアドレスならすぐに公開されます）。</p>
+    <p class="meta" style="margin-top:24px">この主催者の方へ：次の開催日は<a href="/events/submit/" data-copy="page.organizers.id.6">{tx('page.organizers.id.6')}</a>から追加できます（同じメールアドレスならすぐに公開されます）。</p>
   </main>
 </Base>
 
