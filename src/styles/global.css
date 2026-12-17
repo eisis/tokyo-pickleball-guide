@@ -54,8 +54,6 @@ button { font: inherit; }
 .site-header .logo img { width: 30px; height: 30px; flex: none; }
 .logo-word { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.55rem; letter-spacing: 0; line-height: 1.1; padding-bottom: .08em; }
 .logo-accent { margin-left: .26em; }
-/* 「Tokyo」の後ろのボール（Xのヘッダーと同じ） */
-.logo-accent::after { content: ''; display: inline-block; width: .24em; height: .24em; margin-left: .07em; border-radius: 50%; background: var(--ball); box-shadow: inset 0 0 0 1px rgba(15, 61, 51, .22); vertical-align: baseline; }
 .site-header nav { display: flex; gap: 18px; align-items: center; }
 .site-header nav a { color: var(--navy); text-decoration: none; font-weight: 700; font-size: .95rem; white-space: nowrap; }
 .site-header nav a:hover { color: var(--teal-dark); }
@@ -1097,3 +1095,28 @@ body.theme-mag { background: #fff; }
 .mag-mosaic > :first-child .pcard-desc { display: block; color: var(--ink-soft); font-size: .92rem; line-height: 1.8; }
 @media (max-width: 960px) { .mag-mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .mag-mosaic { gap: 20px 12px; } .theme-mag .pcard-compact .pcard-subtitle { display: none; } }
+
+/* 誌面の顔：一番上のヘッダーだけ紺（Instagram・Xのヘッダーと同じ色と誌名）。カテゴリーの帯は生成り、LATESTの帯は紺 */
+:root { --masthead: #0d2742; --paper: #f7f4ec; }
+.site-header { background: var(--masthead); backdrop-filter: none; border-bottom: 0; }
+.site-header .logo, .site-header .logo-word { color: #f3eee2; }
+.logo-accent::after { content: '.'; color: var(--ball); }
+.masthead-tag { color: #cbd6e2; border-left-color: rgba(203, 214, 226, .3); }
+.masthead-date { color: #cbd6e2; }
+.lang-switch { background: rgba(255, 255, 255, .08); }
+.lang-switch button { color: #cbd6e2; }
+.lang-switch button.active { background: #f3eee2; color: var(--masthead); }
+.menu-btn span, .menu-btn span::before, .menu-btn span::after { background: #f3eee2; }
+.menu-open .menu-btn span { background: transparent; }
+.section-bar { background: var(--paper); border-bottom: 1px solid #e3ded0; }
+.section-bar a { color: var(--masthead); }
+.section-bar a:hover { color: var(--masthead); border-bottom-color: #cbd6e2; }
+.section-bar a.on { color: var(--masthead); border-bottom-color: var(--masthead); }
+.flash { background: var(--masthead); }
+.section-bar a.sec.on { color: var(--masthead); }
+.section-bar-gap { border-left-color: #e3ded0; }
+.section-bar a.tool { color: var(--masthead); border-left-color: #e3ded0; }
+.section-bar a.tool:last-child { border-right-color: #e3ded0; }
+.section-bar a.tool::after { color: #1f7fb8; }
+.section-bar a.tool:hover { background: rgba(13, 39, 66, .05); color: var(--masthead); }
+.section-bar a.tool.on { background: rgba(13, 39, 66, .06); color: var(--masthead); border-bottom-color: var(--masthead); }
