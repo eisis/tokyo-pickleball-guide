@@ -678,7 +678,16 @@
     ]
    ]
   ],
-  "sub": "5月20日にアリゾナで開幕"
+  "sub": "5月20日にアリゾナで開幕",
+  "thumb": {
+   "src": "/images/posts/mlp-2027-schedule.jpg",
+   "box": [
+    360,
+    615,
+    1187,
+    1080
+   ]
+  }
  },
  "anna-bright": {
   "lines": [
@@ -706,6 +715,15 @@
    ]
   ],
   "sub": "大学テニスから、山道を歩いてプロへ",
-  "label": "PLAYER FILE 03"
+  "label": "PLAYER FILE 03",
+  "thumb": {
+   "src": "/images/posts/anna-bright.jpg",
+   "box": [
+    0,
+    130,
+    1024,
+    706
+   ]
+  }
  }
 }
