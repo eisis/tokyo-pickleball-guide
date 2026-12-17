@@ -1160,3 +1160,93 @@ h1, h2, h3, h4, .pcard-title { font-family: var(--sans); font-weight: 700; lette
 #start .mag-head .mag-head-en, #start .mag-head h2, #start .mag-head a { white-space: nowrap; }
 @media (max-width: 400px) { #start .mag-head { gap: 6px; } #start .mag-head .mag-head-en { font-size: 1.4rem; } #start .mag-head h2 { font-size: .76rem; } .pb101 { width: 44px; height: 44px; } #start .mag-head a { font-size: .7rem; padding: 6px 8px; } }
 @media (max-width: 340px) { #start .mag-head { flex-wrap: wrap; } }
+
+/* ================= 明るく、軽く（デザイン方針 2026-12） =================
+   ・色を減らす：紙のベージュと真鍮色をやめ、白とごく薄い灰色（少し青みのある、冷たい色）にそろえる
+   ・暗い帯を減らす：紺の面はフッターと、写真を敷いたコート検索だけ。連載と掲載のご案内は白い面に
+   ・色は写真から。差し色はボールの黄緑だけ（NEW・主なボタン・誌名のピリオド） */
+:root {
+  --sand: #f4f6f8;
+  --sand-deep: #e3e7eb;
+  --foam: #f4f6f8;
+  --line: #e3e7eb;
+  --brass: #4b6089;
+}
+/* はじめる：灰色の面と罫線を冷たい色に */
+#start { background: var(--sand); box-shadow: 0 0 0 100vmax var(--sand); }
+#start .guide-steps, #start .guide-steps li { border-color: var(--sand-deep) !important; }
+/* 特集の見出しに引いていた真鍮色のマーカーをやめる */
+.theme-mag .mag-hero-main .pcard-title a { background: none; }
+/* マガジンの上部：真鍮色のにじみをやめる */
+.blog-head { background: linear-gradient(180deg, var(--foam), transparent); }
+/* 連載：紺の帯をやめて白い面に。写真で見せる */
+.mag-band, .theme-mag .mag-band { background: #fff; color: var(--ink); }
+.mag-band-inner { padding-top: 40px; }
+.mag-band-lead { color: var(--ink-soft); }
+.mag-band-lead b { color: var(--ink); }
+.mag-band .pcard-title { color: var(--ink) !important; }
+.mag-band .pcard-desc { color: var(--ink-soft) !important; opacity: 1; }
+.mag-band .pcard-kicker, .mag-band .pcard-subtitle { color: var(--ink-soft); }
+.theme-mag .mag-band .pseries { background: var(--navy); color: #fff; }
+.mag-head-dark { border-top-color: var(--ink); }
+.mag-head-dark .mag-head-en { color: var(--ink); }
+.mag-head-dark h2 { color: var(--ink-soft); }
+.mag-head-dark a { border-color: var(--ink); color: var(--ink); }
+.mag-head-dark a:hover { background: var(--ink); color: #fff; }
+/* 掲載のご案内：紺の帯をやめ、薄い灰色の面に紺の文字。ボタンだけ黄緑 */
+.owner-band { background: var(--sand); color: var(--ink); box-shadow: none; border: 1px solid var(--sand-deep); }
+.owner-band .eyebrow { color: var(--brass); }
+.owner-band h2 { color: var(--ink); }
+.owner-band-text p:last-child { opacity: 1; color: var(--ink-soft); }
+.owner-link { color: var(--ink); }
+
+/* 連載：1本目は大きな写真に見出しを重ね、残りは右に縦に並べる */
+.series-feature { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; align-items: stretch; }
+.series-main .pcard-overlay { height: 100%; min-height: 380px; }
+.theme-mag .series-main .pcard-overlay .pcard-title { font-size: clamp(1.25rem, 2.2vw, 1.7rem); }
+.series-side { display: grid; gap: 18px; align-content: start; }
+.mag-band .series-main .pcard-title { color: #fff !important; }
+.mag-band .series-main .pcard-kicker { color: rgba(255, 255, 255, .85); }
+/* コートレビューが2本のときは、写真を大きく2列で */
+.mag-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 24px; }
+@media (max-width: 760px) {
+  .series-feature { grid-template-columns: 1fr; gap: 16px; }
+  .series-main .pcard-overlay { min-height: 0; height: auto; aspect-ratio: 4 / 3; }
+  .mag-grid2 { grid-template-columns: 1fr; }
+}
+/* 連載の右側：小さな写真を左に、見出しを右に（写真が大きくなりすぎないように） */
+.series-side .pcard { display: grid !important; grid-template-columns: minmax(0, 46%) minmax(0, 1fr); gap: 14px; align-items: start; }
+.series-side .pcard-media { aspect-ratio: 16 / 10 !important; height: auto !important; width: 100%; margin: 0; border-radius: 4px; }
+.series-side .pcard-body { padding: 0 !important; }
+.series-side .pcard-title { font-size: .95rem !important; line-height: 1.45; }
+.series-side .pcard-meta, .series-side .pcard-desc { display: none; }
+.series-main .pcard-overlay { min-height: 0; aspect-ratio: auto; }
+@media (max-width: 760px) { .series-side .pcard { grid-template-columns: minmax(0, 40%) minmax(0, 1fr); } }
+
+/* ================= 立体感と動き：情報が多いメディアなので、動きは最小限 =================
+   ・立体感は動かない影で出す（大きな写真のカードだけ）
+   ・カーソルの反応は「押せる」合図として、写真がわずかに寄る動き1つだけ。スクロールで出てくる演出はしない */
+.mag-hero .pcard-overlay, .series-main .pcard-overlay { box-shadow: 0 14px 34px rgba(13, 39, 66, .16); }
+.theme-mag .pcard .pcard-media { overflow: hidden; }
+.theme-mag .pcard .pcard-media img { transition: transform .25s ease-out; }
+.theme-mag .pcard:hover .pcard-media img { transform: scale(1.03); }
+@media (prefers-reduced-motion: reduce) { .theme-mag .pcard .pcard-media img { transition: none; } .theme-mag .pcard:hover .pcard-media img { transform: none; } }
+
+/* LATEST の帯：最新情報（記事・イベント・コート）を右から左へ流す。カーソル・指で触れている間は止まる */
+.ticker { gap: 0; padding: 0 0 0 14px; overflow: hidden; }
+.ticker .flash-label { margin-right: 14px; position: relative; z-index: 1; }
+.ticker-window { flex: 1; min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 40px), transparent); }
+.ticker-track { display: flex; width: max-content; animation: ticker var(--ticker-sec, 40s) linear infinite; }
+.ticker-list { display: flex; list-style: none; margin: 0; padding: 0; }
+.ticker-list li { flex: none; }
+.ticker-list a { display: flex; align-items: center; gap: 8px; padding: 11px 36px 11px 0; color: #fff; text-decoration: none; font-size: .9rem; font-weight: 700; white-space: nowrap; }
+.ticker-list a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ticker-tag { flex: none; padding: 1px 7px; border: 1px solid rgba(255, 255, 255, .45); border-radius: 3px; font-size: .68rem; font-weight: 700; letter-spacing: .04em; color: rgba(255, 255, 255, .85); }
+.ticker:hover .ticker-track, .ticker:focus-within .ticker-track, .ticker:active .ticker-track { animation-play-state: paused; }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (max-width: 560px) { .ticker-list a { font-size: .82rem; padding: 10px 28px 10px 0; } }
+/* 動きを減らす設定の人には流さず、最初の1件だけを止めて見せる */
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; }
+  .ticker-list[aria-hidden="true"] { display: none; }
+}

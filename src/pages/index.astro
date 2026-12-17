@@ -9,8 +9,8 @@ import EventCard from '../components/EventCard.astro';
 import AdSlot from '../components/AdSlot.astro';
 import { ADS } from '../lib/monetize';
 import { getPosts, postUrl, SERIES, START_GUIDE, categoryUrl, type Post } from '../lib/posts';
-import { getUpcomingEvents } from '../lib/events';
-import { getCourts, PREFECTURES, isPublic } from '../lib/courts';
+import { getUpcomingEvents, upcomingDates, eventUrl } from '../lib/events';
+import { getCourts, PREFECTURES, isPublic, courtUrl } from '../lib/courts';
 import { SITE } from '../lib/site';
 
 const posts = await getPosts();
@@ -39,6 +39,31 @@ const series = posts.filter((p) => p.data.series).slice(0, 4);
 const reviews = posts.filter((p) => (p.data.category === 'review' || p.data.category === 'roundup') && p.id !== top[0]?.id).slice(0, 3);
 // ⑤ イベント
 const upcoming = (await getUpcomingEvents()).slice(0, 4);
+// LATEST の帯に流す最新情報（記事・近いイベント・新しく開いたコート）。すべて掲載データから作る
+const WD = ['日', '月', '火', '水', '木', '金', '土'];
+const md = (iso: string) => { const d = new Date(`${iso}T00:00:00+09:00`); return `${d.getMonth() + 1}/${d.getDate()}（${WD[d.getDay()]}）`; };
+// イベント：自分たち（Pickleball Tokyo）の主催を先頭に、あとは開催日の近い順。同じ会場・主催者からは1件まで
+const seenVenue = new Set<string>();
+const soonEvents = (await getUpcomingEvents())
+  .map((e) => ({ e, d: upcomingDates(e)[0] }))
+  .sort((a, b) => Number(b.e.data.organizer.self) - Number(a.e.data.organizer.self) || a.d.localeCompare(b.d))
+  .filter(({ e }) => {
+    const key = e.data.court ?? e.data.venue?.name ?? e.data.organizer.name ?? e.id;
+    if (seenVenue.has(key)) return false;
+    seenVenue.add(key);
+    return true;
+  })
+  .slice(0, 3);
+const nowMs = Date.now();
+const newCourts = courts
+  .filter((c) => c.data.openedAt && c.data.openedAt.getTime() <= nowMs && nowMs - c.data.openedAt.getTime() < 90 * 864e5)
+  .sort((a, b) => b.data.openedAt!.getTime() - a.data.openedAt!.getTime())
+  .slice(0, 2);
+const ticker = [
+  ...posts.slice(0, 3).map((p) => ({ tag: '記事', text: p.data.title.split('｜')[0], url: postUrl(p) })),
+  ...soonEvents.map(({ e, d }) => ({ tag: 'イベント', text: `${md(d)} ${e.data.title}`, url: eventUrl(e) })),
+  ...newCourts.map((c) => ({ tag: 'コート', text: `${c.data.name} オープン`, url: courtUrl(c) })),
+];
 // ⑥ エリア（コートを掲載している都道府県だけ）
 const areas = (Object.keys(PREFECTURES) as (keyof typeof PREFECTURES)[])
   .filter((p) => courts.some((c) => c.data.prefecture === p))
@@ -49,12 +74,22 @@ const areas = (Object.keys(PREFECTURES) as (keyof typeof PREFECTURES)[])
   <main class="mag-page">
     <h1 class="visually-hidden">Pickleball Tokyo｜東京発のピックルボール・マガジン</h1>
 
-    {posts[0] && (
-      <a class="flash" href={postUrl(posts[0])}>
+    {ticker.length > 0 && (
+      <div class="flash ticker" role="region" aria-label="最新情報">
         <span class="flash-label">LATEST</span>
-        <span class="flash-title">{posts[0].data.title}</span>
-        <span class="flash-go" aria-hidden="true">→</span>
-      </a>
+        <div class="ticker-window">
+          {/* 同じ並びを2回つなげて、切れ目なく右から左へ流す（2回目は読み上げない） */}
+          <div class="ticker-track" style={`--ticker-sec:${ticker.length * 7}s`}>
+            {[0, 1].map((copy) => (
+              <ul class="ticker-list" aria-hidden={copy === 1 ? 'true' : undefined}>
+                {ticker.map((t) => (
+                  <li><a href={t.url} tabindex={copy === 1 ? -1 : undefined}><span class="ticker-tag">{t.tag}</span>{t.text}</a></li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </div>
+      </div>
     )}
 
     <!-- ① 特集 -->
@@ -111,7 +146,11 @@ const areas = (Object.keys(PREFECTURES) as (keyof typeof PREFECTURES)[])
       <div class="mag-band-inner">
         <header class="mag-head mag-head-dark"><h2 data-copy="home.series" data-ja={tx('home.series')} data-en="Series">{tx('home.series')}</h2><span class="mag-head-en">Series</span><a href="/blog/series/" data-copy="home.all-series" data-ja={tx('home.all-series')} data-en="All series →">{tx('home.all-series')}</a></header>
         <p class="mag-band-lead">{Object.values(SERIES).map((s) => <span><b>{s.ja}</b>{s.desc}</span>)}</p>
-        <div class={series.length === 4 ? 'mag-grid4' : 'mag-grid3'}>{series.map((p) => <PostCard post={p} />)}</div>
+        {/* 1本目は写真を大きく、残りは右に縦に並べる（誌面に強弱をつける） */}
+        <div class="series-feature">
+          <div class="series-main"><PostCard post={series[0]} variant="overlay" /></div>
+          <div class="series-side">{series.slice(1).map((p) => <PostCard post={p} variant="compact" />)}</div>
+        </div>
       </div>
     </section>
   )}
@@ -156,7 +195,7 @@ const areas = (Object.keys(PREFECTURES) as (keyof typeof PREFECTURES)[])
     {reviews.length > 0 && (
       <section class="mag-section" id="reviews">
         <header class="mag-head"><h2 data-copy="home.court-reviews" data-ja={tx('home.court-reviews')} data-en="Court reviews">{tx('home.court-reviews')}</h2><span class="mag-head-en">Court Reviews</span><a href={categoryUrl('review')} data-copy="home.all-reviews" data-ja={tx('home.all-reviews')} data-en="All reviews →">{tx('home.all-reviews')}</a></header>
-        <div class="mag-grid3">{reviews.map((p) => <PostCard post={p} />)}</div>
+        <div class={reviews.length === 2 ? 'mag-grid2' : 'mag-grid3'}>{reviews.map((p) => <PostCard post={p} />)}</div>
       </section>
     )}
 
