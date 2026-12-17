@@ -1145,17 +1145,16 @@ h1, h2, h3, h4, .pcard-title { font-family: var(--sans); font-weight: 700; lette
   .mag-hero-main .pcard-overlay { aspect-ratio: auto; height: 100%; }
 }
 
-/* トップの「はじめる」：背景はほかのコーナーと同じ紙の色のまま、6本のカードにそれぞれ淡い色をつける（番号は同じ系統の濃い色） */
-#start .guide-steps { gap: 12px; border-top: 0; }
-#start .guide-steps li { border: 0 !important; --g-bg: #f4f8d4; --g-ink: #6b8500; }
-#start .guide-steps li:nth-child(6n+2) { --g-bg: #e4f0fb; --g-ink: #1f6fb8; }
-#start .guide-steps li:nth-child(6n+3) { --g-bg: #fdebe5; --g-ink: #c9502f; }
-#start .guide-steps li:nth-child(6n+4) { --g-bg: #e2f4ec; --g-ink: #13845f; }
-#start .guide-steps li:nth-child(6n+5) { --g-bg: #edeafb; --g-ink: #5a4ec2; }
-#start .guide-steps li:nth-child(6n) { --g-bg: #fdf1dc; --g-ink: #b5730c; }
-#start .guide-steps a { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 16px; height: 100%; padding: 18px 20px !important; background: var(--g-bg); border-radius: 12px; transition: transform .2s, box-shadow .2s; }
-#start .guide-steps a:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(13, 39, 66, .08); }
-#start .guide-no { grid-row: auto; display: block; width: auto; height: auto; border-radius: 0; background: none; color: var(--g-ink); font-family: var(--serif-en); font-weight: 600; font-size: 2rem; line-height: 1; letter-spacing: 0; opacity: 1; }
+/* トップの「はじめる」：雑誌の目次のように。番号は細いセリフ体、色はつけない。
+   見出しの横に「PICKLEBALL 101」（アメリカで入門を表す 101）の丸い印を置き、はじめての人向けのコーナーだとわかるようにする */
+#start .guide-no { display: block; width: auto; height: auto; border-radius: 0; background: none; color: var(--navy); font-family: var(--serif-en); font-weight: 400; font-size: 1.7rem; line-height: 1; letter-spacing: 0; opacity: .5; padding-top: 2px; grid-row: auto; }
+#start .guide-steps a { align-items: center; column-gap: 16px; padding-top: 20px; padding-bottom: 20px; }
 #start .guide-title { font-size: 1.02rem; font-weight: 700; color: var(--navy); }
-#start .guide-steps a:hover .guide-title { color: var(--navy); text-decoration: none; }
-@media (max-width: 760px) { #start .guide-steps { gap: 8px; } #start .guide-no { width: auto; height: auto; font-size: 1.6rem; } #start .guide-steps a { padding: 14px 16px !important; } }
+#start .guide-steps a:hover .guide-title { color: var(--navy); text-decoration: underline; text-underline-offset: 4px; }
+#start .guide-steps a:hover .guide-no { opacity: 1; }
+#start .mag-head { position: relative; }
+.pb101 { flex: none; width: 78px; height: 78px; margin-left: 4px; transform: rotate(-10deg); align-self: center; }
+@media (max-width: 760px) { #start .guide-no { font-size: 1.4rem; } .pb101 { width: 54px; height: 54px; margin-left: 0; } #start .mag-head { flex-wrap: nowrap; gap: 8px; } #start .mag-head a { flex: none; } }
+#start .mag-head .mag-head-en, #start .mag-head h2, #start .mag-head a { white-space: nowrap; }
+@media (max-width: 400px) { #start .mag-head { gap: 6px; } #start .mag-head .mag-head-en { font-size: 1.4rem; } #start .mag-head h2 { font-size: .76rem; } .pb101 { width: 44px; height: 44px; } #start .mag-head a { font-size: .7rem; padding: 6px 8px; } }
+@media (max-width: 340px) { #start .mag-head { flex-wrap: wrap; } }

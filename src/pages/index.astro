@@ -76,7 +76,14 @@ const areas = (Object.keys(PREFECTURES) as (keyof typeof PREFECTURES)[])
     <!-- ③ はじめる -->
     {startGuide.length >= 3 && (
       <section class="mag-section" id="start">
-        <header class="mag-head"><h2 data-copy="home.start-here" data-ja={tx('home.start-here')} data-en="Start here">{tx('home.start-here')}</h2><span class="mag-head-en">Start Here</span><a href={categoryUrl('guide')} data-copy="home.all-guides" data-ja={tx('home.all-guides')} data-en="All guides">{tx('home.all-guides')}</a></header>
+        <header class="mag-head"><h2 data-copy="home.start-here" data-ja={tx('home.start-here')} data-en="Start here">{tx('home.start-here')}</h2><span class="mag-head-en">Start Here</span>
+          <svg class="pb101" viewBox="0 0 100 100" role="img" aria-label="PICKLEBALL 101（入門）">
+            <defs><path id="pb101-arc" d="M50,50 m-35,0 a35,35 0 1,1 70,0" /></defs>
+            <circle cx="50" cy="50" r="48" fill="var(--ball)" />
+            <g fill="#0d2742" opacity=".14"><circle cx="24" cy="66" r="4" /><circle cx="76" cy="66" r="4" /><circle cx="50" cy="86" r="4" /><circle cx="33" cy="80" r="3" /><circle cx="67" cy="80" r="3" /></g>
+            <text font-family="Georgia, 'Times New Roman', serif" font-size="14.5" font-weight="700" letter-spacing="1.2" fill="#0d2742"><textPath href="#pb101-arc" startOffset="50%" text-anchor="middle">PICKLEBALL</textPath></text>
+            <text x="50" y="72" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700" fill="#0d2742">101</text>
+          </svg><a href={categoryUrl('guide')} data-copy="home.all-guides" data-ja={tx('home.all-guides')} data-en="All guides">{tx('home.all-guides')}</a></header>
         <p class="mag-lead" data-copy="home.read-in-this-order-and-you-will-be-ready" data-ja={tx('home.read-in-this-order-and-you-will-be-ready')} data-en="Read in this order and you will be ready to play.">{tx('home.read-in-this-order-and-you-will-be-ready')}</p>
         <ol class="guide-steps">
           {startGuide.map((p, i) => (
