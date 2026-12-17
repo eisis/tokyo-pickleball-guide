@@ -1138,3 +1138,9 @@ h1, h2, h3, h4, .pcard-title { font-family: var(--sans); font-weight: 700; lette
 /* フッターの誌名もヘッダーと同じ斜体のセリフ体 */
 .footer-name, .theme-mag .footer-name { font-family: var(--serif-en); font-style: italic; font-weight: 400; letter-spacing: 0; }
 .footer-dot { color: var(--pickle); }
+
+/* トップの特集：大きいカードの高さを、右の2枚（＋あいだの隙間）にぴったり合わせて上下の端をそろえる */
+@media (min-width: 761px) {
+  .mag-hero { align-items: stretch; }
+  .mag-hero-main .pcard-overlay { aspect-ratio: auto; height: 100%; }
+}
