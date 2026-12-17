@@ -3,7 +3,7 @@
 // ①特集（写真の上に見出し：大1＋小2）→ ②新着 → ③はじめる → ④連載（紺の帯）→ ⑤イベント → ⑥コートを探す（動画の帯）→ ⑦コートレビュー → ⑧運営者へ
 // 記事の足りないコーナーは自動で出ない。コートの地図と一覧は /courts/ にある
 import Base from '../layouts/Base.astro';
-import { c as tx } from '../lib/copy';
+import { c as tx, cOr } from '../lib/copy';
 import PostCard from '../components/PostCard.astro';
 import EventCard from '../components/EventCard.astro';
 import AdSlot from '../components/AdSlot.astro';
@@ -76,15 +76,27 @@ const areas = (Object.keys(PREFECTURES) as (keyof typeof PREFECTURES)[])
     <!-- ③ はじめる -->
     {startGuide.length >= 3 && (
       <section class="mag-section" id="start">
-        <header class="mag-head"><h2 data-copy="home.start-here" data-ja={tx('home.start-here')} data-en="Start here">{tx('home.start-here')}</h2><span class="mag-head-en">Start Here</span><a href={categoryUrl('guide')} data-copy="home.all-guides" data-ja={tx('home.all-guides')} data-en="All guides →">{tx('home.all-guides')}</a></header>
+        <header class="mag-head"><h2 data-copy="home.start-here" data-ja={tx('home.start-here')} data-en="Start here">{tx('home.start-here')}</h2><span class="mag-head-en">Start Here</span>
+          <svg class="pb101" viewBox="0 0 100 100" role="img" aria-label="PICKLEBALL 101（入門）">
+            <defs>
+              <path id="pb101-top" d="M13,50 A37,37 0 0,1 87,50" />
+              <path id="pb101-bottom" d="M6.6,50 A43.4,43.4 0 0,0 93.4,50" />
+            </defs>
+            <circle cx="50" cy="50" r="49" fill="var(--ball)" />
+            <circle cx="50" cy="50" r="28" fill="none" stroke="var(--navy)" stroke-width="1.2" />
+            <text class="pb101-ring"><textPath href="#pb101-top" startOffset="50%" text-anchor="middle">FOR BEGINNERS</textPath></text>
+            <text class="pb101-ring"><textPath href="#pb101-bottom" startOffset="50%" text-anchor="middle">PICKLEBALL</textPath></text>
+            <circle cx="9.8" cy="50" r="1.5" fill="var(--navy)" /><circle cx="90.2" cy="50" r="1.5" fill="var(--navy)" />
+            <text class="pb101-num" x="49.4" y="60" text-anchor="middle">101</text>
+          </svg><a href={categoryUrl('guide')} data-copy="home.all-guides" data-ja={tx('home.all-guides')} data-en="All guides">{tx('home.all-guides')}</a></header>
         <p class="mag-lead" data-copy="home.read-in-this-order-and-you-will-be-ready" data-ja={tx('home.read-in-this-order-and-you-will-be-ready')} data-en="Read in this order and you will be ready to play.">{tx('home.read-in-this-order-and-you-will-be-ready')}</p>
         <ol class="guide-steps">
           {startGuide.map((p, i) => (
             <li>
               <a href={postUrl(p)}>
                 <span class="guide-no">{String(i + 1).padStart(2, '0')}</span>
-                <span class="guide-title">{p.data.title.split('｜')[0]}</span>
-                <span class="guide-sub">{p.data.title.split('｜')[1] ?? ''}</span>
+                {/* 見出しは記事タイトル（問いかけ）ではなく、目次のような短い言葉。編集モードで直せる */}
+                <span class="guide-title" data-copy={`guide.label.${p.id}`}>{cOr(`guide.label.${p.id}`, p.data.title.split('｜')[0])}</span>
               </a>
             </li>
           ))}

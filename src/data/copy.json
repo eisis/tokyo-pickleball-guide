@@ -2,8 +2,8 @@
   "home.latest": "新着",
   "home.all-stories": "すべての記事 →",
   "home.start-here": "はじめる",
-  "home.all-guides": "ガイドをすべて見る →",
-  "home.read-in-this-order-and-you-will-be-ready": "はじめての人が、この順番で読めば迷わない。ルールから道具、最初の一歩まで。",
+  "home.all-guides": "すべてのガイド",
+  "home.read-in-this-order-and-you-will-be-ready": "始める前に読んでおきたい基本をまとめました。",
   "home.series": "連載",
   "home.all-series": "連載をすべて見る →",
   "home.upcoming-events": "近日のイベント",
@@ -264,5 +264,11 @@
   "page.this-week.organizers-can-list-events-directly-": "主催者の方がフォームから直接掲載できます。初回だけ内容を確認し、2回目からは同じメールアドレスで申し込むとすぐに公開されます。定期開催は日付をまとめて入れられます。",
   "page.this-week.list-an-event": "イベントを掲載する",
   "page.this-week.want-to-rent-a-court-see-the-court-l": "コートを借りて打つなら、コート一覧へ →",
-  "page.this-week.details-may-change-please-check-the-": "内容は変更されることがあります。参加前に必ず主催者のページで最新情報をご確認ください。"
+  "page.this-week.details-may-change-please-check-the-": "内容は変更されることがあります。参加前に必ず主催者のページで最新情報をご確認ください。",
+  "guide.label.beginner-friendly": "運動が苦手な人へ",
+  "guide.label.start-with-friends": "友達と始める手順",
+  "guide.label.what-to-wear": "服装と持ち物",
+  "guide.label.pickleball-rules-beginner": "最初に覚えるルール",
+  "guide.label.doubles-scoring": "点数の数え方と立ち位置",
+  "guide.label.dink-strategy": "ネット際の打ち合い（ディンク）"
 }
