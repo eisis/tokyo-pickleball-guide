@@ -54,6 +54,8 @@ button { font: inherit; }
 .site-header .logo img { width: 30px; height: 30px; flex: none; }
 .logo-word { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.55rem; letter-spacing: 0; line-height: 1.1; padding-bottom: .08em; }
 .logo-accent { margin-left: .26em; }
+/* 「Tokyo」の後ろのボール（Xのヘッダーと同じ） */
+.logo-accent::after { content: ''; display: inline-block; width: .24em; height: .24em; margin-left: .07em; border-radius: 50%; background: var(--ball); box-shadow: inset 0 0 0 1px rgba(15, 61, 51, .22); vertical-align: baseline; }
 .site-header nav { display: flex; gap: 18px; align-items: center; }
 .site-header nav a { color: var(--navy); text-decoration: none; font-weight: 700; font-size: .95rem; white-space: nowrap; }
 .site-header nav a:hover { color: var(--teal-dark); }
