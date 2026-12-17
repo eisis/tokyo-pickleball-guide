@@ -1154,7 +1154,7 @@ h1, h2, h3, h4, .pcard-title { font-family: var(--sans); font-weight: 700; lette
 #start .guide-steps a:hover .guide-no { opacity: 1; }
 #start .mag-head { position: relative; }
 .pb101 { flex: none; width: 78px; height: 78px; margin-left: 4px; transform: rotate(-8deg); align-self: center; }
-.pb101 .pb101-ring { font-family: var(--display); font-size: 9.6px; font-weight: 800; letter-spacing: .5px; fill: var(--navy); }
+.pb101 .pb101-ring { font-family: var(--display); font-size: 9px; font-weight: 800; letter-spacing: .6px; fill: var(--navy); }
 .pb101 .pb101-num { font-family: var(--serif-en); font-size: 29px; font-weight: 600; fill: var(--navy); letter-spacing: -.5px; }
 @media (max-width: 760px) { #start .guide-no { font-size: 1.4rem; } .pb101 { width: 54px; height: 54px; margin-left: 0; } #start .mag-head { flex-wrap: nowrap; gap: 8px; } #start .mag-head a { flex: none; } }
 #start .mag-head .mag-head-en, #start .mag-head h2, #start .mag-head a { white-space: nowrap; }
