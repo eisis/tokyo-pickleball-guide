@@ -1236,17 +1236,15 @@ h1, h2, h3, h4, .pcard-title { font-family: var(--sans); font-weight: 700; lette
 .ticker { gap: 0; padding: 0 0 0 14px; overflow: hidden; }
 .ticker .flash-label { margin-right: 14px; position: relative; z-index: 1; }
 .ticker-window { flex: 1; min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 40px), transparent); }
-.ticker-track { display: flex; width: max-content; animation: ticker var(--ticker-sec, 40s) linear infinite; }
+.ticker-track { display: flex; width: max-content; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; will-change: transform; }
+.ticker.is-dragging .ticker-track { cursor: grabbing; }
+.ticker.is-dragging a { pointer-events: none; }
 .ticker-list { display: flex; list-style: none; margin: 0; padding: 0; }
 .ticker-list li { flex: none; }
 .ticker-list a { display: flex; align-items: center; gap: 8px; padding: 11px 36px 11px 0; color: #fff; text-decoration: none; font-size: .9rem; font-weight: 700; white-space: nowrap; }
 .ticker-list a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .ticker-tag { flex: none; padding: 1px 7px; border: 1px solid rgba(255, 255, 255, .45); border-radius: 3px; font-size: .68rem; font-weight: 700; letter-spacing: .04em; color: rgba(255, 255, 255, .85); }
-.ticker:hover .ticker-track, .ticker:focus-within .ticker-track, .ticker:active .ticker-track { animation-play-state: paused; }
-@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (max-width: 560px) { .ticker-list a { font-size: .82rem; padding: 10px 28px 10px 0; } }
 /* 動きを減らす設定の人には流さず、最初の1件だけを止めて見せる */
 @media (prefers-reduced-motion: reduce) {
-  .ticker-track { animation: none; }
-  .ticker-list[aria-hidden="true"] { display: none; }
 }
