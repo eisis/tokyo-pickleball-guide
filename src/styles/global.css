@@ -1250,3 +1250,13 @@ h1, h2, h3, h4, .pcard-title { font-family: var(--sans); font-weight: 700; lette
 }
 /* スマホのトップ特集：右の2枚は「写真の下に見出し」の形になるので、影を付けない（白い箱に見えないように） */
 @media (max-width: 760px) { .mag-hero-side .pcard-overlay { box-shadow: none; } }
+
+/* フッター：誌名と紹介文（左）＋ 4つのまとまり（マガジン／コートを探す／イベント・ツール／このサイトについて） */
+.footer-inner { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 3fr); gap: 32px 48px; align-items: start; }
+.footer-brand p { max-width: 30em; line-height: 1.7; }
+.footer-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 24px; }
+.footer-h { font-size: .74rem; font-weight: 700; letter-spacing: .08em; color: rgba(255, 255, 255, .55); margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid rgba(255, 255, 255, .14); }
+.footer-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+.footer-col a { color: #fff; text-decoration: none; font-weight: 500; font-size: .86rem; line-height: 1.5; }
+.footer-col a:hover { color: var(--pickle); }
+@media (max-width: 900px) { .footer-inner { grid-template-columns: 1fr; } .footer-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

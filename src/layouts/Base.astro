@@ -151,26 +151,52 @@ const siteLd = {
     </script>
     <footer class="footer">
       <div class="footer-inner">
-        <div>
+        <div class="footer-brand">
           <p class="footer-name">Pickleball Tokyo<span class="footer-dot">.</span></p>
           <p data-copy="site.a-pickleball-magazine-from-tokyo-first-s" data-ja={tx('site.a-pickleball-magazine-from-tokyo-first-s')} data-en="A pickleball magazine from Tokyo: first steps, the pro scene, and courts around Tokyo.">
             {tx('site.a-pickleball-magazine-from-tokyo-first-s')}
           </p>
           <SnsLinks place="footer" />
         </div>
+        {/* 4つのまとまり：読む（マガジン）→ 探す（コート）→ 参加する・使う（イベント・ツール）→ このサイトについて */}
         <nav class="footer-nav" aria-label="フッター">
-          <a href="/blog/category/guide/" data-copy="site.start" data-ja={tx('site.start')} data-en="Start">{tx('site.start')}</a>
-          <a href="/courts/" data-copy="site.courts-2" data-ja={tx('site.courts-2')} data-en="Courts">{tx('site.courts-2')}</a>
-          {prefLinks.map((p) => <a href={p.href} data-ja={`${p.ja}のコート`} data-en={`Courts in ${p.en}`}>{p.ja}のコート</a>)}
-          <a href="/this-week/" data-copy="site.this-week-2" data-ja={tx('site.this-week-2')} data-en="This week">{tx('site.this-week-2')}</a>
-          <a href="/tools/score/" data-copy="site.score-counter" data-ja={tx('site.score-counter')} data-en="Score counter">{tx('site.score-counter')}</a>
-          <a href="/events/" data-copy="site.events" data-ja={tx('site.events')} data-en="Events">{tx('site.events')}</a>
-          <a href="/events/submit/" data-copy="site.list-your-event" data-ja={tx('site.list-your-event')} data-en="List your event">{tx('site.list-your-event')}</a>
-          <a href="/blog/" data-copy="site.magazine" data-ja={tx('site.magazine')} data-en="Magazine">{tx('site.magazine')}</a>
-          <a href="/owners/" data-copy="site.list-or-update-your-court" data-ja={tx('site.list-or-update-your-court')} data-en="List or update your court">{tx('site.list-or-update-your-court')}</a>
-          <a href="/contact/" data-copy="site.contact" data-ja={tx('site.contact')} data-en="Contact">{tx('site.contact')}</a>
-          <a href="/editorial/" data-copy="site.editorial-policy" data-ja={tx('site.editorial-policy')} data-en="Editorial policy">{tx('site.editorial-policy')}</a>
-          <a href="/privacy/" data-copy="site.privacy" data-ja={tx('site.privacy')} data-en="Privacy">{tx('site.privacy')}</a>
+          <div class="footer-col">
+            <p class="footer-h" data-copy="site.foot.magazine" data-ja={tx('site.foot.magazine')} data-en="Magazine">{tx('site.foot.magazine')}</p>
+            <ul>
+              <li><a href="/blog/" data-copy="site.foot.all-posts" data-ja={tx('site.foot.all-posts')} data-en="All articles">{tx('site.foot.all-posts')}</a></li>
+              <li><a href="/blog/category/guide/" data-copy="nav.guide" data-ja={tx('nav.guide')} data-en="Start here">{tx('nav.guide')}</a></li>
+              <li><a href="/blog/category/news/" data-copy="nav.news" data-ja={tx('nav.news')} data-en="News & features">{tx('nav.news')}</a></li>
+              <li><a href="/blog/series/" data-copy="nav.series" data-ja={tx('nav.series')} data-en="Series">{tx('nav.series')}</a></li>
+              <li><a href="/blog/category/event/" data-copy="nav.event" data-ja={tx('nav.event')} data-en="Events">{tx('nav.event')}</a></li>
+              <li><a href="/blog/category/review/" data-copy="nav.review" data-ja={tx('nav.review')} data-en="Court reviews">{tx('nav.review')}</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="footer-h" data-copy="site.foot.courts" data-ja={tx('site.foot.courts')} data-en="Find a court">{tx('site.foot.courts')}</p>
+            <ul>
+              <li><a href="/courts/" data-copy="nav.courts" data-ja={tx('nav.courts')} data-en="Court finder">{tx('nav.courts')}</a></li>
+              {prefLinks.map((p) => <li><a href={p.href} data-ja={`${p.ja}のコート`} data-en={`Courts in ${p.en}`}>{p.ja}のコート</a></li>)}
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="footer-h" data-copy="site.foot.events" data-ja={tx('site.foot.events')} data-en="Events & tools">{tx('site.foot.events')}</p>
+            <ul>
+              <li><a href="/this-week/" data-copy="nav.this-week" data-ja={tx('nav.this-week')} data-en="This week">{tx('nav.this-week')}</a></li>
+              <li><a href="/events/" data-copy="site.events" data-ja={tx('site.events')} data-en="Events">{tx('site.events')}</a></li>
+              <li><a href="/events/submit/" data-copy="site.list-your-event" data-ja={tx('site.list-your-event')} data-en="List your event">{tx('site.list-your-event')}</a></li>
+              <li><a href="/tools/score/" data-copy="nav.score" data-ja={tx('nav.score')} data-en="Score counter">{tx('nav.score')}</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="footer-h" data-copy="site.foot.about" data-ja={tx('site.foot.about')} data-en="About">{tx('site.foot.about')}</p>
+            <ul>
+              <li><a href="/owners/" data-copy="site.list-or-update-your-court" data-ja={tx('site.list-or-update-your-court')} data-en="List or update your court">{tx('site.list-or-update-your-court')}</a></li>
+              <li><a href="/editorial/" data-copy="site.editorial-policy" data-ja={tx('site.editorial-policy')} data-en="Editorial policy">{tx('site.editorial-policy')}</a></li>
+              <li><a href="/contact/" data-copy="site.contact" data-ja={tx('site.contact')} data-en="Contact">{tx('site.contact')}</a></li>
+              <li><a href="/privacy/" data-copy="site.privacy" data-ja={tx('site.privacy')} data-en="Privacy">{tx('site.privacy')}</a></li>
+              <li><a href="/tokushoho/" data-copy="site.foot.tokushoho" data-ja={tx('site.foot.tokushoho')} data-en="Legal notice">{tx('site.foot.tokushoho')}</a></li>
+            </ul>
+          </div>
         </nav>
 
       </div>
