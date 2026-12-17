@@ -652,5 +652,60 @@
    ]
   ],
   "sub": "THE DOTS TOKYOは4位"
+ },
+ "mlp-2027-schedule": {
+  "lines": [
+   [
+    [
+     "MLP、",
+     false
+    ]
+   ],
+   [
+    [
+     "2027年の",
+     false
+    ]
+   ],
+   [
+    [
+     "日程",
+     true
+    ],
+    [
+     "が決定",
+     false
+    ]
+   ]
+  ],
+  "sub": "5月20日にアリゾナで開幕"
+ },
+ "anna-bright": {
+  "lines": [
+   [
+    [
+     "有明で",
+     false
+    ],
+    [
+     "金",
+     true
+    ]
+   ],
+   [
+    [
+     "アンナ・",
+     false
+    ]
+   ],
+   [
+    [
+     "ブライト",
+     true
+    ]
+   ]
+  ],
+  "sub": "大学テニスから、山道を歩いてプロへ",
+  "label": "PLAYER FILE 03"
  }
 }
