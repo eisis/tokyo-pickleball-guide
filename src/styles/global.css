@@ -12,13 +12,13 @@
   --navy: #13223f;       /* 見出し・誌面の紺 */
   --deep: #0c1830;       /* フッター・暗い面 */
   --masthead: #0f1e3a;   /* 一番上のヘッダー */
-  --foam: #f2efe7;       /* 淡い面 */
-  --sand: #f8f5ee;       /* 紙 */
-  --sand-deep: #ece5d4;
-  --paper: #f7f4ec;
-  --line: #e3ddcf;       /* 細い罫線 */
-  --ball: #d8c49a;       /* 札・ボタンの差し色（シャンパンゴールド） */
-  --ball-ink: #0f1e3a;
+  --foam: #f3f3f1;       /* 淡い面 */
+  --sand: #f6f6f4;       /* 紙 */
+  --sand-deep: #e8e7e2;
+  --paper: #f6f6f4;
+  --line: #e4e3df;       /* 細い罫線 */
+  --ball: #a8874f;       /* 札・ボタンの差し色（真鍮のような金） */
+  --ball-ink: #ffffff;
   --pickle: #d7f23a;     /* ピックルボールの黄緑。誌名のピリオドなど、ごく小さな所だけ */
   --brass: #a8894e;      /* 小さな見出し・番号 */
   --coral: #8a2c35;      /* NEW などのアクセント（えんじ） */
@@ -28,7 +28,8 @@
   --radius-sm: 3px;
   --header-h: 58px;
   --shadow: 0 6px 20px rgba(12, 24, 48, .06);
-  --display: 'Playfair Display', 'Noto Serif JP', Georgia, serif;
+  --display: var(--sans);   /* 小さな札・日付・数字は読みやすいゴシック */
+  --serif-en: 'Playfair Display', Georgia, serif;   /* 英字の大きな見出しと誌名だけ */
   --serif: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
   --sans: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif;
 }
@@ -37,7 +38,7 @@
 html { scroll-padding-top: calc(var(--header-h) + 90px); }
 body {
   font-family: var(--sans);
-  background: #fbf9f4;
+  background: #fff;
   color: var(--ink);
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
@@ -1113,19 +1114,22 @@ body.theme-mag { background: #fff; }
 .lang-switch button.active { background: #f3eee2; color: var(--masthead); }
 .menu-btn span, .menu-btn span::before, .menu-btn span::after { background: #f3eee2; }
 .menu-open .menu-btn span { background: transparent; }
-.section-bar { background: var(--paper); border-bottom: 1px solid #e3ded0; }
+.section-bar { background: var(--paper); border-bottom: 1px solid var(--line); }
 .section-bar a { color: var(--masthead); }
 .section-bar a:hover { color: var(--masthead); border-bottom-color: #cbd6e2; }
 .section-bar a.on { color: var(--masthead); border-bottom-color: var(--masthead); }
 .flash { background: var(--masthead); }
 .section-bar a.sec.on { color: var(--masthead); }
-.section-bar-gap { border-left-color: #e3ded0; }
-.section-bar a.tool { color: var(--masthead); border-left-color: #e3ded0; }
-.section-bar a.tool:last-child { border-right-color: #e3ded0; }
+.section-bar-gap { border-left-color: var(--line); }
+.section-bar a.tool { color: var(--masthead); border-left-color: var(--line); }
+.section-bar a.tool:last-child { border-right-color: var(--line); }
 .section-bar a.tool::after { color: #2a3f63; }
 .section-bar a.tool:hover { background: rgba(13, 39, 66, .05); color: var(--masthead); }
 .section-bar a.tool.on { background: rgba(13, 39, 66, .06); color: var(--masthead); border-bottom-color: var(--masthead); }
 
 /* 見出しは明朝（日本語）とセリフ体（英字）。太すぎない重さで、雑誌の誌面のように */
-h1, h2, h3, h4, .pcard-title { font-family: var(--serif); font-weight: 600; letter-spacing: .01em; }
+h1, h2, h3, h4, .pcard-title { font-family: var(--sans); font-weight: 700; letter-spacing: .01em; }
+.mag-head .mag-head-en { font-family: var(--serif-en); font-weight: 600; letter-spacing: 0; }
 .masthead-dot { background: var(--pickle); box-shadow: none; }
+.section-bar a.sec:hover { color: var(--masthead); background: rgba(13, 39, 66, .05); }
+.section-bar a.sec.on { border-bottom-color: var(--masthead); }
