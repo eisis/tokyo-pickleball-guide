@@ -2,6 +2,7 @@
 // コートの比較表（コート・屋内/屋外・料金・時間・アクセス）。駅・街ページで使う。
 // 値はコートのファイルのものをそのまま出す（書いていない項目は「—」）。スマホでは1施設ずつの縦並びになる。
 import { ENVIRONMENTS, courtUrl, hasRental, isPublic, type Court } from '../lib/courts';
+import { c as tx } from '../lib/copy';
 
 interface Props {
   courts: Court[];
@@ -16,7 +17,7 @@ const sub = (c: Court) => {
 
 <div class="ct-wrap">
   <table class="ct">
-    <thead><tr><th data-ja="コート" data-en="Court">コート</th><th data-ja="屋内/屋外" data-en="Type">屋内/屋外</th><th data-ja="料金の目安" data-en="Price">料金の目安</th><th data-ja="時間" data-en="Hours">時間</th><th data-ja="アクセス" data-en="Access">アクセス</th></tr></thead>
+    <thead><tr><th data-copy="page.c-CourtTable.court" data-ja={tx('page.c-CourtTable.court')} data-en="Court">{tx('page.c-CourtTable.court')}</th><th data-copy="page.c-CourtTable.type" data-ja={tx('page.c-CourtTable.type')} data-en="Type">{tx('page.c-CourtTable.type')}</th><th data-copy="page.c-CourtTable.price" data-ja={tx('page.c-CourtTable.price')} data-en="Price">{tx('page.c-CourtTable.price')}</th><th data-copy="page.c-CourtTable.hours" data-ja={tx('page.c-CourtTable.hours')} data-en="Hours">{tx('page.c-CourtTable.hours')}</th><th data-copy="page.c-CourtTable.access" data-ja={tx('page.c-CourtTable.access')} data-en="Access">{tx('page.c-CourtTable.access')}</th></tr></thead>
     <tbody>
       {courts.map((c) => {
         const s = sub(c);

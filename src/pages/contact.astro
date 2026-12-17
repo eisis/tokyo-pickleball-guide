@@ -4,6 +4,7 @@
 // 種別を選んだ状態で開くリンク：/contact/?type=fix（情報修正）・/contact/?type=event（イベント掲載）
 // コートの掲載・更新は /owners/（/contact/?type=court はそちらへ転送）
 import Base from '../layouts/Base.astro';
+import { c as tx } from '../lib/copy';
 import '../styles/form.css';
 ---
 
@@ -11,8 +12,8 @@ import '../styles/form.css';
   <main class="container narrow contact">
     <header class="contact-head">
       <p class="contact-eyebrow">Contact</p>
-      <h1>お問い合わせ</h1>
-      <p class="contact-lead">コート掲載のご依頼（基本掲載無料）、掲載情報の修正、取材・協業などはこちらからどうぞ。</p>
+      <h1 data-copy="page.contact.1">{tx('page.contact.1')}</h1>
+      <p class="contact-lead" data-copy="page.contact.2">{tx('page.contact.2')}</p>
     </header>
 
     <ol class="contact-steps" id="steps" aria-label="入力の流れ">
@@ -28,8 +29,8 @@ import '../styles/form.css';
 
     <!-- STEP1: 種別選択 -->
     <section class="contact-panel" id="step1">
-      <h2>お問い合わせの種類を選んでください</h2>
-      <div class="contact-types" id="types"><p class="meta">読み込み中…</p></div>
+      <h2 data-copy="page.contact.3">{tx('page.contact.3')}</h2>
+      <div class="contact-types" id="types"><p class="meta" data-copy="page.contact.4">{tx('page.contact.4')}</p></div>
     </section>
 
     <!-- STEP2: 入力 -->
@@ -39,15 +40,15 @@ import '../styles/form.css';
         <div id="fields"></div>
         <div class="contact-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
         <div class="contact-field" id="f-agree">
-          <label class="contact-agree"><input type="checkbox" id="agree" /> <span><a href="/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>に同意します</span></label>
+          <label class="contact-agree"><input type="checkbox" id="agree" /> <span><a href="/privacy/" target="_blank" rel="noopener" data-copy="page.contact.5">{tx('page.contact.5')}</a>に同意します</span></label>
         </div>
-        <div class="contact-actions"><button class="contact-btn" type="submit">入力内容を確認する</button></div>
+        <div class="contact-actions"><button class="contact-btn" type="submit" data-copy="page.contact.6">{tx('page.contact.6')}</button></div>
       </form>
     </section>
 
     <!-- STEP3: 確認 -->
     <section class="contact-panel" id="step3" hidden>
-      <h2>入力内容のご確認</h2>
+      <h2 data-copy="page.contact.7">{tx('page.contact.7')}</h2>
       <div class="contact-alert" id="sendError" hidden></div>
       <dl class="contact-confirm" id="confirm"></dl>
       <div id="ts"></div>
@@ -60,11 +61,11 @@ import '../styles/form.css';
     <!-- STEP4: 完了 -->
     <section class="contact-panel contact-done" id="step4" hidden>
       <div class="contact-ball" aria-hidden="true"><img src="/logo-mark.png" alt="" width="44" height="44" /></div>
-      <h2>送信が完了しました</h2>
+      <h2 data-copy="page.contact.8">{tx('page.contact.8')}</h2>
       <p>お問い合わせありがとうございます。<br />受付番号は以下のとおりです。</p>
       <div class="contact-receipt" id="receipt"></div>
       <p class="meta">ご入力のメールアドレス宛に確認メールをお送りしました。<br />届かない場合は迷惑メールフォルダもご確認ください。</p>
-      <div class="contact-actions"><a class="contact-btn" href="/">トップへ戻る</a></div>
+      <div class="contact-actions"><a class="contact-btn" href="/" data-copy="page.contact.9">{tx('page.contact.9')}</a></div>
     </section>
   </main>
 

@@ -1,14 +1,15 @@
 ---
 // 連載の一覧（/blog/series/）。連載は src/lib/posts.ts の SERIES で管理
 import Base from '../../../layouts/Base.astro';
+import { c as tx } from '../../../lib/copy';
 import BlogArchive from '../../../components/BlogArchive.astro';
 import { getPosts, SERIES } from '../../../lib/posts';
 
 const all = await getPosts();
 const posts = all.filter((p) => p.data.series);
-const lead = Object.values(SERIES).map((s) => `${s.ja}：${s.desc}`).join('　');
+const lead = tx('page.series.lead');
 ---
 
 <Base title="連載｜PLAYER FILE・GEAR FILE" description="Pickleball Tokyo の連載。世界のトップ選手を深掘りする PLAYER FILE、プロが使う道具を読み解く GEAR FILE。" mag>
-  <BlogArchive posts={posts} allPosts={all} eyebrow="Series" title="連載" lead={lead} />
+  <BlogArchive posts={posts} allPosts={all} eyebrow="Series" title={tx('nav.series')} lead={lead} titleKey="nav.series" leadKey="page.series.lead" />
 </Base>

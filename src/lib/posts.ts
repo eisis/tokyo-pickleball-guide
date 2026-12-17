@@ -1,23 +1,24 @@
 // 記事に関する共通の決まりごと。カテゴリの名前・説明・リンクの作り方はここだけで管理する。
 // カテゴリを増やすときは POST_CATEGORIES に1行足し、content.config.ts の category にも追加する。
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
+import { c as tx } from './copy';
 
 export type Post = CollectionEntry<'posts'>;
 
 // 並び順もこの順番になる
 export const POST_CATEGORIES = {
-  guide: { ja: 'はじめる', en: 'Start Here', desc: 'ルールや道具選び、どこで打てるかまで。これからピックルボールを始める人のためのガイド。' },
-  news: { ja: 'ニュース・特集', en: 'News & Features', desc: 'プロ選手、ギア、海外の動き、新しいコートのオープンなど、ピックルボールの今がわかる読みもの。' },
-  review: { ja: 'コートレビュー', en: 'Court Reviews', desc: '実際に打ちに行ったコートの体験レビュー。景色、混み具合、レンタル、予約のコツまで。' },
-  roundup: { ja: 'まとめ', en: 'Roundups', desc: 'エリアやテーマごとに、コートを比べて選べるまとめ記事。' },
-  event: { ja: '大会・イベント', en: 'Events', desc: '大会や体験会の情報と、参加してきたレポート。' },
+  guide: { k: 'nav.guide', dk: 'cat.guide.desc', ja: tx('nav.guide'), en: 'Start Here', desc: tx('cat.guide.desc') },
+  news: { k: 'nav.news', dk: 'cat.news.desc', ja: tx('nav.news'), en: 'News & Features', desc: tx('cat.news.desc') },
+  review: { k: 'nav.review', dk: 'cat.review.desc', ja: tx('nav.review'), en: 'Court Reviews', desc: tx('cat.review.desc') },
+  roundup: { k: 'cat.roundup', dk: 'cat.roundup.desc', ja: tx('cat.roundup'), en: 'Roundups', desc: tx('cat.roundup.desc') },
+  event: { k: 'nav.event', dk: 'cat.event.desc', ja: tx('nav.event'), en: 'Events', desc: tx('cat.event.desc') },
 } as const;
 export type PostCategory = keyof typeof POST_CATEGORIES;
 
 // 連載（スポーツ誌の「〇〇PRESS」のように、記事の上に連載名を出す）。増やすときは content.config.ts の series にも足す
 export const SERIES = {
-  'player-file': { ja: 'PLAYER FILE', desc: '世界のトップ選手を1人ずつ深掘りする連載' },
-  'gear-file': { ja: 'GEAR FILE', desc: 'プロが使う道具を読み解く連載' },
+  'player-file': { k: 'series.player-file.name', ja: tx('series.player-file.name'), desc: tx('series.player-file.desc') },
+  'gear-file': { k: 'series.gear-file.name', ja: tx('series.gear-file.name'), desc: tx('series.gear-file.desc') },
 } as const;
 
 // トップの「はじめる」に並べる順番（記事のファイル名）。ここにない「はじめる」の記事は後ろに新しい順で続く

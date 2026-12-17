@@ -5,6 +5,7 @@
 // ・受付の開け閉めは ORDER_OPEN と、contact-types.js の paddle 種別（enabled: false で非表示）。販売条件は /tokushoho/ と合わせること
 // ・柄と色は下の templates / palettes。描画はページ下部のスクリプト（draw 関数）
 import Base from '../layouts/Base.astro';
+import { c as tx } from '../lib/copy';
 
 const ORDER_OPEN = false; // 非公開中。公開するときは true にし、Base.astro のメニューと sitemap の除外も戻す
 const PRICE = '16,800';
@@ -32,9 +33,9 @@ const palettes = [
 
   <main class="mp">
     <header class="mp-hero container">
-      <p class="mp-eyebrow">My Paddle<span>1本から作れるオーダーパドル</span></p>
+      <p class="mp-eyebrow">My Paddle<span data-copy="page.my-paddle.1">{tx('page.my-paddle.1')}</span></p>
       <h1>好きな柄で、<br class="sp" />コートに立とう。</h1>
-      <p class="mp-lead">柄と色を選んで、名前を入れる。それだけで、あなたのためだけのパドルが1本から届きます。仲間とのおそろいにも、大切な人への贈り物にも。</p>
+      <p class="mp-lead" data-copy="page.my-paddle.2">{tx('page.my-paddle.2')}</p>
     </header>
 
     <section class="mp-studio" aria-label="デザインする">
@@ -75,11 +76,11 @@ const palettes = [
         <fieldset>
           <legend><span>03</span>名前</legend>
           <input class="mp-text" id="name" type="text" maxlength="12" placeholder="HANA" value="HANA" autocomplete="off" />
-          <p class="mp-help">英字12文字まで。ニックネームやイニシャルがきれいに収まります。</p>
+          <p class="mp-help" data-copy="page.my-paddle.3">{tx('page.my-paddle.3')}</p>
         </fieldset>
 
         <div class="mp-buy">
-          <p class="mp-price">{PRICE}<span>円</span><small>税込・送料込み</small></p>
+          <p class="mp-price">{PRICE}<span data-copy="page.my-paddle.4">{tx('page.my-paddle.4')}</span><small data-copy="page.my-paddle.5">{tx('page.my-paddle.5')}</small></p>
           {ORDER_OPEN ? (
             <a class="mp-btn" id="order" href="/contact/?type=paddle">このデザインで申し込む</a>
           ) : (
@@ -91,24 +92,24 @@ const palettes = [
     </section>
 
     <section class="mp-info container">
-      <h2>届くまで</h2>
+      <h2 data-copy="page.my-paddle.6">{tx('page.my-paddle.6')}</h2>
       <ol class="mp-flow">
-        <li><b>デザインして申し込む</b><span>このページで作ったデザインのまま申し込めます。自分で描いたイラストやロゴも使えます。</span></li>
-        <li><b>見本を確かめる</b><span>印刷用に整えた見本と金額をメールでお送りします。この時点では、まだご注文は確定しません。</span></li>
-        <li><b>お振込み</b><span>見本にご納得いただけたら銀行振込でお支払いください。入金を確認した時点で確定し、提携の工房で製作に入ります。</span></li>
-        <li><b>お届け</b><span>ご入金の確認から2〜3週間ほどで届きます。</span></li>
+        <li><b>デザインして申し込む</b><span data-copy="page.my-paddle.7">{tx('page.my-paddle.7')}</span></li>
+        <li><b>見本を確かめる</b><span data-copy="page.my-paddle.8">{tx('page.my-paddle.8')}</span></li>
+        <li><b>お振込み</b><span data-copy="page.my-paddle.9">{tx('page.my-paddle.9')}</span></li>
+        <li><b>お届け</b><span data-copy="page.my-paddle.10">{tx('page.my-paddle.10')}</span></li>
       </ol>
 
       <div class="mp-cols">
         <div>
-          <h2>パドルのこと</h2>
-          <p>大阪の制作工房 ZEAMI Goods のオリジナルパドルに印刷します。打球面はサンドブラスト加工のグラスファイバー、芯はPPハニカム。大きさは415×190mm、厚さ16mm、重さは220g前後です。工房によると初級〜中級の人が気持ちよく打てるように作られていて、はじめての一本にも向いています。</p>
-          <p>ひとつだけ知っておいてほしいのは、公認大会用の認定を受けていないことです。普段の練習やサークル、仲間内の交流戦では問題なく使えますが、大会の要項で承認パドルを指定している公式戦には使えません。</p>
+          <h2 data-copy="page.my-paddle.11">{tx('page.my-paddle.11')}</h2>
+          <p data-copy="page.my-paddle.12">{tx('page.my-paddle.12')}</p>
+          <p data-copy="page.my-paddle.13">{tx('page.my-paddle.13')}</p>
         </div>
         <div>
-          <h2>お申し込みの前に</h2>
-          <p>キャラクターやスポーツチーム、ブランドのロゴなど、権利を持っていない画像は印刷できません。ご自分で描いたイラストや写真、権利を持っているロゴでお願いします。</p>
-          <p>一本ずつ作るオーダー品のため、ご注文確定後のキャンセルや変更はお受けできません。届いたものに印刷の不良や破損があったときは、作り直してお送りします。お支払いやお届けの条件は <a href="/tokushoho/">特定商取引法に基づく表示</a> に、そのほかのご質問は <a href="/contact/">お問い合わせ</a> からどうぞ。</p>
+          <h2 data-copy="page.my-paddle.14">{tx('page.my-paddle.14')}</h2>
+          <p data-copy="page.my-paddle.15">{tx('page.my-paddle.15')}</p>
+          <p>一本ずつ作るオーダー品のため、ご注文確定後のキャンセルや変更はお受けできません。届いたものに印刷の不良や破損があったときは、作り直してお送りします。お支払いやお届けの条件は <a href="/tokushoho/" data-copy="page.my-paddle.16">{tx('page.my-paddle.16')}</a> に、そのほかのご質問は <a href="/contact/" data-copy="page.my-paddle.17">{tx('page.my-paddle.17')}</a> からどうぞ。</p>
         </div>
       </div>
     </section>

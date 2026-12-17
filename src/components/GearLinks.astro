@@ -2,6 +2,7 @@
 // 記事で話題にした道具を、通販サイトで探せるリンク（アフィリエイト）。
 // 特定の商品はすすめず、検索結果へ案内する。PR であることを必ず表示する
 import { amazonSearchUrl, rakutenSearchUrl, affiliateEnabled } from '../lib/monetize';
+import { c as tx } from '../lib/copy';
 interface Props { items: { label: string; keyword: string; note?: string; icon?: 'paddle' | 'shoes' | 'ball' }[] }
 // サイトの色に合わせた線画のアイコン（商品写真は使わない：特定の商品をすすめず、検索結果へ案内するため）
 const ICONS = {
@@ -16,7 +17,7 @@ const items = Astro.props.items
 {affiliateEnabled && items.length > 0 && (
   <section class="gear" aria-label="道具を探す">
     <div class="gear-head">
-      <p class="gear-title">自分の道具をそろえたくなったら</p>
+      <p class="gear-title" data-copy="page.c-GearLinks.1">{tx('page.c-GearLinks.1')}</p>
       <a class="pr-badge" href="/privacy/#ads" title="広告について">PR</a>
     </div>
     <ul class="gear-list">

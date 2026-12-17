@@ -18,5 +18,5 @@ const c = POST_CATEGORIES[category];
 ---
 
 <Base title={`${c.ja}の記事`} description={`${c.desc} 東京近郊のピックルボール情報サイト Pickleball Tokyo の${c.ja}記事一覧。`} mag>
-  <BlogArchive posts={posts} allPosts={all} eyebrow={c.en} title={c.ja} lead={c.desc} activeCategory={category} />
+  <BlogArchive posts={posts} allPosts={all} eyebrow={c.en} title={c.ja} lead={c.desc} titleKey={c.k} leadKey={c.dk} activeCategory={category} />
 </Base>

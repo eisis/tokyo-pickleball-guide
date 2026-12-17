@@ -2,6 +2,7 @@
 // 公共施設（自治体の体育館・スポーツセンターなど）の一覧。写真は使わず、文字だけの行で見せる。
 // 上の絞り込み（エリア・条件・名前検索）は、この一覧の中だけで動く小さな仕組み
 import { PREFECTURES, ENVIRONMENTS, USAGE, courtUrl, hasRental, type Court } from '../lib/courts';
+import { c as tx } from '../lib/copy';
 
 interface Props {
   courts: Court[];
@@ -27,7 +28,7 @@ const count = (key: 'beginner' | 'rental' | 'walkin') => courts.filter((c) => fl
     <input class="public-search" type="search" placeholder="区・市・施設名で探す（例：江戸川、八王子）" data-ph-ja="区・市・施設名で探す（例：江戸川、八王子）" data-ph-en="Search by city or facility name" aria-label="区・市・施設名で探す" data-public-search />
     {prefs.length > 1 && (
       <div class="chips" role="group" aria-label="エリア">
-        <button type="button" class="chip active" data-pref="all"><span data-ja="すべて" data-en="All">すべて</span> <span class="n">{courts.length}</span></button>
+        <button type="button" class="chip active" data-pref="all"><span data-copy="page.c-PublicCourtList.all" data-ja={tx('page.c-PublicCourtList.all')} data-en="All">{tx('page.c-PublicCourtList.all')}</span> <span class="n">{courts.length}</span></button>
         {prefs.map((p) => (
           <button type="button" class="chip" data-pref={p}><span data-ja={PREFECTURES[p].ja} data-en={PREFECTURES[p].en}>{PREFECTURES[p].ja}</span> <span class="n">{courts.filter((c) => c.data.prefecture === p).length}</span></button>
         ))}
@@ -39,7 +40,7 @@ const count = (key: 'beginner' | 'rental' | 'walkin') => courts.filter((c) => fl
       ))}
     </div>
   </div>
-  <p class="public-count" aria-live="polite"><b data-public-count>{courts.length}</b> <span data-ja="件" data-en="places">件</span></p>
+  <p class="public-count" aria-live="polite"><b data-public-count>{courts.length}</b> <span data-copy="page.c-PublicCourtList.places" data-ja={tx('page.c-PublicCourtList.places')} data-en="places">{tx('page.c-PublicCourtList.places')}</span></p>
 
   <ul class="public-list">
     {courts.map((court) => {
@@ -57,10 +58,10 @@ const count = (key: 'beginner' | 'rental' | 'walkin') => courts.filter((c) => fl
               <span class="public-name">{d.name}</span>
               <span class="public-meta">
                 {d.environment.map((e) => <span data-ja={ENVIRONMENTS[e].ja} data-en={ENVIRONMENTS[e].en}>{ENVIRONMENTS[e].ja}</span>)}
-                {f.beginner && <span class="hl" data-ja="初心者OK" data-en="Beginner OK">初心者OK</span>}
+                {f.beginner && <span class="hl" data-copy="page.c-PublicCourtList.beginner-ok" data-ja={tx('page.c-PublicCourtList.beginner-ok')} data-en="Beginner OK">{tx('page.c-PublicCourtList.beginner-ok')}</span>}
                 {d.usage?.map((u) => <span data-ja={USAGE[u].ja} data-en={USAGE[u].en}>{USAGE[u].ja}</span>)}
-                {f.walkin && <span data-ja="予約不要" data-en="No booking">予約不要</span>}
-                {f.rental && <span data-ja="道具の貸出あり" data-en="Rental">道具の貸出あり</span>}
+                {f.walkin && <span data-copy="page.c-PublicCourtList.no-booking" data-ja={tx('page.c-PublicCourtList.no-booking')} data-en="No booking">{tx('page.c-PublicCourtList.no-booking')}</span>}
+                {f.rental && <span data-copy="page.c-PublicCourtList.rental" data-ja={tx('page.c-PublicCourtList.rental')} data-en="Rental">{tx('page.c-PublicCourtList.rental')}</span>}
               </span>
             </span>
             <span class="public-price">{d.price ?? ''}</span>
@@ -71,8 +72,8 @@ const count = (key: 'beginner' | 'rental' | 'walkin') => courts.filter((c) => fl
     })}
   </ul>
   <div class="public-empty" data-public-empty hidden>
-    <p data-ja="条件に合う施設が見つかりませんでした。" data-en="No facilities match.">条件に合う施設が見つかりませんでした。</p>
-    <button type="button" class="chip" data-public-reset data-ja="条件をリセット" data-en="Reset">条件をリセット</button>
+    <p data-copy="page.c-PublicCourtList.no-facilities-match" data-ja={tx('page.c-PublicCourtList.no-facilities-match')} data-en="No facilities match.">{tx('page.c-PublicCourtList.no-facilities-match')}</p>
+    <button type="button" class="chip" data-public-reset data-copy="page.c-PublicCourtList.reset" data-ja={tx('page.c-PublicCourtList.reset')} data-en="Reset">{tx('page.c-PublicCourtList.reset')}</button>
   </div>
 </div>
 

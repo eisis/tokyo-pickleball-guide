@@ -1,6 +1,7 @@
 ---
 // 記事トップ：src/content/posts/ のファイルを新しい順に並べる
 import Base from '../../layouts/Base.astro';
+import { c as tx } from '../../lib/copy';
 import BlogArchive from '../../components/BlogArchive.astro';
 import { getPosts } from '../../lib/posts';
 
@@ -12,7 +13,9 @@ const posts = await getPosts();
     posts={posts}
     allPosts={posts}
     eyebrow="Magazine"
-    title="マガジン"
-    lead="これから始める人のためのガイド、プロ選手やギア、海外の動きの特集、実際にコートへ行って書いたレビューを届けています。"
+    title={tx('page.blog.title')}
+    lead={tx('page.blog.lead')}
+    titleKey="page.blog.title"
+    leadKey="page.blog.lead"
   />
 </Base>

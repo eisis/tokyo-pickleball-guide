@@ -3,6 +3,7 @@
 // data-court-item を持つカードを出し分け・並べ替えし、地図には 'courts:filter' イベントで知らせる。
 // 他の場所（ヒーローの検索窓・エリアのタイル）からは 'courts:set' イベントで条件を渡せる。
 import { PREFECTURES, ENVIRONMENTS, hasRental, type Court } from '../lib/courts';
+import { c as tx } from '../lib/copy';
 import { PLACES } from '../lib/places';
 
 interface Props {
@@ -28,20 +29,20 @@ const courtAreas = courts
       <datalist id="court-places">{suggestions.map((s) => <option value={s} />)}</datalist>
     </label>
     <div class="chips" role="group" aria-label="エリア">
-      <button type="button" class="chip active" data-key="pref" data-value="all"><span data-ja="すべて" data-en="All">すべて</span> <span class="n"></span></button>
+      <button type="button" class="chip active" data-key="pref" data-value="all"><span data-copy="page.c-CourtFilters.all" data-ja={tx('page.c-CourtFilters.all')} data-en="All">{tx('page.c-CourtFilters.all')}</span> <span class="n"></span></button>
       {prefectures.map((p) => (
         <button type="button" class="chip" data-key="pref" data-value={p}><span data-ja={PREFECTURES[p].ja} data-en={PREFECTURES[p].en}>{PREFECTURES[p].ja}</span> <span class="n"></span></button>
       ))}
     </div>
     <div class="chips" role="group" aria-label="屋内・屋外">
-      <button type="button" class="chip active" data-key="env" data-value="all"><span data-ja="屋内・屋外" data-en="Both">屋内・屋外</span></button>
+      <button type="button" class="chip active" data-key="env" data-value="all"><span data-copy="page.c-CourtFilters.both" data-ja={tx('page.c-CourtFilters.both')} data-en="Both">{tx('page.c-CourtFilters.both')}</span></button>
       {Object.entries(ENVIRONMENTS).map(([k, v]) => (
         <button type="button" class="chip" data-key="env" data-value={k}><span data-ja={v.ja} data-en={v.en}>{v.ja}</span> <span class="n"></span></button>
       ))}
     </div>
     {showRental && (
       <div class="chips" role="group" aria-label="その他の条件">
-        <button type="button" class="chip" data-toggle="rental" aria-pressed="false"><span data-ja="レンタルあり" data-en="Rental">レンタルあり</span> <span class="n"></span></button>
+        <button type="button" class="chip" data-toggle="rental" aria-pressed="false"><span data-copy="page.c-CourtFilters.rental" data-ja={tx('page.c-CourtFilters.rental')} data-en="Rental">{tx('page.c-CourtFilters.rental')}</span> <span class="n"></span></button>
       </div>
     )}
     <div class="finder-meta">

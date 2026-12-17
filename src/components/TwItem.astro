@@ -1,6 +1,7 @@
 ---
 // 「今週のスケジュール」の1行。イベント（events）と、施設の定期開催の枠（コートの sessions）の両方に使う
 import { EVENT_TYPES, LEVELS, eventUrl, beginnerOk, startTime, type Event, type Venue } from '../lib/events';
+import { c as tx } from '../lib/copy';
 import { PREFECTURES, courtUrl, type Court } from '../lib/courts';
 
 type Props =
@@ -27,9 +28,9 @@ const p = Astro.props;
           <span class="tw-main">
             <span class="event-tags">
               <span class={`etag etag-${e.data.type}`} data-ja={EVENT_TYPES[e.data.type].ja} data-en={EVENT_TYPES[e.data.type].en}>{EVENT_TYPES[e.data.type].ja}</span>
-              {e.data.organizer.self && <span class="etag etag-self" data-ja="Pickleball Tokyo 主催" data-en="By Pickleball Tokyo">Pickleball Tokyo 主催</span>}
+              {e.data.organizer.self && <span class="etag etag-self" data-copy="page.c-TwItem.by-pickleball-tokyo" data-ja={tx('page.c-TwItem.by-pickleball-tokyo')} data-en="By Pickleball Tokyo">{tx('page.c-TwItem.by-pickleball-tokyo')}</span>}
               {e.data.level && beginnerOk(e) && <span class="etag etag-level" data-ja={LEVELS[e.data.level].ja} data-en={LEVELS[e.data.level].en}>{LEVELS[e.data.level].ja}</span>}
-              {!e.data.entry.required && <span class="etag etag-level" data-ja="予約不要" data-en="No booking">予約不要</span>}
+              {!e.data.entry.required && <span class="etag etag-level" data-copy="page.c-TwItem.no-booking" data-ja={tx('page.c-TwItem.no-booking')} data-en="No booking">{tx('page.c-TwItem.no-booking')}</span>}
             </span>
             <span class="tw-title">{e.data.title}</span>
             <span class="tw-where">{venue.prefecture && <span data-ja={PREFECTURES[venue.prefecture].ja} data-en={PREFECTURES[venue.prefecture].en}>{PREFECTURES[venue.prefecture].ja}</span>}{venue.area ? `${venue.area}・` : ''}{venue.name}{e.data.price && <span class="tw-price">{e.data.price}</span>}</span>
@@ -54,9 +55,9 @@ const p = Astro.props;
           <span class="tw-main">
             <span class="event-tags">
               <span class={`etag etag-${s.type}`} data-ja={EVENT_TYPES[s.type].ja} data-en={EVENT_TYPES[s.type].en}>{EVENT_TYPES[s.type].ja}</span>
-              <span class="etag etag-level" data-ja="定期開催" data-en="Regular">定期開催</span>
-              {s.beginner && <span class="etag etag-level" data-ja="初心者OK" data-en="Beginner OK">初心者OK</span>}
-              {s.walkin && <span class="etag etag-level" data-ja="予約不要" data-en="No booking">予約不要</span>}
+              <span class="etag etag-level" data-copy="page.c-TwItem.regular" data-ja={tx('page.c-TwItem.regular')} data-en="Regular">{tx('page.c-TwItem.regular')}</span>
+              {s.beginner && <span class="etag etag-level" data-copy="page.c-TwItem.beginner-ok" data-ja={tx('page.c-TwItem.beginner-ok')} data-en="Beginner OK">{tx('page.c-TwItem.beginner-ok')}</span>}
+              {s.walkin && <span class="etag etag-level" data-copy="page.c-TwItem.no-booking" data-ja={tx('page.c-TwItem.no-booking')} data-en="No booking">{tx('page.c-TwItem.no-booking')}</span>}
             </span>
             <span class="tw-title">{s.title}</span>
             <span class="tw-where"><span data-ja={PREFECTURES[c.data.prefecture].ja} data-en={PREFECTURES[c.data.prefecture].en}>{PREFECTURES[c.data.prefecture].ja}</span>{c.data.area.ja}・{c.data.name}{s.price && <span class="tw-price">{s.price}</span>}</span>

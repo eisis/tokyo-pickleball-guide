@@ -1,6 +1,7 @@
 ---
 // コート詳細ページ：コート1ファイルにつき1ページ自動で作られる（例: /courts/kpi-park/）
 import { render } from 'astro:content';
+import { c as tx } from '../../lib/copy';
 import Base from '../../layouts/Base.astro';
 import CourtMap from '../../components/CourtMap.astro';
 import EventCard from '../../components/EventCard.astro';
@@ -92,12 +93,12 @@ const pageTitle = `${d.area.ja} ピックルボール｜${d.name}の料金・予
 <Base title={closed ? `【営業終了】${d.name}` : pageTitle} description={closed ? `${d.name}は期間限定の営業を終了しました。${PREFECTURES[d.prefecture].ja}で今プレーできるピックルボールコートはエリアのページで探せます。` : desc} image={d.image} robots={closed ? 'noindex, follow' : undefined} en>
   <script slot="head" type="application/ld+json" set:html={ldJson(jsonLd)} />
   <main class="container narrow">
-    <nav class="crumbs" aria-label="パンくず"><a href="/" data-ja="トップ" data-en="Home">トップ</a><span aria-hidden="true">›</span><a href={`/areas/${d.prefecture}/`} data-ja={`${PREFECTURES[d.prefecture].ja}のコート`} data-en={`Courts in ${PREFECTURES[d.prefecture].en}`}>{PREFECTURES[d.prefecture].ja}のコート</a></nav>
+    <nav class="crumbs" aria-label="パンくず"><a href="/" data-copy="page.courts.id.home" data-ja={tx('page.courts.id.home')} data-en="Home">{tx('page.courts.id.home')}</a><span aria-hidden="true">›</span><a href={`/areas/${d.prefecture}/`} data-ja={`${PREFECTURES[d.prefecture].ja}のコート`} data-en={`Courts in ${PREFECTURES[d.prefecture].en}`}>{PREFECTURES[d.prefecture].ja}のコート</a></nav>
     <h1 style="margin:12px 0 20px;color:var(--navy)">{d.name}{isNew(court) && <span class="new-label">NEW</span>}</h1>
     {closed && (
       <p class="closed-note">このコートは期間限定の営業を{d.closesAt ? `${d.closesAt.getUTCMonth() + 1}月${d.closesAt.getUTCDate()}日で` : ''}終了しました。<a href={spot ? `/spots/${spot}/` : `/areas/${d.prefecture}/`}>{spot ? SPOTS[spot].ja : PREFECTURES[d.prefecture].ja}で今プレーできるコートを探す →</a></p>
     )}
-    {d.ownerVerified && <p class="owner-verified" data-ja="✓ 施設の運営者が掲載している情報です" data-en="✓ Information provided by the facility">✓ 施設の運営者が掲載している情報です</p>}
+    {d.ownerVerified && <p class="owner-verified" data-copy="page.courts.id.information-provided-by-the-facility" data-ja={tx('page.courts.id.information-provided-by-the-facility')} data-en="✓ Information provided by the facility">{tx('page.courts.id.information-provided-by-the-facility')}</p>}
 
     {d.image ? (
       <img class="detail-hero" src={d.image} alt={d.name} />
@@ -108,21 +109,21 @@ const pageTitle = `${d.area.ja} ピックルボール｜${d.name}の料金・予
     <p class="description" style="margin-top:20px" data-ja={d.description.ja} data-en={d.description.en}>{d.description.ja}</p>
 
     <dl class="facts">
-      <dt data-ja="エリア" data-en="Area">エリア</dt><dd data-ja={`${pref} ${d.area.ja}`} data-en={`${d.area.en}, ${PREFECTURES[d.prefecture].en}`}>{pref} {d.area.ja}</dd>
-      <dt data-ja="屋内/屋外" data-en="Type">屋内/屋外</dt><dd data-ja={env} data-en={d.environment.map((e) => ENVIRONMENTS[e].en).join(" / ")}>{env}</dd>
-      {d.usage && (<><dt data-ja="利用方法" data-en="How to use">利用方法</dt><dd data-ja={d.usage.map((u) => USAGE[u].ja).join('・')} data-en={d.usage.map((u) => USAGE[u].en).join(" / ")}>{d.usage.map((u) => USAGE[u].ja).join('・')}</dd></>)}
-      {d.reservation && (<><dt data-ja="予約方法" data-en="Booking">予約方法</dt><dd data-ja={reservationText(court)} data-en={d.reservation.map((r) => RESERVATION[r].en).join(" / ")}>{reservationText(court)}</dd></>)}
-      {d.rental && (<><dt data-ja="レンタル" data-en="Rental">レンタル</dt><dd data-ja={rentalText(court)} data-en={RENTAL[d.rental.status].en}>{rentalText(court)}</dd></>)}
-      {d.courts && (<><dt data-ja="面数" data-en="Courts">面数</dt><dd data-ja={`${d.courts}面`} data-en={String(d.courts)}>{d.courts}面</dd></>)}
-      {d.address && (<><dt data-ja="住所" data-en="Address">住所</dt><dd>{d.address}</dd></>)}
-      {d.access && (<><dt data-ja="アクセス" data-en="Access">アクセス</dt><dd data-ja={d.access.ja} data-en={d.access.en}>{d.access.ja}</dd></>)}
-      {d.hours && (<><dt data-ja="営業時間" data-en="Hours">営業時間</dt><dd>{d.hours}</dd></>)}
-      {d.price && (<><dt data-ja="料金の目安" data-en="Price">料金の目安</dt><dd>{d.price}</dd></>)}
-      {d.openedAt && (<><dt data-ja="オープン" data-en="Opened">オープン</dt><dd>{ymd(d.openedAt)}</dd></>)}
+      <dt data-copy="page.courts.id.area" data-ja={tx('page.courts.id.area')} data-en="Area">{tx('page.courts.id.area')}</dt><dd data-ja={`${pref} ${d.area.ja}`} data-en={`${d.area.en}, ${PREFECTURES[d.prefecture].en}`}>{pref} {d.area.ja}</dd>
+      <dt data-copy="page.courts.id.type" data-ja={tx('page.courts.id.type')} data-en="Type">{tx('page.courts.id.type')}</dt><dd data-ja={env} data-en={d.environment.map((e) => ENVIRONMENTS[e].en).join(" / ")}>{env}</dd>
+      {d.usage && (<><dt data-copy="page.courts.id.how-to-use" data-ja={tx('page.courts.id.how-to-use')} data-en="How to use">{tx('page.courts.id.how-to-use')}</dt><dd data-ja={d.usage.map((u) => USAGE[u].ja).join('・')} data-en={d.usage.map((u) => USAGE[u].en).join(" / ")}>{d.usage.map((u) => USAGE[u].ja).join('・')}</dd></>)}
+      {d.reservation && (<><dt data-copy="page.courts.id.booking" data-ja={tx('page.courts.id.booking')} data-en="Booking">{tx('page.courts.id.booking')}</dt><dd data-ja={reservationText(court)} data-en={d.reservation.map((r) => RESERVATION[r].en).join(" / ")}>{reservationText(court)}</dd></>)}
+      {d.rental && (<><dt data-copy="page.courts.id.rental" data-ja={tx('page.courts.id.rental')} data-en="Rental">{tx('page.courts.id.rental')}</dt><dd data-ja={rentalText(court)} data-en={RENTAL[d.rental.status].en}>{rentalText(court)}</dd></>)}
+      {d.courts && (<><dt data-copy="page.courts.id.courts" data-ja={tx('page.courts.id.courts')} data-en="Courts">{tx('page.courts.id.courts')}</dt><dd data-ja={`${d.courts}面`} data-en={String(d.courts)}>{d.courts}面</dd></>)}
+      {d.address && (<><dt data-copy="page.courts.id.address" data-ja={tx('page.courts.id.address')} data-en="Address">{tx('page.courts.id.address')}</dt><dd>{d.address}</dd></>)}
+      {d.access && (<><dt data-copy="page.courts.id.access" data-ja={tx('page.courts.id.access')} data-en="Access">{tx('page.courts.id.access')}</dt><dd data-ja={d.access.ja} data-en={d.access.en}>{d.access.ja}</dd></>)}
+      {d.hours && (<><dt data-copy="page.courts.id.hours" data-ja={tx('page.courts.id.hours')} data-en="Hours">{tx('page.courts.id.hours')}</dt><dd>{d.hours}</dd></>)}
+      {d.price && (<><dt data-copy="page.courts.id.price" data-ja={tx('page.courts.id.price')} data-en="Price">{tx('page.courts.id.price')}</dt><dd>{d.price}</dd></>)}
+      {d.openedAt && (<><dt data-copy="page.courts.id.opened" data-ja={tx('page.courts.id.opened')} data-en="Opened">{tx('page.courts.id.opened')}</dt><dd>{ymd(d.openedAt)}</dd></>)}
     </dl>
 
     {!closed && <a class="button" href={d.booking.url} target="_blank" rel="noopener" data-track="booking" data-track-from="詳細ページ" data-court-id={court.id} data-court-name={d.name} data-ja={bookLabel} data-en={d.booking.label === "info" ? "Official site →" : "Book on the official site →"}>{bookLabel}</a>}
-    {d.availabilityUrl && <a class="button secondary" href={d.availabilityUrl} target="_blank" rel="noopener" data-track="availability" data-track-from="詳細ページ" data-court-id={court.id} data-court-name={d.name} data-ja="空き状況を見る" data-en="Availability">空き状況を見る</a>}
+    {d.availabilityUrl && <a class="button secondary" href={d.availabilityUrl} target="_blank" rel="noopener" data-track="availability" data-track-from="詳細ページ" data-court-id={court.id} data-court-name={d.name} data-copy="page.courts.id.availability" data-ja={tx('page.courts.id.availability')} data-en="Availability">{tx('page.courts.id.availability')}</a>}
     <a class="map-button" href={mapUrl(court)} target="_blank" rel="noopener" data-track="map" data-track-from="詳細ページ" data-court-id={court.id} data-court-name={d.name}>Google マップで開く</a>
 
     <p class="en-only-note-inline" data-lang-only="en" hidden>The details below are in Japanese.</p>
@@ -130,7 +131,7 @@ const pageTitle = `${d.area.ja} ピックルボール｜${d.name}の料金・予
 
     {courtEvents.length > 0 && (
       <section style="margin-top:28px">
-        <h2 style="font-size:1.1rem;color:var(--navy);margin-bottom:12px" data-ja="このコートで開催予定のイベント" data-en="Upcoming events here">このコートで開催予定のイベント</h2>
+        <h2 style="font-size:1.1rem;color:var(--navy);margin-bottom:12px" data-copy="page.courts.id.upcoming-events-here" data-ja={tx('page.courts.id.upcoming-events-here')} data-en="Upcoming events here">{tx('page.courts.id.upcoming-events-here')}</h2>
         <div class="event-list">{courtEvents.map((e) => <EventCard event={e} />)}</div>
       </section>
     )}
@@ -142,15 +143,15 @@ const pageTitle = `${d.area.ja} ピックルボール｜${d.name}の料金・予
 
     <aside class="owner-note">
       <div>
-        <p class="owner-note-title" data-ja="このコートの運営者の方へ" data-en="Do you run this court?">このコートの運営者の方へ</p>
-        <p data-ja="料金・営業時間・写真などの掲載内容は、運営者の方がフォームから直接更新できます。空き状況の表示や予約連携のご相談もあわせて受け付けています。" data-en="Facility operators can update prices, hours and photos directly via our form. We also welcome inquiries about showing availability or linking bookings.">料金・営業時間・写真などの掲載内容は、運営者の方がフォームから直接更新できます。空き状況の表示や予約連携のご相談もあわせて受け付けています。</p>
+        <p class="owner-note-title" data-copy="page.courts.id.do-you-run-this-court" data-ja={tx('page.courts.id.do-you-run-this-court')} data-en="Do you run this court?">{tx('page.courts.id.do-you-run-this-court')}</p>
+        <p data-copy="page.courts.id.facility-operators-can-update-prices" data-ja={tx('page.courts.id.facility-operators-can-update-prices')} data-en="Facility operators can update prices, hours and photos directly via our form. We also welcome inquiries about showing availability or linking bookings.">{tx('page.courts.id.facility-operators-can-update-prices')}</p>
       </div>
-      <a class="owner-note-btn" href={`/owners/?court=${court.id}`} data-track="owner_update" data-track-from="詳細ページ" data-court-id={court.id} data-court-name={d.name} data-ja="掲載内容を更新する" data-en="Update this listing">掲載内容を更新する</a>
+      <a class="owner-note-btn" href={`/owners/?court=${court.id}`} data-track="owner_update" data-track-from="詳細ページ" data-court-id={court.id} data-court-name={d.name} data-copy="page.courts.id.update-this-listing" data-ja={tx('page.courts.id.update-this-listing')} data-en="Update this listing">{tx('page.courts.id.update-this-listing')}</a>
     </aside>
-    <p class="meta"><a href="/contact/?type=fix" data-ja="掲載情報の誤りを報告する（利用者の方）" data-en="Report an error in this listing">掲載情報の誤りを報告する（利用者の方）</a></p>
+    <p class="meta"><a href="/contact/?type=fix" data-copy="page.courts.id.report-an-error-in-this-listing" data-ja={tx('page.courts.id.report-an-error-in-this-listing')} data-en="Report an error in this listing">{tx('page.courts.id.report-an-error-in-this-listing')}</a></p>
     {d.sources.length > 0 && (
       <div class="sources">
-        <p data-ja="参考" data-en="Sources">参考</p>
+        <p data-copy="page.courts.id.sources" data-ja={tx('page.courts.id.sources')} data-en="Sources">{tx('page.courts.id.sources')}</p>
         <ul>{d.sources.map((s) => <li><a href={s} target="_blank" rel="noopener">{new URL(s).hostname}</a></li>)}</ul>
       </div>
     )}

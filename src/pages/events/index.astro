@@ -2,6 +2,7 @@
 // イベント一覧：src/content/events/ のうち、まだ開催日が残っているものを近い順に並べる
 // 上から：見出し → 絞り込み（種類・エリア・初心者OK）→ 一覧 → 主催者向けの案内
 import Base from '../../layouts/Base.astro';
+import { c as tx } from '../../lib/copy';
 import EventCard from '../../components/EventCard.astro';
 import { getUpcomingEvents, EVENT_TYPES, venueOf } from '../../lib/events';
 import { PREFECTURES } from '../../lib/courts';
@@ -18,28 +19,28 @@ const prefs = (Object.keys(PREFECTURES) as (keyof typeof PREFECTURES)[]).filter(
 >
   <header class="blog-head">
     <div class="blog-head-inner">
-      <nav class="crumbs" aria-label="パンくず"><a href="/">トップ</a><span aria-hidden="true">›</span><span>イベント</span></nav>
+      <nav class="crumbs" aria-label="パンくず"><a href="/" data-copy="page.events.index.1">{tx('page.events.index.1')}</a><span aria-hidden="true">›</span><span data-copy="page.events.index.2">{tx('page.events.index.2')}</span></nav>
       <p class="eyebrow">Events</p>
-      <h1 class="blog-title">大会・練習会・体験会</h1>
-      <p class="blog-lead">東京近郊で開かれるピックルボールのイベントをまとめています。日程と会場を確認したら、申し込みは主催者のページからどうぞ。</p>
-      <p style="margin-top:12px"><a class="contact-btn" href="/this-week/">今週のスケジュールを日ごとに見る →</a></p>
+      <h1 class="blog-title" data-copy="page.events.index.3">{tx('page.events.index.3')}</h1>
+      <p class="blog-lead" data-copy="page.events.index.4">{tx('page.events.index.4')}</p>
+      <p style="margin-top:12px"><a class="contact-btn" href="/this-week/" data-copy="page.events.index.5">{tx('page.events.index.5')}</a></p>
     </div>
   </header>
 
   <main class="container events-page">
     <div class="event-filters" id="event-filters">
       <div class="chips" role="group" aria-label="種類">
-        <button type="button" class="chip active" data-key="type" data-value="all">すべて</button>
+        <button type="button" class="chip active" data-key="type" data-value="all" data-copy="page.events.index.6">{tx('page.events.index.6')}</button>
         {types.map((t) => <button type="button" class="chip" data-key="type" data-value={t}>{EVENT_TYPES[t].ja}</button>)}
       </div>
       {prefs.length > 1 && (
         <div class="chips" role="group" aria-label="エリア">
-          <button type="button" class="chip active" data-key="pref" data-value="all">全エリア</button>
+          <button type="button" class="chip active" data-key="pref" data-value="all" data-copy="page.events.index.7">{tx('page.events.index.7')}</button>
           {prefs.map((p) => <button type="button" class="chip" data-key="pref" data-value={p}>{PREFECTURES[p].ja}</button>)}
         </div>
       )}
       <div class="chips" role="group" aria-label="その他の条件">
-        <button type="button" class="chip" data-toggle="beginner" aria-pressed="false">初心者OK</button>
+        <button type="button" class="chip" data-toggle="beginner" aria-pressed="false" data-copy="page.events.index.8">{tx('page.events.index.8')}</button>
       </div>
     </div>
 
@@ -48,27 +49,27 @@ const prefs = (Object.keys(PREFECTURES) as (keyof typeof PREFECTURES)[]).filter(
     </div>
     <p class="empty" id="event-empty" hidden>
       条件に合うイベントは今のところありません。<br />
-      <button type="button" class="chip" data-reset>条件をリセット</button>
+      <button type="button" class="chip" data-reset data-copy="page.events.index.9">{tx('page.events.index.9')}</button>
     </p>
 
     <section class="event-bands">
       <div class="owner-band">
         <div class="owner-band-text">
           <p class="eyebrow">For Organizers</p>
-          <h2>イベントを主催している方へ</h2>
-          <p>大会・練習会・体験会は、主催者の方がフォームから直接掲載できます。初回だけ内容を確認し、2回目からは同じメールアドレスで申し込むとすぐに公開されます。</p>
+          <h2 data-copy="page.events.index.10">{tx('page.events.index.10')}</h2>
+          <p data-copy="page.events.index.11">{tx('page.events.index.11')}</p>
         </div>
         <div class="owner-band-actions">
-          <a class="owner-btn" href="/events/submit/" data-track="event_submit" data-track-from="イベント一覧">イベントを掲載する</a>
+          <a class="owner-btn" href="/events/submit/" data-track="event_submit" data-track-from="イベント一覧" data-copy="page.events.index.12">{tx('page.events.index.12')}</a>
         </div>
       </div>
       <div class="event-note">
         <p><b>Pickleball Tokyo の練習会、準備中です。</b>開催のお知らせはInstagramで最初にお届けします。</p>
-        <a class="event-note-link" href="https://www.instagram.com/pickleballtokyo/" target="_blank" rel="noopener">@pickleballtokyo をフォロー →</a>
+        <a class="event-note-link" href="https://www.instagram.com/pickleballtokyo/" target="_blank" rel="noopener" data-copy="page.events.index.13">{tx('page.events.index.13')}</a>
       </div>
     </section>
 
-    <p class="meta">内容は変更されることがあります。参加前に必ず主催者のページで最新情報をご確認ください。</p>
+    <p class="meta" data-copy="page.events.index.14">{tx('page.events.index.14')}</p>
   </main>
 </Base>
 

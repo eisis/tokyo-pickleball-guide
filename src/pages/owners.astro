@@ -4,6 +4,7 @@
 // ・申請は GitHub の PR になり、運営者（サイト側）が確認して Merge すると公開される（docs/court-submission/README.md）
 // ・入口：/owners/（新規）、/owners/?court=<コートのファイル名>（更新。詳細ページのボタンから）
 import Base from '../layouts/Base.astro';
+import { c as tx } from '../lib/copy';
 import '../styles/form.css';
 import '../styles/owners.css';
 import { SECTIONS, GUIDELINES, PHOTO_LIMIT, PREFECTURE_OPTIONS } from '../../api/_lib/court-form.js';
@@ -44,22 +45,22 @@ const attrs = (f) => ({
       <h1>コートの掲載・更新は、<br class="sp" />運営者の方が直接できます</h1>
       <p class="contact-lead">全国で「どこで・いつ・誰とピックルボールができるか」を探している人に、あなたのコートを届けます。いま {courts.length} 施設を掲載中です。</p>
       <ul class="owners-points">
-        <li><b>予約ページへ直接案内</b><span>「予約する」ボタンから、御社の予約ページへそのまま案内します。</span></li>
-        <li><b>5分で申し込み</b><span>スマホの写真もそのまま送れます。申し込む前に、一覧に出るカードの見え方を確かめられます。</span></li>
-        <li><b>いつでも自分で更新</b><span>料金や営業時間が変わったら、同じフォームから更新を申し込めます。運営者の情報には「運営者掲載」マークが付きます。</span></li>
+        <li><b>予約ページへ直接案内</b><span data-copy="page.owners.1">{tx('page.owners.1')}</span></li>
+        <li><b>5分で申し込み</b><span data-copy="page.owners.2">{tx('page.owners.2')}</span></li>
+        <li><b>いつでも自分で更新</b><span data-copy="page.owners.3">{tx('page.owners.3')}</span></li>
       </ul>
       <div class="owners-cta">
-        <a class="contact-btn" href="#apply" data-mode-link="new">新しく掲載する</a>
-        <a class="contact-btn ghost" href="#apply" data-mode-link="update">掲載中のコートを更新する</a>
+        <a class="contact-btn" href="#apply" data-mode-link="new" data-copy="page.owners.4">{tx('page.owners.4')}</a>
+        <a class="contact-btn ghost" href="#apply" data-mode-link="update" data-copy="page.owners.5">{tx('page.owners.5')}</a>
       </div>
     </header>
 
     <!-- ② 掲載までの流れ -->
     <section class="owners-flow" aria-label="掲載までの流れ">
       <ol>
-        <li><span>1</span><b>フォームに入力</b><small>施設の情報・写真・予約ページ</small></li>
-        <li><span>2</span><b>内容の確認</b><small>運営チームが公式情報と照らして確認（通常3営業日以内）</small></li>
-        <li><span>3</span><b>公開・お知らせ</b><small>公開したらページのURLをメールでお送りします</small></li>
+        <li><span>1</span><b>フォームに入力</b><small data-copy="page.owners.6">{tx('page.owners.6')}</small></li>
+        <li><span>2</span><b>内容の確認</b><small data-copy="page.owners.7">{tx('page.owners.7')}</small></li>
+        <li><span>3</span><b>公開・お知らせ</b><small data-copy="page.owners.8">{tx('page.owners.8')}</small></li>
       </ol>
     </section>
 
@@ -81,13 +82,13 @@ const attrs = (f) => ({
           <fieldset class="owners-mode">
             <legend class="lbl">お申し込みの内容</legend>
             <div class="owners-seg" role="radiogroup">
-              <label><input type="radio" name="mode" value="new" checked /><span>新しく掲載する</span></label>
-              <label><input type="radio" name="mode" value="update" /><span>掲載中のコートを更新する</span></label>
+              <label><input type="radio" name="mode" value="new" checked /><span data-copy="page.owners.9">{tx('page.owners.9')}</span></label>
+              <label><input type="radio" name="mode" value="update" /><span data-copy="page.owners.10">{tx('page.owners.10')}</span></label>
             </div>
           </fieldset>
 
           <div class="contact-field" id="f-courtId" data-only="update" hidden>
-            <label for="in-courtId">更新するコート<span class="req">必須</span></label>
+            <label for="in-courtId">更新するコート<span class="req" data-copy="page.owners.11">{tx('page.owners.11')}</span></label>
             <select id="in-courtId" name="courtId">
               <option value="">選択してください</option>
               {groups.map((g) => (
@@ -112,7 +113,7 @@ const attrs = (f) => ({
                       <div class="owners-photos" id="photos"></div>
                       <label class="owners-photo-add" id="photoAdd">
                         <input type="file" id="photoInput" accept="image/*" multiple />
-                        <span>＋ 写真を選ぶ</span>
+                        <span data-copy="page.owners.12">{tx('page.owners.12')}</span>
                       </label>
                       <p class="owners-current" id="currentPhoto" hidden></p>
                     </>
@@ -162,21 +163,21 @@ const attrs = (f) => ({
           ))}
 
           <div class="owners-guide">
-            <p class="lbl">掲載基準</p>
+            <p class="lbl" data-copy="page.owners.13">{tx('page.owners.13')}</p>
             <ul>{GUIDELINES.map((g) => <li>{g}</li>)}</ul>
           </div>
           <div class="contact-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
           <div class="contact-field" id="f-agree">
-            <label class="contact-agree"><input type="checkbox" id="agree" /> <span>掲載基準と<a href="/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>に同意します</span></label>
+            <label class="contact-agree"><input type="checkbox" id="agree" /> <span>掲載基準と<a href="/privacy/" target="_blank" rel="noopener" data-copy="page.owners.14">{tx('page.owners.14')}</a>に同意します</span></label>
             <div class="error" hidden></div>
           </div>
-          <div class="contact-actions"><button class="contact-btn" type="submit">入力内容を確認する</button></div>
+          <div class="contact-actions"><button class="contact-btn" type="submit" data-copy="page.owners.15">{tx('page.owners.15')}</button></div>
           <p class="owners-saved meta" id="saved" hidden>入力内容はこの端末に一時保存しています（写真を除く）。</p>
         </form>
 
         <!-- カードのプレビュー -->
         <aside class="owners-preview" aria-label="一覧に出るカードのプレビュー">
-          <p class="owners-preview-title">一覧での見え方</p>
+          <p class="owners-preview-title" data-copy="page.owners.16">{tx('page.owners.16')}</p>
           <article class="card" id="pv">
             <div class="card-media">
               <div class="facility-image image-placeholder" id="pvImg" data-src=""><img src="/logo-mark.png" alt="" width="44" height="44" /></div>
@@ -190,17 +191,17 @@ const attrs = (f) => ({
               <div class="card-actions">
                 <span class="button" id="pvBook">予約する →</span>
                 <span class="button secondary" id="pvAvail" hidden>空き状況</span>
-                <span class="map-button">地図</span>
+                <span class="map-button" data-copy="page.owners.17">{tx('page.owners.17')}</span>
               </div>
             </div>
           </article>
-          <p class="meta owners-preview-note">「運営者掲載」は、運営者の方からのお申し込みで、確認がとれたときに付きます。</p>
+          <p class="meta owners-preview-note" data-copy="page.owners.18">{tx('page.owners.18')}</p>
         </aside>
       </div>
 
       <!-- 確認 -->
       <section class="contact-panel owners-narrow" id="step3" hidden>
-        <h2>入力内容のご確認</h2>
+        <h2 data-copy="page.owners.19">{tx('page.owners.19')}</h2>
         <div class="contact-alert" id="sendError" hidden></div>
         <div id="confirm"></div>
         <div id="ts"></div>
@@ -218,20 +219,20 @@ const attrs = (f) => ({
         <div class="contact-receipt" id="receipt"></div>
         <p class="meta">ご入力のメールアドレス宛に確認メールをお送りしました。<br />届かない場合は迷惑メールフォルダもご確認ください。</p>
         <div class="contact-actions">
-          <a class="contact-btn" href="/events/submit/">イベントも掲載する</a>
-          <a class="contact-btn ghost" href="/">トップへ戻る</a>
+          <a class="contact-btn" href="/events/submit/" data-copy="page.owners.20">{tx('page.owners.20')}</a>
+          <a class="contact-btn ghost" href="/" data-copy="page.owners.21">{tx('page.owners.21')}</a>
         </div>
       </section>
     </section>
 
     <!-- ④ よくある質問 -->
     <section class="owners-faq">
-      <h2>よくあるご質問</h2>
-      <details><summary>掲載に費用はかかりますか？</summary><p>現在、掲載料はいただいていません。「予約する」ボタンからは御社の予約ページへそのまま移動するので、予約の手数料もかかりません。</p></details>
-      <details><summary>掲載までどのくらいかかりますか？</summary><p>内容を確認して、通常3営業日以内に公開します。公式サイトの内容と違うところがあるときなどは、確認のためにご連絡します。</p></details>
-      <details><summary>空き状況の表示や予約連携はできますか？</summary><p>空き状況を一般公開しているページがあれば、すぐに「空き状況を見る」ボタンを付けられます。サイト上での空き状況の表示や、予約システムとの連携は、お使いの予約システムに合わせて個別にご相談しています。フォームの「空き状況・予約連携のご相談」で選んでいただければ、担当からご連絡します。</p></details>
-      <details><summary>運営者ではないのですが、コートを紹介できますか？</summary><p>はい、お立場で「利用者」を選んでお申し込みください。公式サイトで内容を確認してから掲載します。掲載内容の誤りのご連絡は<a href="/contact/?type=fix">こちら</a>から受け付けています。</p></details>
-      <details><summary>掲載をやめたいときは？</summary><p><a href="/contact/?type=fix">掲載情報の修正</a>から「閉鎖・休止」を選んでご連絡ください。確認のうえ非公開にします。</p></details>
+      <h2 data-copy="page.owners.22">{tx('page.owners.22')}</h2>
+      <details><summary data-copy="page.owners.23">{tx('page.owners.23')}</summary><p data-copy="page.owners.24">{tx('page.owners.24')}</p></details>
+      <details><summary data-copy="page.owners.25">{tx('page.owners.25')}</summary><p data-copy="page.owners.26">{tx('page.owners.26')}</p></details>
+      <details><summary data-copy="page.owners.27">{tx('page.owners.27')}</summary><p data-copy="page.owners.28">{tx('page.owners.28')}</p></details>
+      <details><summary data-copy="page.owners.29">{tx('page.owners.29')}</summary><p>はい、お立場で「利用者」を選んでお申し込みください。公式サイトで内容を確認してから掲載します。掲載内容の誤りのご連絡は<a href="/contact/?type=fix" data-copy="page.owners.30">{tx('page.owners.30')}</a>から受け付けています。</p></details>
+      <details><summary data-copy="page.owners.31">{tx('page.owners.31')}</summary><p><a href="/contact/?type=fix" data-copy="page.owners.32">{tx('page.owners.32')}</a>から「閉鎖・休止」を選んでご連絡ください。確認のうえ非公開にします。</p></details>
     </section>
   </main>
 
