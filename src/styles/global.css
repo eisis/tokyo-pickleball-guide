@@ -1223,21 +1223,11 @@ h1, h2, h3, h4, .pcard-title { font-family: var(--sans); font-weight: 700; lette
 .series-main .pcard-overlay { min-height: 0; aspect-ratio: auto; }
 @media (max-width: 760px) { .series-side .pcard { grid-template-columns: minmax(0, 40%) minmax(0, 1fr); } }
 
-/* ================= 立体感と動き（控えめに） ================= */
-/* 立体感：大きな写真のカードを柔らかい影で少し浮かせる */
+/* ================= 立体感と動き：情報が多いメディアなので、動きは最小限 =================
+   ・立体感は動かない影で出す（大きな写真のカードだけ）
+   ・カーソルの反応は「押せる」合図として、写真がわずかに寄る動き1つだけ。スクロールで出てくる演出はしない */
 .mag-hero .pcard-overlay, .series-main .pcard-overlay { box-shadow: 0 14px 34px rgba(13, 39, 66, .16); }
-/* 動き：記事カードはカーソルで写真がゆっくり寄り、カードがわずかに持ち上がる */
-.theme-mag .pcard:not(.pcard-overlay) { transition: transform .18s ease-out; }
-.theme-mag .pcard:not(.pcard-overlay) .pcard-media { overflow: hidden; transition: box-shadow .18s ease-out; }
-.theme-mag .pcard:not(.pcard-overlay) .pcard-media img { transition: transform .3s ease-out; }
-.theme-mag .pcard:not(.pcard-overlay):hover { transform: translateY(-2px); }
-.theme-mag .pcard:not(.pcard-overlay):hover .pcard-media { box-shadow: 0 10px 24px rgba(13, 39, 66, .14); }
-.theme-mag .pcard:not(.pcard-overlay):hover .pcard-media img { transform: scale(1.03); }
-.theme-mag .pcard-overlay .pcard-media img { transition: transform .35s ease-out; }
-/* 動き：読み進めると各コーナーがふわっと浮き上がる */
-.reveal { opacity: 0; transform: translateY(12px); transition: opacity .35s ease-out, transform .35s ease-out; }
-.reveal.is-in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
-  .theme-mag .pcard, .theme-mag .pcard img { transition: none !important; transform: none !important; }
-}
+.theme-mag .pcard .pcard-media { overflow: hidden; }
+.theme-mag .pcard .pcard-media img { transition: transform .25s ease-out; }
+.theme-mag .pcard:hover .pcard-media img { transform: scale(1.03); }
+@media (prefers-reduced-motion: reduce) { .theme-mag .pcard .pcard-media img { transition: none; } .theme-mag .pcard:hover .pcard-media img { transform: none; } }
