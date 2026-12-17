@@ -1248,3 +1248,5 @@ h1, h2, h3, h4, .pcard-title { font-family: var(--sans); font-weight: 700; lette
 /* 動きを減らす設定の人には流さず、最初の1件だけを止めて見せる */
 @media (prefers-reduced-motion: reduce) {
 }
+/* スマホのトップ特集：右の2枚は「写真の下に見出し」の形になるので、影を付けない（白い箱に見えないように） */
+@media (max-width: 760px) { .mag-hero-side .pcard-overlay { box-shadow: none; } }
