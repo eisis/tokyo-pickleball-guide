@@ -42,9 +42,17 @@ const upcoming = (await getUpcomingEvents()).slice(0, 4);
 // LATEST の帯に流す最新情報（記事・近いイベント・新しく開いたコート）。すべて掲載データから作る
 const WD = ['日', '月', '火', '水', '木', '金', '土'];
 const md = (iso: string) => { const d = new Date(`${iso}T00:00:00+09:00`); return `${d.getMonth() + 1}/${d.getDate()}（${WD[d.getDay()]}）`; };
+// イベント：自分たち（Pickleball Tokyo）の主催を先頭に、あとは開催日の近い順。同じ会場・主催者からは1件まで
+const seenVenue = new Set<string>();
 const soonEvents = (await getUpcomingEvents())
   .map((e) => ({ e, d: upcomingDates(e)[0] }))
-  .sort((a, b) => a.d.localeCompare(b.d))
+  .sort((a, b) => Number(b.e.data.organizer.self) - Number(a.e.data.organizer.self) || a.d.localeCompare(b.d))
+  .filter(({ e }) => {
+    const key = e.data.court ?? e.data.venue?.name ?? e.data.organizer.name ?? e.id;
+    if (seenVenue.has(key)) return false;
+    seenVenue.add(key);
+    return true;
+  })
   .slice(0, 3);
 const nowMs = Date.now();
 const newCourts = courts
