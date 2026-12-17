@@ -144,6 +144,25 @@ const siteLd = {
         {TOOLS.map((t) => <a href={t.href} class:list={['tool', { on: t.on }]} aria-current={t.on ? 'page' : undefined}><span data-copy={t.k} data-ja={t.ja} data-en={t.en}>{t.ja}</span></a>)}
       </div>
     </nav>
+    <script>
+      // スマホのカテゴリーバー：右（左）にまだ項目があるときは端をぼかし、横に動かせることを見せる。
+      // 初めて開いたときだけ、少し右へ動かして戻す（動きを減らす設定の人にはしない）
+      const bar = document.querySelector<HTMLElement>('.section-bar-inner');
+      if (bar) {
+        const mark = () => {
+          bar.classList.toggle('more-right', bar.scrollLeft + bar.clientWidth < bar.scrollWidth - 4);
+          bar.classList.toggle('more-left', bar.scrollLeft > 4);
+        };
+        mark();
+        bar.addEventListener('scroll', mark, { passive: true });
+        addEventListener('resize', mark);
+        let seen = false;
+        try { seen = sessionStorage.getItem('pt-bar-hint') === '1'; sessionStorage.setItem('pt-bar-hint', '1'); } catch {}
+        if (!seen && bar.classList.contains('more-right') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          setTimeout(() => { bar.scrollTo({ left: 72, behavior: 'smooth' }); setTimeout(() => bar.scrollTo({ left: 0, behavior: 'smooth' }), 650); }, 700);
+        }
+      }
+    </script>
 
     {!en && (
       <p class="en-only-note" data-lang-only="en" hidden>This page is available in Japanese only. Your browser's translate feature can help. <a href="/">Back to the court list</a></p>

@@ -1260,3 +1260,11 @@ h1, h2, h3, h4, .pcard-title { font-family: var(--sans); font-weight: 700; lette
 .footer-col a { color: #fff; text-decoration: none; font-weight: 500; font-size: .86rem; line-height: 1.5; }
 .footer-col a:hover { color: var(--pickle); }
 @media (max-width: 900px) { .footer-inner { grid-template-columns: 1fr; } .footer-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* スマホのカテゴリーバー：横に続きがあることを、端のぼかしと次の項目の頭（のぞき）で見せる */
+@media (max-width: 760px) {
+  .section-bar-inner.more-right { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent); }
+  .section-bar-inner.more-left { -webkit-mask-image: linear-gradient(90deg, transparent, #000 32px); mask-image: linear-gradient(90deg, transparent, #000 32px); }
+  .section-bar-inner.more-left.more-right { -webkit-mask-image: linear-gradient(90deg, transparent, #000 32px, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(90deg, transparent, #000 32px, #000 calc(100% - 56px), transparent); }
+  .section-bar a.tool { padding-left: 9px; padding-right: 9px; font-size: .78rem; }
+}
