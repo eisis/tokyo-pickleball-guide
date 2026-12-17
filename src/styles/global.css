@@ -1199,3 +1199,26 @@ h1, h2, h3, h4, .pcard-title { font-family: var(--sans); font-weight: 700; lette
 .owner-band h2 { color: var(--ink); }
 .owner-band-text p:last-child { opacity: 1; color: var(--ink-soft); }
 .owner-link { color: var(--ink); }
+
+/* 連載：1本目は大きな写真に見出しを重ね、残りは右に縦に並べる */
+.series-feature { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; align-items: stretch; }
+.series-main .pcard-overlay { height: 100%; min-height: 380px; }
+.theme-mag .series-main .pcard-overlay .pcard-title { font-size: clamp(1.25rem, 2.2vw, 1.7rem); }
+.series-side { display: grid; gap: 18px; align-content: start; }
+.mag-band .series-main .pcard-title { color: #fff !important; }
+.mag-band .series-main .pcard-kicker { color: rgba(255, 255, 255, .85); }
+/* コートレビューが2本のときは、写真を大きく2列で */
+.mag-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 24px; }
+@media (max-width: 760px) {
+  .series-feature { grid-template-columns: 1fr; gap: 16px; }
+  .series-main .pcard-overlay { min-height: 0; height: auto; aspect-ratio: 4 / 3; }
+  .mag-grid2 { grid-template-columns: 1fr; }
+}
+/* 連載の右側：小さな写真を左に、見出しを右に（写真が大きくなりすぎないように） */
+.series-side .pcard { display: grid !important; grid-template-columns: minmax(0, 46%) minmax(0, 1fr); gap: 14px; align-items: start; }
+.series-side .pcard-media { aspect-ratio: 16 / 10 !important; height: auto !important; width: 100%; margin: 0; border-radius: 4px; }
+.series-side .pcard-body { padding: 0 !important; }
+.series-side .pcard-title { font-size: .95rem !important; line-height: 1.45; }
+.series-side .pcard-meta, .series-side .pcard-desc { display: none; }
+.series-main .pcard-overlay { min-height: 0; aspect-ratio: auto; }
+@media (max-width: 760px) { .series-side .pcard { grid-template-columns: minmax(0, 40%) minmax(0, 1fr); } }
