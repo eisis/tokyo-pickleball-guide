@@ -1144,3 +1144,12 @@ h1, h2, h3, h4, .pcard-title { font-family: var(--sans); font-weight: 700; lette
   .mag-hero { align-items: stretch; }
   .mag-hero-main .pcard-overlay { aspect-ratio: auto; height: 100%; }
 }
+
+/* トップの「はじめる」：雑誌の目次のように。黄色の丸をやめ、細いセリフ体の番号と短い見出しだけ */
+#start .guide-no { display: block; width: auto; height: auto; border-radius: 0; background: none; color: var(--ink); font-family: var(--serif-en); font-weight: 400; font-size: 1.7rem; line-height: 1; letter-spacing: 0; opacity: .55; padding-top: 2px; }
+#start .guide-steps a { align-items: start; column-gap: 16px; padding-top: 20px; padding-bottom: 20px; }
+#start .guide-title { font-size: 1.02rem; font-weight: 700; }
+#start .guide-sub { font-size: .78rem; color: var(--ink-soft); letter-spacing: .04em; }
+#start .guide-steps a:hover .guide-title { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+#start .guide-steps a:hover .guide-no { opacity: 1; }
+@media (max-width: 760px) { #start .guide-no { width: auto; height: auto; font-size: 1.4rem; } }
