@@ -8,7 +8,7 @@ import PostCard from '../components/PostCard.astro';
 import EventCard from '../components/EventCard.astro';
 import AdSlot from '../components/AdSlot.astro';
 import { ADS } from '../lib/monetize';
-import { getPosts, postUrl, SERIES, START_GUIDE, categoryUrl, readingMinutes, type Post } from '../lib/posts';
+import { getPosts, postUrl, SERIES, START_GUIDE, categoryUrl, type Post } from '../lib/posts';
 import { getUpcomingEvents } from '../lib/events';
 import { getCourts, PREFECTURES, isPublic } from '../lib/courts';
 import { SITE } from '../lib/site';
@@ -85,7 +85,6 @@ const areas = (Object.keys(PREFECTURES) as (keyof typeof PREFECTURES)[])
                 <span class="guide-no">{String(i + 1).padStart(2, '0')}</span>
                 {/* 見出しは記事タイトル（問いかけ）ではなく、目次のような短い言葉。編集モードで直せる */}
                 <span class="guide-title" data-copy={`guide.label.${p.id}`}>{cOr(`guide.label.${p.id}`, p.data.title.split('｜')[0])}</span>
-                <span class="guide-sub">約{readingMinutes(p)}分</span>
               </a>
             </li>
           ))}

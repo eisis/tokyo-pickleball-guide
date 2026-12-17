@@ -1145,11 +1145,16 @@ h1, h2, h3, h4, .pcard-title { font-family: var(--sans); font-weight: 700; lette
   .mag-hero-main .pcard-overlay { aspect-ratio: auto; height: 100%; }
 }
 
-/* トップの「はじめる」：雑誌の目次のように。黄色の丸をやめ、細いセリフ体の番号と短い見出しだけ */
-#start .guide-no { display: block; width: auto; height: auto; border-radius: 0; background: none; color: var(--ink); font-family: var(--serif-en); font-weight: 400; font-size: 1.7rem; line-height: 1; letter-spacing: 0; opacity: .55; padding-top: 2px; }
-#start .guide-steps a { align-items: start; column-gap: 16px; padding-top: 20px; padding-bottom: 20px; }
-#start .guide-title { font-size: 1.02rem; font-weight: 700; }
-#start .guide-sub { font-size: .78rem; color: var(--ink-soft); letter-spacing: .04em; }
-#start .guide-steps a:hover .guide-title { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
-#start .guide-steps a:hover .guide-no { opacity: 1; }
-@media (max-width: 760px) { #start .guide-no { width: auto; height: auto; font-size: 1.4rem; } }
+/* トップの「はじめる」：はじめての人向けに明るく。淡いボールのイエローの面に白いカードを並べ、番号はコートの青のセリフ体 */
+#start { background: #f7fbd0; box-shadow: 0 0 0 100vmax #f7fbd0; }
+#start .mag-lead { color: var(--navy); }
+#start .mag-head a { background: var(--navy); border-color: var(--navy); color: #fff; }
+#start .mag-head a:hover { background: var(--ball); border-color: var(--ball); color: var(--ball-ink); }
+#start .guide-steps { gap: 12px; border-top: 0; }
+#start .guide-steps li { border: 0 !important; }
+#start .guide-steps a { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 16px; height: 100%; padding: 18px 20px !important; background: #fff; border: 1.5px solid transparent; border-radius: 12px; transition: border-color .2s, transform .2s; }
+#start .guide-steps a:hover { border-color: var(--ball); transform: translateY(-2px); }
+#start .guide-no { grid-row: auto; display: block; width: auto; height: auto; border-radius: 0; background: none; color: var(--teal-dark); font-family: var(--serif-en); font-weight: 600; font-size: 2rem; line-height: 1; letter-spacing: 0; opacity: 1; }
+#start .guide-title { font-size: 1.02rem; font-weight: 700; color: var(--navy); }
+#start .guide-steps a:hover .guide-title { color: var(--navy); text-decoration: none; }
+@media (max-width: 760px) { #start .guide-steps { gap: 8px; } #start .guide-no { width: auto; height: auto; font-size: 1.6rem; } #start .guide-steps a { padding: 14px 16px !important; } }
