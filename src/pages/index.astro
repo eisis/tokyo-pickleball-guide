@@ -184,4 +184,12 @@ const areas = (Object.keys(PREFECTURES) as (keyof typeof PREFECTURES)[])
     // 以前のトップにあった「#courts」「#public」へのリンク（SNSや外部サイトに貼られたもの）は、コートのページへ移す
     if (location.hash === '#courts' || location.hash === '#public') location.replace('/courts/' + location.hash);
   </script>
+  <script>
+    // 動き：下に読み進めると各コーナーがふわっと浮き上がる（「視差効果を減らす」設定の人には動かさない）
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      const els = document.querySelectorAll<HTMLElement>('.mag-section, .mag-band, .court-band, .owner-band');
+      const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+      els.forEach((el) => { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('reveal'); io.observe(el); } });
+    }
+  </script>
 </Base>

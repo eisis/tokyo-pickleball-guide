@@ -1222,3 +1222,22 @@ h1, h2, h3, h4, .pcard-title { font-family: var(--sans); font-weight: 700; lette
 .series-side .pcard-meta, .series-side .pcard-desc { display: none; }
 .series-main .pcard-overlay { min-height: 0; aspect-ratio: auto; }
 @media (max-width: 760px) { .series-side .pcard { grid-template-columns: minmax(0, 40%) minmax(0, 1fr); } }
+
+/* ================= 立体感と動き（控えめに） ================= */
+/* 立体感：大きな写真のカードを柔らかい影で少し浮かせる */
+.mag-hero .pcard-overlay, .series-main .pcard-overlay { box-shadow: 0 14px 34px rgba(13, 39, 66, .16); }
+/* 動き：記事カードはカーソルで写真がゆっくり寄り、カードがわずかに持ち上がる */
+.theme-mag .pcard:not(.pcard-overlay) { transition: transform .35s ease; }
+.theme-mag .pcard:not(.pcard-overlay) .pcard-media { overflow: hidden; transition: box-shadow .35s ease; }
+.theme-mag .pcard:not(.pcard-overlay) .pcard-media img { transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+.theme-mag .pcard:not(.pcard-overlay):hover { transform: translateY(-3px); }
+.theme-mag .pcard:not(.pcard-overlay):hover .pcard-media { box-shadow: 0 10px 24px rgba(13, 39, 66, .14); }
+.theme-mag .pcard:not(.pcard-overlay):hover .pcard-media img { transform: scale(1.05); }
+.theme-mag .pcard-overlay .pcard-media img { transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
+/* 動き：読み進めると各コーナーがふわっと浮き上がる */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
+.reveal.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .theme-mag .pcard, .theme-mag .pcard img { transition: none !important; transform: none !important; }
+}
