@@ -12,6 +12,7 @@ sources:
   - { title: "Pickleball.com：Teams, matchups set for MLP Asia finals（2026年11月30日）", url: "https://pickleball.com/news/teams-matchups-set-for-mlp-asia-finals" }
   - { title: "Pickleball.com：Hong Kong Cannons defeat Viet Panthers for inaugural MLP Asia title（2026年12月12日）", url: "https://pickleball.com/news/hong-kong-cannons-defeat-viet-panthers-for-inaugural-mlp-asia-title" }
   - { title: "MLP Asia 公式サイト（シーズンの日程）", url: "https://mlp-asia.com/domestic-drafts-confirmed-for-mlp-asia-2026/" }
+  - { title: "MLP Asia：Hong Kong Cannons are the first MLP Asia champions", url: "https://mlp-asia.com/hong-kong-cannons-are-the-first-mlp-asia-champions/" }
   - { title: "THE DOTS TOKYO 公式サイト", url: "https://thedotstokyo.com/" }
   - { title: "PPA Tour Asia：Fujiwara Fairytale: Home Gold Closes Out Tokyo（Hong Kit Wong選手のシングルス優勝）", url: "https://www.ppatour-asia.com/fujiwara-fairytale-home-gold-closes-out-tokyo/" }
   - { title: "PPA Tour Asia：2026 in the Books: Shimabukuro Tops the Medal Ladder", url: "https://www.ppatour-asia.com/2026-in-the-books-shimabukuro-tops-the-medal-ladder/" }
@@ -58,3 +59,5 @@ THE DOTS TOKYOは、TBSと電通グループが立ち上げたチームで、キ
 ## 次は、自分のコートで
 
 プロの試合を見て「ダブルスの4人で戦うのは面白そう」と思ったら、まずは友達を誘ってみるのがいちばんです。始め方は[友達とピックルボールを始めるなら、この順番で](/blog/start-with-friends/)に、ダブルスの点数の数え方は[「0-0-2」って何の数字？](/blog/doubles-scoring/)にまとめています。開幕戦の会場になったコートは[Sansanピックルボールコート池袋のページ](/courts/sansan-ikebukuro/)で、ほかの東京近郊のコートは[コート一覧](/courts/)で、初めての人向けの体験会は[今週のイベント](/this-week/)で探せます。
+
+写真：MLP Asia
