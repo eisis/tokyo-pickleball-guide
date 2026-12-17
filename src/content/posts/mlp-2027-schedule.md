@@ -13,7 +13,7 @@ sources:
   - { title: "Pickleball.com：Houston Hammers to join Major League Pickleball in 2027 as 21st franchise（2026年10月28日）", url: "https://pickleball.com/news/houston-hammers-to-join-major-league-pickleball-in-2027-as-21st-franchise" }
   - { title: "The Dink：MLP 2027 schedule（2026年12月16日）", url: "https://www.thedinkpickleball.com/mlp-2027-schedule/" }
   - { title: "Pickleball.com：Hong Kong Cannons defeat Viet Panthers for inaugural MLP Asia title（2026年12月12日）", url: "https://pickleball.com/news/hong-kong-cannons-defeat-viet-panthers-for-inaugural-mlp-asia-title" }
-draft: true
+draft: false
 banner: /images/posts/mlp-2027-schedule-banner.jpg
 ---
 

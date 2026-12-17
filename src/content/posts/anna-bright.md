@@ -16,7 +16,7 @@ sources:
   - { title: "Pickleball.com：Pickleball's most avid hiker? Look no further than Anna Bright（2025年7月11日）", url: "https://pickleball.com/people/pickleballs-most-avid-hiker-look-no-further-than-anna-bright" }
   - { title: "Pickleball Magazine：Meet the Pros: Anna Bright（2023年12月14日）", url: "https://pickleballmagazine.com/meet-the-pros/anna-bright" }
   - { title: "Pickleball.com：Bright, Johns strike gold at PPA Asia Tokyo Challenger（2026年12月8日）", url: "https://pickleball.com/news/bright-johns-strike-gold-at-ppa-asia-tokyo-challenger" }
-draft: true
+draft: false
 banner: /images/posts/anna-bright-banner.jpg
 ---
 
