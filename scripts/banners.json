@@ -628,7 +628,16 @@
     ]
    ]
   ],
-  "sub": "船水雄太と組んだ男子ダブルスも優勝"
+  "sub": "船水雄太と組んだ男子ダブルスも優勝",
+  "thumb": {
+   "src": "/images/posts/ppa-asia-tokyo-challenger-2026.jpg",
+   "box": [
+    20,
+    18,
+    445,
+    257
+   ]
+  }
  },
  "mlp-asia-2026-final": {
   "lines": [
@@ -651,7 +660,16 @@
     ]
    ]
   ],
-  "sub": "THE DOTS TOKYOは4位"
+  "sub": "THE DOTS TOKYOは4位",
+  "thumb": {
+   "src": "/images/posts/mlp-asia-2026-final.jpg",
+   "box": [
+    0,
+    1000,
+    1935,
+    2088
+   ]
+  }
  },
  "mlp-2027-schedule": {
   "lines": [

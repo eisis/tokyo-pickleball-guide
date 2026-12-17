@@ -56,3 +56,5 @@ PPA Tour Asiaの公式サイトには、2027年の最初の大会として1月27
 ## 見たあとは、自分でも打ってみよう
 
 プロの試合を見て、自分でもやってみたくなったら、東京近郊で打てる場所は[コート一覧](/courts/)から探せます。初めての人が参加しやすい体験会や練習会は[今週のイベント](/this-week/)にまとめています。チームで戦うプロリーグの楽しみ方は[ピックルボールにも、メジャーリーグがある](/blog/major-league-pickleball/)で、アジア版のMLPについては[MLP Asiaの紹介記事](/blog/mlp-asia-2026/)で書いています。
+
+写真：Isaku Takahashi（PPA Asia 125 Infomart PJ Tokyo Challenger 2026）
