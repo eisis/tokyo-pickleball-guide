@@ -997,7 +997,9 @@ body.theme-mag { background: #fff; }
 /* 本文：書き出しを大きく、見出しは大きな番号と黒の罫線 */
 .theme-mag .article-body .prose > p:first-of-type { font-size: 1.14rem; line-height: 2; }
 .theme-mag .article-body .prose h2 { color: var(--ink); border-bottom: 0; border-top: 3px solid var(--ink); padding: .7em 0 0; margin-top: 3.2em; }
-.theme-mag .article-body .prose h2::before { font-size: 2.6rem; line-height: 1; letter-spacing: -.02em; color: var(--ball); -webkit-text-stroke: 1.5px var(--ink); margin-bottom: 8px; }
+.theme-mag .article-body .prose h2::before { font-size: 2.6rem; line-height: 1; letter-spacing: -.02em; color: var(--ball); margin-bottom: 8px;
+  /* 縁取りは text-shadow で描く（text-stroke だと数字どうしが重なる所や字の内側に線が出るため。影は文字の下に塗られるので、数字の中は一様に黄色になる） */
+  text-shadow: 1.5px 0 var(--ink), -1.5px 0 var(--ink), 0 1.5px var(--ink), 0 -1.5px var(--ink), 1.1px 1.1px var(--ink), -1.1px 1.1px var(--ink), 1.1px -1.1px var(--ink), -1.1px -1.1px var(--ink); }
 .theme-mag .article-body .prose h2::after { display: none; }
 .theme-mag .article-body .prose h3 { color: var(--ink); border-left-color: var(--ball); border-left-width: 5px; }
 /* 引用：誌面のプルクオート */

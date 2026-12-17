@@ -763,7 +763,16 @@
     ]
    ]
   ],
-  "sub": "2029年までの3年計画"
+  "sub": "2029年までの3年計画",
+  "thumb": {
+   "src": "/images/posts/paddle-standard-2029-thumb.jpg",
+   "box": [
+    0,
+    0,
+    1600,
+    900
+   ]
+  }
  },
  "tennis-vs-pickleball": {
   "lines": [
@@ -784,6 +793,15 @@
     ]
    ]
   ],
-  "sub": "テニス経験者がつまずく5つのポイント"
+  "sub": "テニス経験者がつまずく5つのポイント",
+  "thumb": {
+   "src": "/images/posts/tennis-vs-pickleball-thumb.jpg",
+   "box": [
+    0,
+    0,
+    1600,
+    900
+   ]
+  }
  }
 }
