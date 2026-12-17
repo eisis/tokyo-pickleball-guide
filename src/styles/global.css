@@ -1160,3 +1160,18 @@ h1, h2, h3, h4, .pcard-title { font-family: var(--sans); font-weight: 700; lette
 #start .mag-head .mag-head-en, #start .mag-head h2, #start .mag-head a { white-space: nowrap; }
 @media (max-width: 400px) { #start .mag-head { gap: 6px; } #start .mag-head .mag-head-en { font-size: 1.4rem; } #start .mag-head h2 { font-size: .76rem; } .pb101 { width: 44px; height: 44px; } #start .mag-head a { font-size: .7rem; padding: 6px 8px; } }
 @media (max-width: 340px) { #start .mag-head { flex-wrap: wrap; } }
+
+/* ================= 色は「面」ではなく「点」で足す（重くなった誌面に、ボールの黄緑とコートの青を少しずつ） ================= */
+/* 各コーナーの英字見出しの終わりに、誌名と同じ黄緑のピリオド（Latest. / Series. など） */
+.mag-head .mag-head-en::after { content: '.'; color: var(--pickle); }
+.mag-head-dark .mag-head-en::after { color: var(--pickle); }
+/* 連載の帯：黒に近い紺をやめ、コートの青に（写真がよく映える明るさ） */
+.mag-band { background: #1f4fa0; }
+.mag-band .pcard-kicker time, .mag-band .pcard-desc { color: rgba(255, 255, 255, .78); }
+/* イベントの日付：ボールの黄緑の札に */
+.event-date { background: var(--pickle); color: var(--navy); }
+.event-card.self .event-date { background: var(--pickle); }
+/* 記事カード：写真にカーソルを乗せたとき、下に黄緑の線 */
+.theme-mag .pcard:not(.pcard-overlay) .pcard-media { position: relative; }
+.theme-mag .pcard:not(.pcard-overlay) .pcard-media::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--pickle); transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+.theme-mag .pcard:not(.pcard-overlay):hover .pcard-media::after { transform: scaleX(1); }
