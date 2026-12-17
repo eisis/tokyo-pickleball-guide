@@ -17,7 +17,7 @@ sources:
   - { title: "PPA Tour Asia 公式サイト（今後の大会）", url: "https://www.ppatour-asia.com/" }
   - { title: "PPA Tour Asia：Hong Kong Slam To Close 2026 As PPA Tour Asia Reveals Calendar（2026年2月25日）", url: "https://www.prnewswire.com/apac/news-releases/hong-kong-slam-to-close-2026-as-ppa-tour-asia-reveals-calendar-302695619.html" }
   - { title: "THE DOTS TOKYO 公式サイト（船水雄太選手の紹介）", url: "https://thedotstokyo.com/" }
-draft: true
+draft: false
 banner: /images/posts/ppa-asia-tokyo-challenger-2026-banner.jpg
 ---
 

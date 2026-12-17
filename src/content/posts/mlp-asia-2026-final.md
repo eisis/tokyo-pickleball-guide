@@ -15,7 +15,7 @@ sources:
   - { title: "THE DOTS TOKYO 公式サイト", url: "https://thedotstokyo.com/" }
   - { title: "PPA Tour Asia：Fujiwara Fairytale: Home Gold Closes Out Tokyo（Hong Kit Wong選手のシングルス優勝）", url: "https://www.ppatour-asia.com/fujiwara-fairytale-home-gold-closes-out-tokyo/" }
   - { title: "PPA Tour Asia：2026 in the Books: Shimabukuro Tops the Medal Ladder", url: "https://www.ppatour-asia.com/2026-in-the-books-shimabukuro-tops-the-medal-ladder/" }
-draft: true
+draft: false
 banner: /images/posts/mlp-asia-2026-final-banner.jpg
 ---
 
