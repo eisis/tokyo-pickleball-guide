@@ -1160,3 +1160,42 @@ h1, h2, h3, h4, .pcard-title { font-family: var(--sans); font-weight: 700; lette
 #start .mag-head .mag-head-en, #start .mag-head h2, #start .mag-head a { white-space: nowrap; }
 @media (max-width: 400px) { #start .mag-head { gap: 6px; } #start .mag-head .mag-head-en { font-size: 1.4rem; } #start .mag-head h2 { font-size: .76rem; } .pb101 { width: 44px; height: 44px; } #start .mag-head a { font-size: .7rem; padding: 6px 8px; } }
 @media (max-width: 340px) { #start .mag-head { flex-wrap: wrap; } }
+
+/* ================= 明るく、軽く（デザイン方針 2026-12） =================
+   ・色を減らす：紙のベージュと真鍮色をやめ、白とごく薄い灰色（少し青みのある、冷たい色）にそろえる
+   ・暗い帯を減らす：紺の面はフッターと、写真を敷いたコート検索だけ。連載と掲載のご案内は白い面に
+   ・色は写真から。差し色はボールの黄緑だけ（NEW・主なボタン・誌名のピリオド） */
+:root {
+  --sand: #f4f6f8;
+  --sand-deep: #e3e7eb;
+  --foam: #f4f6f8;
+  --line: #e3e7eb;
+  --brass: #4b6089;
+}
+/* はじめる：灰色の面と罫線を冷たい色に */
+#start { background: var(--sand); box-shadow: 0 0 0 100vmax var(--sand); }
+#start .guide-steps, #start .guide-steps li { border-color: var(--sand-deep) !important; }
+/* 特集の見出しに引いていた真鍮色のマーカーをやめる */
+.theme-mag .mag-hero-main .pcard-title a { background: none; }
+/* マガジンの上部：真鍮色のにじみをやめる */
+.blog-head { background: linear-gradient(180deg, var(--foam), transparent); }
+/* 連載：紺の帯をやめて白い面に。写真で見せる */
+.mag-band, .theme-mag .mag-band { background: #fff; color: var(--ink); }
+.mag-band-inner { padding-top: 40px; }
+.mag-band-lead { color: var(--ink-soft); }
+.mag-band-lead b { color: var(--ink); }
+.mag-band .pcard-title { color: var(--ink) !important; }
+.mag-band .pcard-desc { color: var(--ink-soft) !important; opacity: 1; }
+.mag-band .pcard-kicker, .mag-band .pcard-subtitle { color: var(--ink-soft); }
+.theme-mag .mag-band .pseries { background: var(--navy); color: #fff; }
+.mag-head-dark { border-top-color: var(--ink); }
+.mag-head-dark .mag-head-en { color: var(--ink); }
+.mag-head-dark h2 { color: var(--ink-soft); }
+.mag-head-dark a { border-color: var(--ink); color: var(--ink); }
+.mag-head-dark a:hover { background: var(--ink); color: #fff; }
+/* 掲載のご案内：紺の帯をやめ、薄い灰色の面に紺の文字。ボタンだけ黄緑 */
+.owner-band { background: var(--sand); color: var(--ink); box-shadow: none; border: 1px solid var(--sand-deep); }
+.owner-band .eyebrow { color: var(--brass); }
+.owner-band h2 { color: var(--ink); }
+.owner-band-text p:last-child { opacity: 1; color: var(--ink-soft); }
+.owner-link { color: var(--ink); }
