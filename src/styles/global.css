@@ -4,21 +4,21 @@
   /* 画像の枠の形はここだけで決める。記事の画像（カード・表紙・SNS）は16:9、コートの写真は16:10 */
   --post-ratio: 16 / 9;
   --court-ratio: 16 / 10;
-  --ink: #1e2a44;        /* 文字（紺に寄せた墨） */
+  --ink: #16283d;        /* 文字（紺に寄せた墨） */
   --ink-soft: #5c6271;   /* 補足の文字 */
-  --teal: #2c4a85;       /* 主な色：紺（旧ティールの役割） */
+  --teal: #23476f;       /* 主な色：紺（旧ティールの役割） */
   --teal-light: #4b6089;
   --teal-dark: #1f4fa0;  /* リンク・強調（コートの青） */
-  --navy: #1e3466;       /* 見出し・誌面の紺 */
-  --deep: #1a2d58;       /* フッター・暗い面 */
-  --masthead: #1d3263;   /* 一番上のヘッダー */
+  --navy: #0d2742;       /* 見出し・誌面の紺 */
+  --deep: #0d2742;       /* フッター・暗い面 */
+  --masthead: #0d2742;   /* 一番上のヘッダー */
   --foam: #f3f3f1;       /* 淡い面 */
   --sand: #f6f6f4;       /* 紙 */
   --sand-deep: #e8e7e2;
   --paper: #f6f6f4;
   --line: #e4e3df;       /* 細い罫線 */
   --ball: #e2f04a;       /* 札・ボタンの差し色（ボールのイエロー。紺の文字で） */
-  --ball-ink: #1d3263;
+  --ball-ink: #0d2742;
   --pickle: #d7f23a;     /* ピックルボールの黄緑。誌名のピリオドなど、ごく小さな所だけ */
   --brass: #a8894e;      /* 小さな見出し・番号 */
   --coral: #c8202f;      /* NEW などのアクセント（えんじ） */
@@ -939,7 +939,7 @@ body.theme-mag { background: #fff; }
 #start .guide-no { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--ball); color: var(--ball-ink); font-size: 1.05rem; }
 
 /* 連載の帯：奥行きのあるグラデーション */
-.mag-band { background: radial-gradient(120% 140% at 100% 0%, #1b2c4c 0%, var(--deep) 55%, #15264b 100%); }
+.mag-band { background: radial-gradient(120% 140% at 100% 0%, #1b2c4c 0%, var(--deep) 55%, #0a1f38 100%); }
 
 /* イベント：誌面では軽く */
 .theme-mag .event-card { box-shadow: none; border-color: #e5e7eb; border-radius: 6px; }
