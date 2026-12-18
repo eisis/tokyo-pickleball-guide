@@ -11,9 +11,9 @@ points:
 sources:
   - { title: "USA Pickleball：2026 Official Rulebook", url: "https://usapickleball.org/docs/rules/USAP-Official-Rulebook.pdf" }
   - { title: "The Dink：3 Mistakes Tennis Players Make in Pickleball（2026年11月10日）", url: "https://www.thedinkpickleball.com/3-mistakes-tennis-players-make-in-pickleball/" }
-draft: true
+draft: false
 cover: /images/posts/tennis-vs-pickleball-thumb.jpg
-coverAlt: 左上にピックルボールのコート、右下にテニスのコートを並べた図
+coverAlt: 真上から見たピックルボールのコート（左上）とテニスのコート（右下）
 banner: /images/posts/tennis-vs-pickleball-banner.jpg
 ---
 

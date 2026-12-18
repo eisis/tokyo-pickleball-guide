@@ -14,7 +14,7 @@ sources:
   - { title: "USA Pickleball：2026 Official Rulebook", url: "https://usapickleball.org/docs/rules/USAP-Official-Rulebook.pdf" }
   - { title: "日本ピックルボール連盟（PJF）：JSPOによる国内統括団体の承認について（2026年6月25日）", url: "https://unified.japanpickleball.org/en/2026/06/25/pickleball-japan-federation-recognized-by-jspo-as-japansnational-governing-body-for-pickleball/" }
   - { title: "日本ピックルボール協会：JPAとPJF、統合に向けた基本合意を発表（2026年1月9日・スポーツエントリー掲載）", url: "https://www.sportsentry.ne.jp/sports_news/23202" }
-draft: true
+draft: false
 cover: /images/posts/paddle-standard-2029-thumb.jpg
 coverAlt: USA PickleballとGlobal Pickleball Federationのロゴと、パドルを持つプレイヤー
 banner: /images/posts/paddle-standard-2029-banner.jpg
