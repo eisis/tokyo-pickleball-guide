@@ -18,7 +18,6 @@ description:
   ja: 新宿区立の施設で、毎週月曜にピックルボールの個人開放があります。コーディネーターが常駐していて、1人でも初めてでも参加しやすい枠です。
   en: A Shinjuku city facility with weekly drop-in pickleball on Mondays. A coordinator is on site, so beginners and solo players are welcome.
 booking: { url: "https://yotsuya-sports-square.jp/", label: info }
-location: { lat: 35.687668, lng: 139.72905 }
 mapQuery: 四谷スポーツスクエア
 updatedAt: 2026-11-21
 reviewBy: 2027-03-15
