@@ -16,6 +16,7 @@ description:
 officialUrl: https://sungreen.kyoto/pickleball/
 booking: { url: "https://sungreen.hacomono.jp/reserve/schedule/1/18", label: book }
 bookingSystem: "hacomono"
+location: { lat: 34.926552, lng: 135.716553 }
 mapQuery: 京都ピックルボールトレーニングセンター
 updatedAt: 2026-12-19
 reviewBy: 2027-01-05

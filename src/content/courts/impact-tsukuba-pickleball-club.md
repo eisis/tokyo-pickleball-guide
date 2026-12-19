@@ -16,6 +16,7 @@ description:
 officialUrl: https://impact-tsukubapickleball-club.square.site/
 booking: { url: "https://app.squareup.com/appointments/book/4e2nqhy8y5lopq/L4599J8WMYZR0/start", label: book }
 bookingSystem: "Square予約"
+location: { lat: 36.039906, lng: 140.132721 }
 mapQuery: IMPACT TSUKUBA PICKLEBALL CLUB
 updatedAt: 2026-12-19
 sources:

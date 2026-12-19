@@ -16,6 +16,7 @@ description:
   en: A single all-weather pickleball-only court at the PICA Fujiyama campground at the foot of Mt. Fuji, open to day visitors too.
 officialUrl: https://www.pica-resort.jp/fujiyama/play/pickle/index.html
 booking: { url: "https://www.pica-resort.jp/fujiyama/play/pickle/index.html", label: info }
+location: { lat: 35.449814, lng: 138.751358 }
 mapQuery: PICA Fujiyama
 openedAt: 2025-08-30
 updatedAt: 2026-12-19

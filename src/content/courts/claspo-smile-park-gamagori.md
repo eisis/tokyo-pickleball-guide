@@ -16,6 +16,7 @@ description:
 officialUrl: https://claspo-gamagori.com/shop2/index48.html
 booking: { url: "https://smilepark-pickleball.web.app/", label: book }
 bookingSystem: "自社WEB予約（Firebase）"
+location: { lat: 34.811646, lng: 137.195023 }
 mapQuery: クラスポ蒲郡 クラスポスマイルパーク
 updatedAt: 2026-12-19
 sources:

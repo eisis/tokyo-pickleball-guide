@@ -17,6 +17,7 @@ officialUrl: https://www.nemuresort.com/nature/268
 image: /images/courts/pickleball-park-nemu-resort.jpg
 imageSource: https://www.nemuresort.com/nature/268
 booking: { url: "https://www.nemuresort.com/nature/268", label: info }
+location: { lat: 34.294781, lng: 136.797913 }
 mapQuery: NEMU RESORT 志摩
 openedAt: 2026-04-18
 updatedAt: 2026-12-19

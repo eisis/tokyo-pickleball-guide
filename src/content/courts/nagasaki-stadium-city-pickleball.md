@@ -16,6 +16,7 @@ description:
   en: Five outdoor pickleball courts on the 4th floor of Happiness Arena at Nagasaki Stadium City, with free paddles and balls.
 officialUrl: https://www.nagasakistadiumcity.com/activity/pickleball/
 booking: { url: "https://app.nagasakistadiumcity.com/apptop/activity/movePickleballTop.html?loginPageTransition=true", label: book }
+location: { lat: 32.759331, lng: 129.8647 }
 mapQuery: 長崎スタジアムシティ HAPPINESS ARENA
 openedAt: 2025-07-19
 updatedAt: 2026-12-19

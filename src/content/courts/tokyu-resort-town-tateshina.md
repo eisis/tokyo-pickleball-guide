@@ -16,6 +16,7 @@ officialUrl: https://www.tateshina-tokyu.com/activity/pickleball/
 image: /images/courts/tokyu-resort-town-tateshina.jpg
 imageSource: https://www.tateshina-tokyu.com/activity/pickleball/
 booking: { url: "https://www.tateshina-tokyu.com/activity/pickleball/", label: info }
+location: { lat: 36.062752, lng: 138.254776 }
 mapQuery: 蓼科東急タウンセンター
 openedAt: 2024-09-24
 updatedAt: 2026-12-19

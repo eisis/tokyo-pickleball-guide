@@ -19,6 +19,7 @@ image: /images/courts/sasashima-pickleball-club.jpg
 imageSource: https://marine-tennis.jp/pickleball/sasashima
 booking: { url: "https://reserva.be/sasashimapickleballclub", label: book }
 bookingSystem: "RESERVA"
+location: { lat: 35.160934, lng: 136.885376 }
 mapQuery: SASASHIMA PICKLEBALL CLUB DOORS COURT
 openedAt: 2026-06-18
 updatedAt: 2026-12-19

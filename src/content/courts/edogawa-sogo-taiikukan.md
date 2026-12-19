@@ -17,6 +17,7 @@ description:
   ja: 毎週火曜に、1人で参加できる「みんなでピックルボール」があります。初めての人も歓迎で、パドルは210円で借りられます。
   en: Weekly drop-in pickleball on Tuesdays, beginners welcome. Paddle rental 210 yen.
 booking: { url: "https://www.edogawa-sotai.com/", label: info }
+location: { lat: 35.717583, lng: 139.876465 }
 mapQuery: 江戸川区総合体育館
 updatedAt: 2026-12-19
 reviewBy: 2026-12-26

@@ -18,6 +18,7 @@ image: /images/courts/pica-pickle-fujisaiko.jpg
 imageSource: https://www.pica-resort.jp/saiko/activity/pickle.html
 booking: { url: "https://www.pica-resort.jp/saiko/activity/pickle.html", label: book }
 bookingSystem: "PICAオンライン予約"
+location: { lat: 35.494381, lng: 138.668045 }
 mapQuery: PICA富士西湖
 openedAt: 2026-04-29
 updatedAt: 2026-12-19

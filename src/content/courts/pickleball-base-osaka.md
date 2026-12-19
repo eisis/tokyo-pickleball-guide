@@ -17,6 +17,7 @@ description:
 officialUrl: https://pickleball-base.jp/
 booking: { url: "https://pickleball-base.hacomono.jp/reserve/schedule/1/2", label: book }
 bookingSystem: "hacomono"
+location: { lat: 34.582561, lng: 135.467865 }
 mapQuery: Pickleball Base Osaka 堺
 openedAt: 2026-04-25
 updatedAt: 2026-12-19

@@ -18,6 +18,7 @@ description:
   ja: 区の体育館でピックルボールの一般公開日があります。予約不要の現地先着順で、1人でも参加できます。
   en: A ward sports center with regular drop-in pickleball sessions. No booking needed, first come first served.
 booking: { url: "https://culture-sports-plaza.jp/guide.html", label: info }
+location: { lat: 35.70425, lng: 139.861801 }
 mapQuery: 江戸川区文化スポーツプラザ
 updatedAt: 2026-12-05
 sources:

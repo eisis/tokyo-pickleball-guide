@@ -18,6 +18,7 @@ image: /images/courts/marine-pickleball-club-handa.jpg
 imageSource: https://marine-tennis.jp/pickleball/handa
 booking: { url: "https://marine.hacomono.jp/reserve/schedule/1/17", label: book }
 bookingSystem: "hacomono"
+location: { lat: 34.88784, lng: 136.948318 }
 mapQuery: マリンピックルボールクラブ 半田市瑞穂町
 updatedAt: 2026-12-19
 sources:

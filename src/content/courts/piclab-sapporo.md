@@ -12,6 +12,7 @@ description:
   en: A pickleball-only club in Teine, Sapporo, opened in June 2026, offering small-group lessons, beginner trials and court rental.
 officialUrl: https://www.instagram.com/piclab.sapporo/
 booking: { url: "https://lin.ee/sdMpVuK", label: book }
+location: { lat: 43.110481, lng: 141.277237 }
 mapQuery: piclab pickleball Club 札幌 手稲
 updatedAt: 2026-12-19
 sources:

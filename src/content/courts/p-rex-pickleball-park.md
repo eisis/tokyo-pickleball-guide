@@ -15,6 +15,7 @@ image: /images/courts/p-rex-pickleball-park.jpg
 imageSource: https://prex-tk.com/
 booking: { url: "https://reserva.be/prex", label: book }
 bookingSystem: "RESERVA"
+location: { lat: 36.739073, lng: 140.029014 }
 mapQuery: ピックルボールコート P-REX さくら市
 updatedAt: 2026-12-19
 sources:

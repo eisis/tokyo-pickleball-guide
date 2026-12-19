@@ -18,6 +18,7 @@ officialUrl: https://izu-resort-villa.com/facilities/
 image: /images/courts/izu-resort-villa.jpg
 imageSource: https://izu-resort-villa.com/facilities/
 booking: { url: "https://izu-resort-villa.com/facilities/", label: info }
+location: { lat: 34.787338, lng: 139.038757 }
 mapQuery: 伊豆リゾートヴィラ
 openedAt: 2026-07-20
 updatedAt: 2026-12-19

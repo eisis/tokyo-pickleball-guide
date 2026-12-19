@@ -16,6 +16,7 @@ officialUrl: https://pickleball-base.com/
 image: /images/courts/nagoya-pickleball-base.jpg
 imageSource: https://pickleball-base.com/
 booking: { url: "https://pickleball-base.com/", label: info }
+location: { lat: 35.18169, lng: 137.005798 }
 mapQuery: Nagoya Pickleball Base 名東区猪高台
 updatedAt: 2026-12-19
 sources:

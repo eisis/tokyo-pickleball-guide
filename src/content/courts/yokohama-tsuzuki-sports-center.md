@@ -13,6 +13,7 @@ description:
   ja: 月に1回、ゲーム形式でプレーする「ピックルボールタイム」があります。予約不要の当日受付で、ラリーができる経験者向けの枠です。
   en: A monthly game-style pickleball session. Same-day registration, for players who can already rally.
 booking: { url: "https://yokohama-sport.jp/tsuzuki-sc-ysa/", label: info }
+location: { lat: 35.526558, lng: 139.57634 }
 mapQuery: 横浜市都筑スポーツセンター
 updatedAt: 2026-12-05
 reviewBy: 2027-03-06

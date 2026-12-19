@@ -17,6 +17,7 @@ description:
 officialUrl: https://dpckobe.jp/
 booking: { url: "https://tennisugu.com/place/112/", label: book }
 bookingSystem: "テニスグ（イベントは べんりカモ）"
+location: { lat: 34.657574, lng: 135.147461 }
 mapQuery: DIADEM PICKLEBALL KOBE
 openedAt: 2025-07-06
 updatedAt: 2026-12-19

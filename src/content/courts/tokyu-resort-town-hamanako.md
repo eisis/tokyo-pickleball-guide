@@ -18,6 +18,7 @@ image: /images/courts/tokyu-resort-town-hamanako.jpg
 imageSource: https://www.tokyu-hamanako-sports.com/pickleball
 booking: { url: "https://www.asoview.com/channel/activities/ja/tokyu-hamanako-sports/offices/4197/courses", label: book }
 bookingSystem: "asoview!"
+location: { lat: 34.784019, lng: 137.57016 }
 mapQuery: 浜名湖東急サニーパーク
 updatedAt: 2026-12-19
 sources:

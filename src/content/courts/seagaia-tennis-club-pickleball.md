@@ -19,6 +19,7 @@ image: /images/courts/seagaia-tennis-club-pickleball.jpg
 imageSource: https://seagaia.co.jp/activity/1184/
 booking: { url: "https://www.tablecheck.com/ja/seagaia-tennis/reserve/message", label: book }
 bookingSystem: "TableCheck"
+location: { lat: 31.938519, lng: 131.465875 }
 mapQuery: シーガイアテニスクラブ
 updatedAt: 2026-12-19
 sources:
