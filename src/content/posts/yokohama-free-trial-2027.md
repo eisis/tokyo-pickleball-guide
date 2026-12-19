@@ -12,6 +12,8 @@ sources:
   - { title: "横浜市 記者発表資料：初心者向けピックルボール体験会を開催します（2026年12月11日）", url: "https://www.city.yokohama.lg.jp/city-info/koho-kocho/press/bunka/2026/1211pb2026.html" }
   - { title: "横浜市：初心者向けピックルボール体験会 チラシ（PDF）", url: "https://www.city.yokohama.lg.jp/kanko-bunka/sports/taikai-event/pb2026.files/0110_20261209.pdf" }
   - { title: "横浜市：初心者向けピックルボール体験会（申込ページ）", url: "https://www.city.yokohama.lg.jp/kanko-bunka/sports/taikai-event/pb2026.html" }
+cover: /images/posts/yokohama-free-trial-2027-thumb.jpg
+coverAlt: コーチが大人の初心者にパドルの握り方を教えている様子（イラスト）
 draft: true
 banner: /images/posts/yokohama-free-trial-2027-banner.jpg
 ---
