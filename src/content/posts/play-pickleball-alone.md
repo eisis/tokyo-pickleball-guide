@@ -16,7 +16,7 @@ sources:
   - { title: "Pickle9 公式サイト", url: "https://www.pickle9.jp/" }
   - { title: "横浜市：初心者向けピックルボール体験会（2026年12月11日発表）", url: "https://www.city.yokohama.lg.jp/city-info/koho-kocho/press/bunka/2026/1211pb2026.html" }
 cover: /images/posts/play-pickleball-alone-thumb.jpg
-coverAlt: ネット際で初対面の人たちがパドルを合わせてあいさつする様子（イラスト）
+coverAlt: ひとりでコートに来た人を、先に来ていた3人が手を振って迎える様子（イラスト）
 draft: false
 banner: /images/posts/play-pickleball-alone-banner.jpg
 ---
