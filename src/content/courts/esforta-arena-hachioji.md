@@ -15,8 +15,8 @@ description:
   en: Beginner classes and individual-entry play, booked online one person at a time. Paddles available to borrow.
 booking: { url: "https://shisetsu.mizuno.jp/m-7509", label: info }
 mapQuery: エスフォルタアリーナ八王子
-updatedAt: 2026-12-12
-reviewBy: 2026-12-23
+updatedAt: 2026-12-19
+reviewBy: 2027-01-15
 sources:
   - https://bizmanager.jp/user/event/14900?office=30
   - https://bizmanager.jp/user/event/15192?office=30
@@ -24,12 +24,15 @@ sources:
   - https://bizmanager.jp/user/event/15872?office=30
   - https://bizmanager.jp/user/event/16004?office=30
   - https://bizmanager.jp/user/event/16233?office=30
+  - https://bizmanager.jp/user/event/16870?office=30
+  - https://bizmanager.jp/user/event/16895?office=30
+  - https://bizmanager.jp/user/event/17163?office=30
 ---
 
 八王子市総合体育館のサブアリーナで、ミズノが運営するピックルボールのプログラムが開かれています。
 
-「はじめてのピックルボール教室」は初めての人向けで、1回1,200円、定員22名です。「個人参加ピックルボール」は当日集まった人でチームを分けて試合をする枠で、1回1,000円、定員24名です。個人参加はルール説明がなく、セルフジャッジができる16歳以上の人が対象なので、初めての人は教室から始めましょう。
+「はじめてのピックルボール教室」は初めての人向けで、1回1,200円、定員24名です。「個人参加ピックルボール」は当日集まった人でチームを分けて試合をする枠で、1回1,000円、定員24名です。個人参加はルール説明がなく、セルフジャッジができる16歳以上の人が対象なので、初めての人は教室から始めましょう。
 
-基本のルールを覚えた人向けには、練習中心の「ステップアップレッスン」（1回1,500円、16歳以上）もあります。12月は、初めての人や始めたばかりの人に限った体験会も11日（14:00〜15:30、1,200円）と21日（16:00〜18:00、1,500円）に予定されています。
+基本のルールを覚えた人向けには、練習中心の「ステップアップレッスン」（1回1,500円、16歳以上）もあります。初めての人や始めたばかりの人に限った体験会もあり、12月21日（16:00〜18:00、1,500円）と、夜に開く1月11日（19:00〜20:30、1,200円）が予定されています。1月も水曜の教室とステップアップレッスン、金曜の個人参加が続きます。
 
 申し込みはWebから1人ずつで、当日は1階受付横の券売機で券を買ってアリーナのスタッフに渡します。パドルは貸し出しがあり、持ち物は動きやすい服装、室内用シューズ、飲み物、タオルです。

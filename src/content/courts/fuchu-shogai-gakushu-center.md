@@ -15,7 +15,7 @@ description:
   en: Trial sessions and individual-entry play in the gym. Rackets available to borrow; open to elementary school age and up.
 booking: { url: "https://fuchu.shogaigakushu.jp/", label: info }
 mapQuery: 府中市生涯学習センター
-updatedAt: 2026-11-28
+updatedAt: 2026-12-19
 reviewBy: 2027-01-06
 sources:
   - https://bizmanager.jp/user/event/14366?office=240
@@ -31,4 +31,4 @@ sources:
 
 対象は小学生以上で、小・中学生は保護者同伴で参加できます。レンタルラケットがあり、持ち物は動きやすい服装、室内用シューズ、飲み物です。
 
-2027年1月の開催分から料金が変わり、体験会は1回1,500円（パドル込み）、個人参加は1回1,300円になると案内されています。個人参加でパドルを借りる場合は別に200円かかります。
+2027年1月の開催分から料金が変わり、体験会は1回1,500円（パドル込み）、個人参加は1回1,300円になると案内されています。個人参加でパドルを借りる場合は別に200円かかります。1月は体験会が6日（水）、15日（金）、27日（水）、29日（金）、個人参加が8日（金）、13日（水）、22日（金）に予定されていて、多くの回がキャンセル待ちになっています。
