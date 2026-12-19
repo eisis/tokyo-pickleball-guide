@@ -14,6 +14,8 @@ description:
   ja: キャンプ場PICA富士西湖にある全天候型の屋内施設。ピックルボールを中心に7種のラケットスポーツが楽しめます。
   en: An all-weather indoor facility at the PICA Fuji Saiko campground, centered on pickleball with seven racket sports in all.
 officialUrl: https://www.pica-resort.jp/saiko/activity/pickle.html
+image: /images/courts/pica-pickle-fujisaiko.jpg
+imageSource: https://www.pica-resort.jp/saiko/activity/pickle.html
 booking: { url: "https://www.pica-resort.jp/saiko/activity/pickle.html", label: book }
 bookingSystem: "PICAオンライン予約"
 mapQuery: PICA富士西湖

@@ -15,6 +15,8 @@ description:
   ja: 東伊豆・稲取のリゾートホテルにある、国内最大規模の全20面の屋外ピックルボールコート。予約制で、フロントで受け付けています。
   en: Twenty outdoor pickleball courts, one of Japan's largest, at a resort hotel in Inatori, Higashi-Izu. Book through the front desk.
 officialUrl: https://izu-resort-villa.com/facilities/
+image: /images/courts/izu-resort-villa.jpg
+imageSource: https://izu-resort-villa.com/facilities/
 booking: { url: "https://izu-resort-villa.com/facilities/", label: info }
 mapQuery: 伊豆リゾートヴィラ
 openedAt: 2026-07-20

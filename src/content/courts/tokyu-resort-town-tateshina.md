@@ -13,6 +13,8 @@ description:
   ja: 蓼科の高原リゾートにある、長野県初のUSA Pickleball公認の屋外コート。営業は4月下旬から12月初旬までです。
   en: Nagano's first USA Pickleball-certified outdoor courts, at a Tateshina highland resort. Open from late April to early December.
 officialUrl: https://www.tateshina-tokyu.com/activity/pickleball/
+image: /images/courts/tokyu-resort-town-tateshina.jpg
+imageSource: https://www.tateshina-tokyu.com/activity/pickleball/
 booking: { url: "https://www.tateshina-tokyu.com/activity/pickleball/", label: info }
 mapQuery: 蓼科東急タウンセンター
 openedAt: 2024-09-24

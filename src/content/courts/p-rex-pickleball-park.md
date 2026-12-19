@@ -11,6 +11,8 @@ description:
   ja: 2021年にさくら市にできた屋外のピックルボール専用コート。8面それぞれをネットで1時間単位で予約できます。
   en: Outdoor pickleball-only courts opened in Sakura City in 2021. Each of the eight courts can be booked online by the hour.
 officialUrl: https://prex-tk.com/
+image: /images/courts/p-rex-pickleball-park.jpg
+imageSource: https://prex-tk.com/
 booking: { url: "https://reserva.be/prex", label: book }
 bookingSystem: "RESERVA"
 mapQuery: ピックルボールコート P-REX さくら市

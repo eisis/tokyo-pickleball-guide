@@ -15,6 +15,8 @@ description:
   ja: フェニックス・シーガイア・リゾートのテニスクラブが屋内コートに設けたピックルボール専用コート4面。1時間前までの予約制です。
   en: Four dedicated indoor pickleball courts at the Phoenix Seagaia Resort tennis club, bookable online up to one hour ahead.
 officialUrl: https://seagaia.co.jp/activity/1184/
+image: /images/courts/seagaia-tennis-club-pickleball.jpg
+imageSource: https://seagaia.co.jp/activity/1184/
 booking: { url: "https://www.tablecheck.com/ja/seagaia-tennis/reserve/message", label: book }
 bookingSystem: "TableCheck"
 mapQuery: シーガイアテニスクラブ

@@ -15,6 +15,8 @@ description:
   ja: 名古屋・ささしまライブにある屋外ハードコート2面のピックルボール専用施設。JTBが開設し、MARINEがスクールを担当しています。
   en: A pickleball-only facility with two outdoor hard courts at Sasashima Live, Nagoya, opened by JTB with lessons run by MARINE.
 officialUrl: https://marine-tennis.jp/pickleball/sasashima
+image: /images/courts/sasashima-pickleball-club.jpg
+imageSource: https://marine-tennis.jp/pickleball/sasashima
 booking: { url: "https://reserva.be/sasashimapickleballclub", label: book }
 bookingSystem: "RESERVA"
 mapQuery: SASASHIMA PICKLEBALL CLUB DOORS COURT

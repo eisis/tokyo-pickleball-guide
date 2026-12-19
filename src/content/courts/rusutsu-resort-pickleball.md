@@ -14,6 +14,8 @@ description:
   ja: リゾート内にある北海道初のピックルボール専用コート。夏季の屋外8面に加え、2026年12月からルスツアリーナに屋内専用コート4面ができました。
   en: Hokkaido's first pickleball-only courts, inside Rusutsu Resort. Eight outdoor courts in summer, plus four indoor courts in Rusutsu Arena from December 2026.
 officialUrl: https://rusutsu.com/indoor-activities/indoor-pickleball/
+image: /images/courts/rusutsu-resort-pickleball.jpg
+imageSource: https://rusutsu.com/indoor-activities/indoor-pickleball/
 booking: { url: "https://rusutsu.com/indoor-activities/indoor-pickleball/", label: info }
 mapQuery: ルスツリゾート
 updatedAt: 2026-12-19

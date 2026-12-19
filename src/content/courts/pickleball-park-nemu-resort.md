@@ -14,6 +14,8 @@ description:
   ja: 伊勢志摩のリゾート「NEMU RESORT」の敷地内にある屋外コート10面。パドルとボール付きで、1時間から気軽に遊べます。
   en: Ten outdoor courts on the grounds of NEMU RESORT in Ise-Shima. Paddles and balls are included, and you can play by the hour.
 officialUrl: https://www.nemuresort.com/nature/268
+image: /images/courts/pickleball-park-nemu-resort.jpg
+imageSource: https://www.nemuresort.com/nature/268
 booking: { url: "https://www.nemuresort.com/nature/268", label: info }
 mapQuery: NEMU RESORT 志摩
 openedAt: 2026-04-18

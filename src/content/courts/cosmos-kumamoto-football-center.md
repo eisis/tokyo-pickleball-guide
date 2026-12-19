@@ -13,6 +13,8 @@ description:
   ja: 熊本県フットボールセンター内にある屋外のピックルボール専用コート2面。1面2時間まで無料で使え、予約はメールで受け付けています。
   en: Two outdoor pickleball-only courts at the Kumamoto Football Center. Up to two hours per court is free, with bookings taken by email.
 officialUrl: https://cosmos-kfc.com/info/2347/
+image: /images/courts/cosmos-kumamoto-football-center.jpg
+imageSource: https://cosmos-kfc.com/info/2347/
 booking: { url: "https://cosmos-kfc.com/info/2347/", label: info }
 mapQuery: COSMOS 熊本県フットボールセンター
 updatedAt: 2026-12-19

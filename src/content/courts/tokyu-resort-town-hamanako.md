@@ -14,6 +14,8 @@ description:
   ja: 浜名湖畔のリゾートにある屋外4面の専用コート。2024年にUSA Pickleball公認コートとして開設され、2026年に改修されました。
   en: Four outdoor dedicated courts at a Lake Hamana resort, opened in 2024 as USA Pickleball-certified courts and renovated in 2026.
 officialUrl: https://www.tokyu-hamanako-sports.com/pickleball
+image: /images/courts/tokyu-resort-town-hamanako.jpg
+imageSource: https://www.tokyu-hamanako-sports.com/pickleball
 booking: { url: "https://www.asoview.com/channel/activities/ja/tokyu-hamanako-sports/offices/4197/courses", label: book }
 bookingSystem: "asoview!"
 mapQuery: 浜名湖東急サニーパーク

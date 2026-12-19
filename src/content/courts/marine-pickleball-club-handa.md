@@ -14,6 +14,8 @@ description:
   ja: 半田市にある、愛知県で初めてのピックルボール専用アウトコート。インドアコートもあり、レッスンや体験会も行っています。
   en: Aichi's first dedicated outdoor pickleball court, in Handa, with indoor courts, lessons and trial sessions too.
 officialUrl: https://marine-tennis.jp/pickleball/handa
+image: /images/courts/marine-pickleball-club-handa.jpg
+imageSource: https://marine-tennis.jp/pickleball/handa
 booking: { url: "https://marine.hacomono.jp/reserve/schedule/1/17", label: book }
 bookingSystem: "hacomono"
 mapQuery: マリンピックルボールクラブ 半田市瑞穂町

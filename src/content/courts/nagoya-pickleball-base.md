@@ -13,6 +13,8 @@ description:
   ja: 名古屋市名東区にあるピックルボール専用の屋内レンタルコート。無人運営で、LINEから会員登録するとスマホで予約できます。
   en: An unstaffed, pickleball-only indoor rental court in Meito, Nagoya. Register via LINE to book from your phone.
 officialUrl: https://pickleball-base.com/
+image: /images/courts/nagoya-pickleball-base.jpg
+imageSource: https://pickleball-base.com/
 booking: { url: "https://pickleball-base.com/", label: info }
 mapQuery: Nagoya Pickleball Base 名東区猪高台
 updatedAt: 2026-12-19
