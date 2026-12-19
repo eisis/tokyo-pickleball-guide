@@ -14,7 +14,7 @@ sources:
   - { title: "横浜市：初心者向けピックルボール体験会（申込ページ）", url: "https://www.city.yokohama.lg.jp/kanko-bunka/sports/taikai-event/pb2026.html" }
 cover: /images/posts/yokohama-free-trial-2027-thumb.jpg
 coverAlt: コーチが大人の初心者にパドルの握り方を教えている様子（イラスト）
-draft: true
+draft: false
 banner: /images/posts/yokohama-free-trial-2027-banner.jpg
 ---
 
