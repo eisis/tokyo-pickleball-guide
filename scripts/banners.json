@@ -823,7 +823,16 @@
     ]
    ]
   ],
-  "sub": "市内のスポーツクラブで1月と2月"
+  "sub": "市内のスポーツクラブで1月と2月",
+  "thumb": {
+   "src": "/images/posts/yokohama-free-trial-2027-thumb.jpg",
+   "box": [
+    0,
+    0,
+    1672,
+    941
+   ]
+  }
  },
  "play-pickleball-alone": {
   "lines": [
@@ -846,6 +855,15 @@
     ]
    ]
   ],
-  "sub": "オープンプレー・体験会・レッスン"
+  "sub": "オープンプレー・体験会・レッスン",
+  "thumb": {
+   "src": "/images/posts/play-pickleball-alone-thumb.jpg",
+   "box": [
+    0,
+    0,
+    1672,
+    941
+   ]
+  }
  }
 }
