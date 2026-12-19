@@ -9,6 +9,26 @@ export type Environment = 'indoor' | 'outdoor';
 // 並び順もこの順番になる（北から）
 export const PREFECTURES = ALL_PREFECTURES;
 
+// 絞り込み用の地方。サイトの軸である首都圏（1都3県）を先頭に独立させ、残りの関東は「北関東」とする
+const METRO = ['tokyo', 'kanagawa', 'chiba', 'saitama'];
+export const REGIONS = {
+  metro: { ja: '首都圏', en: 'Greater Tokyo' },
+  'hokkaido-tohoku': { ja: '北海道・東北', en: 'Hokkaido & Tohoku' },
+  'kita-kanto': { ja: '北関東', en: 'North Kanto' },
+  chubu: { ja: '中部', en: 'Chubu' },
+  kinki: { ja: '近畿', en: 'Kansai' },
+  'chugoku-shikoku': { ja: '中国・四国', en: 'Chugoku & Shikoku' },
+  'kyushu-okinawa': { ja: '九州・沖縄', en: 'Kyushu & Okinawa' },
+} as const;
+export type Region = keyof typeof REGIONS;
+const REGION_BY_LABEL: Record<string, Region> = {
+  '北海道・東北': 'hokkaido-tohoku', '関東': 'kita-kanto', '中部': 'chubu', '近畿': 'kinki', '中国・四国': 'chugoku-shikoku', '九州・沖縄': 'kyushu-okinawa',
+};
+export function regionOf(pref: string): Region {
+  if (METRO.includes(pref)) return 'metro';
+  return REGION_BY_LABEL[(PREFECTURES as Record<string, { region: string }>)[pref]?.region] ?? 'metro';
+}
+
 // 施設の種類（専用コート以外はカードに小さく表示）
 export const CATEGORIES = {
   dedicated: { ja: '専用コート', en: 'Dedicated' },

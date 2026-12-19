@@ -2,7 +2,7 @@
 // 絞り込みバー（検索・エリア・屋内外・並び順）。
 // data-court-item を持つカードを出し分け・並べ替えし、地図には 'courts:filter' イベントで知らせる。
 // 他の場所（ヒーローの検索窓・エリアのタイル）からは 'courts:set' イベントで条件を渡せる。
-import { PREFECTURES, ENVIRONMENTS, hasRental, type Court } from '../lib/courts';
+import { PREFECTURES, REGIONS, regionOf, ENVIRONMENTS, hasRental, type Court, type Region } from '../lib/courts';
 import { c as tx } from '../lib/copy';
 import { PLACES } from '../lib/places';
 
@@ -11,6 +11,10 @@ interface Props {
 }
 const { courts } = Astro.props;
 const prefectures = (Object.keys(PREFECTURES) as (keyof typeof PREFECTURES)[]).filter((p) => courts.some((c) => c.data.prefecture === p));
+// エリアは2段：上の段で地方を選ぶと、その地方に都県が2つ以上あるときだけ下の段に都県が出る
+const regions = (Object.keys(REGIONS) as Region[]).filter((r) => prefectures.some((p) => regionOf(p) === r));
+const regionMap = Object.fromEntries(prefectures.map((p) => [p, regionOf(p)]));
+const multiPref = new Set(regions.filter((r) => prefectures.filter((p) => regionOf(p) === r).length > 1));
 // レンタル情報を確認できたコートが少ないうちは、絞り込みボタンを出さない（押しても1件しか出ないと不親切なため）
 const showRental = courts.filter(hasRental).length >= 3;
 const suggestions = [...new Set([...Object.keys(PLACES), ...courts.map((c) => c.data.area.ja)])];
@@ -19,7 +23,7 @@ const courtAreas = courts
   .map((c) => ({ name: c.data.area.ja, lat: c.data.location!.lat, lng: c.data.location!.lng }));
 ---
 
-<div class="finder" id="court-filters" data-areas={JSON.stringify(courtAreas)}>
+<div class="finder" id="court-filters" data-areas={JSON.stringify(courtAreas)} data-regions={JSON.stringify(regionMap)}>
   <div class="finder-inner">
     <label class="finder-search">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
@@ -29,11 +33,19 @@ const courtAreas = courts
       <datalist id="court-places">{suggestions.map((s) => <option value={s} />)}</datalist>
     </label>
     <div class="chips" role="group" aria-label="エリア">
-      <button type="button" class="chip active" data-key="pref" data-value="all"><span data-copy="page.c-CourtFilters.all" data-ja={tx('page.c-CourtFilters.all')} data-en="All">{tx('page.c-CourtFilters.all')}</span> <span class="n"></span></button>
-      {prefectures.map((p) => (
-        <button type="button" class="chip" data-key="pref" data-value={p}><span data-ja={PREFECTURES[p].ja} data-en={PREFECTURES[p].en}>{PREFECTURES[p].ja}</span> <span class="n"></span></button>
+      <button type="button" class="chip active" data-key="region" data-value="all"><span data-copy="page.c-CourtFilters.all" data-ja={tx('page.c-CourtFilters.all')} data-en="All">{tx('page.c-CourtFilters.all')}</span> <span class="n"></span></button>
+      {regions.map((r) => (
+        <button type="button" class="chip" data-key="region" data-value={r}><span data-ja={REGIONS[r].ja} data-en={REGIONS[r].en}>{REGIONS[r].ja}</span> <span class="n"></span></button>
       ))}
     </div>
+    {regions.filter((r) => multiPref.has(r)).map((r) => (
+      <div class="chips pref-chips" role="group" aria-label={`${REGIONS[r].ja}の都道府県`} data-pref-row={r} hidden>
+        <button type="button" class="chip active" data-key="pref" data-value="all"><span data-ja={`${REGIONS[r].ja}すべて`} data-en={`All of ${REGIONS[r].en}`}>{REGIONS[r].ja}すべて</span> <span class="n"></span></button>
+        {prefectures.filter((p) => regionOf(p) === r).map((p) => (
+          <button type="button" class="chip" data-key="pref" data-value={p}><span data-ja={PREFECTURES[p].ja} data-en={PREFECTURES[p].en}>{PREFECTURES[p].ja}</span> <span class="n"></span></button>
+        ))}
+      </div>
+    ))}
     <div class="chips" role="group" aria-label="屋内・屋外">
       <button type="button" class="chip active" data-key="env" data-value="all"><span data-copy="page.c-CourtFilters.both" data-ja={tx('page.c-CourtFilters.both')} data-en="Both">{tx('page.c-CourtFilters.both')}</span></button>
       {Object.entries(ENVIRONMENTS).map(([k, v]) => (
@@ -66,13 +78,14 @@ const courtAreas = courts
 
   const root = document.getElementById('court-filters')!;
   const courtAreas = JSON.parse(root.dataset.areas ?? '[]');
+  const regionOf: Record<string, string> = JSON.parse(root.dataset.regions ?? '{}');
   const input = document.getElementById('court-q') as HTMLInputElement;
   const sortSel = document.getElementById('court-sort') as HTMLSelectElement;
   const note = document.getElementById('near-note');
   const empty = document.getElementById('court-empty');
   const lang = () => (document.documentElement.lang === 'en' ? 'en' : 'ja');
 
-  const state = { pref: 'all', env: 'all', rental: false, q: '', sort: 'default', origin: null as Origin | null, geoErr: false };
+  const state = { region: 'all', pref: 'all', env: 'all', rental: false, q: '', sort: 'default', origin: null as Origin | null, geoErr: false };
 
   const items: Item[] = [...document.querySelectorAll<HTMLElement>('.cards [data-court-item]')].map((el, i) => ({
     el, i,
@@ -98,10 +111,12 @@ const courtAreas = courts
 
   function apply() {
     const { near, fallback } = nearMap();
-    const ok = (x: Item, ignore?: 'pref' | 'env' | 'rental') =>
+    type Key = 'region' | 'pref' | 'env' | 'rental';
+    const ok = (x: Item, ignore?: Key) =>
       (!near || near.has(x.id)) &&
       (ignore === 'rental' || !state.rental || x.rental) &&
-      (ignore === 'pref' || state.pref === 'all' || x.pref === state.pref) &&
+      (ignore === 'region' || state.region === 'all' || regionOf[x.pref] === state.region) &&
+      (ignore === 'region' || ignore === 'pref' || state.pref === 'all' || x.pref === state.pref) &&
       (ignore === 'env' || state.env === 'all' || x.env.includes(state.env)) &&
       (!!near || !state.q || x.hay.includes(state.q.toLowerCase()));
 
@@ -130,12 +145,15 @@ const courtAreas = courts
       const n = b.querySelector('.n');
       if (n) n.textContent = String(items.filter((x) => ok(x, 'rental') && x.rental).length);
     });
+    root.querySelectorAll<HTMLElement>('[data-pref-row]').forEach((row) => (row.hidden = row.dataset.prefRow !== state.region));
+    const match = (x: Item, key: string, v: string) =>
+      v === 'all' || (key === 'region' ? regionOf[x.pref] === v : key === 'pref' ? x.pref === v : x.env.includes(v));
     root.querySelectorAll<HTMLButtonElement>('.chip[data-key]').forEach((b) => {
-      const key = b.dataset.key as 'pref' | 'env';
+      const key = b.dataset.key as 'region' | 'pref' | 'env';
       const v = b.dataset.value!;
       b.classList.toggle('active', state[key] === v);
       const n = b.querySelector('.n');
-      if (n) n.textContent = String(items.filter((x) => ok(x, key) && (v === 'all' || (key === 'pref' ? x.pref === v : x.env.includes(v)))).length);
+      if (n) n.textContent = String(items.filter((x) => ok(x, key) && match(x, key, v)).length);
     });
     document.getElementById('court-count')!.textContent = String(visible.length);
     if (empty) empty.hidden = visible.length > 0;
@@ -170,7 +188,7 @@ const courtAreas = courts
   function setQuery(v: string) {
     state.geoErr = false;
     const place = findPlace(v, courtAreas);
-    if (place) { state.origin = place; state.q = ''; state.pref = 'all'; }
+    if (place) { state.origin = place; state.q = ''; state.region = 'all'; state.pref = 'all'; }
     else { state.origin = null; state.q = v.trim(); }
     apply();
   }
@@ -180,7 +198,7 @@ const courtAreas = courts
     if (!navigator.geolocation) return fail();
     navigator.geolocation.getCurrentPosition(
       (p) => {
-        Object.assign(state, { origin: { name: 'here', here: true, lat: p.coords.latitude, lng: p.coords.longitude }, geoErr: false, q: '', pref: 'all' });
+        Object.assign(state, { origin: { name: 'here', here: true, lat: p.coords.latitude, lng: p.coords.longitude }, geoErr: false, q: '', region: 'all', pref: 'all' });
         input.value = '';
         apply();
       },
@@ -197,13 +215,15 @@ const courtAreas = courts
     if ((e.target as HTMLElement).closest('.chip[data-toggle="rental"]')) { state.rental = !state.rental; apply(); return; }
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.chip[data-key]');
     if (!b) return;
-    state[b.dataset.key as 'pref' | 'env'] = b.dataset.value!;
+    const key = b.dataset.key as 'region' | 'pref' | 'env';
+    state[key] = b.dataset.value!;
+    if (key === 'region') state.pref = 'all'; // 地方を変えたら都県の指定は外す
     apply();
   });
   document.addEventListener('click', (e) => {
     const t = e.target as HTMLElement;
     if (t.closest('[data-clear-near]')) { Object.assign(state, { origin: null, geoErr: false, q: '' }); input.value = ''; apply(); }
-    if (t.closest('[data-reset]')) { Object.assign(state, { pref: 'all', env: 'all', rental: false, q: '', origin: null, geoErr: false }); input.value = ''; apply(); }
+    if (t.closest('[data-reset]')) { Object.assign(state, { region: 'all', pref: 'all', env: 'all', rental: false, q: '', origin: null, geoErr: false }); input.value = ''; apply(); }
     if (t.closest('#jpBtn, #enBtn')) setTimeout(() => { input.placeholder = input.dataset[lang() === 'en' ? 'phEn' : 'phJa'] ?? ''; apply(); }, 0);
   });
   input.addEventListener('input', () => setQuery(input.value));
@@ -214,7 +234,12 @@ const courtAreas = courts
     const d = (e as CustomEvent<{ q?: string; pref?: string; env?: string; here?: boolean }>).detail;
     if (d.here) { useMyLocation(); scrollToList(); return; }
     if (d.q !== undefined) { input.value = d.q; setQuery(d.q); }
-    if (d.pref) { Object.assign(state, { pref: d.pref, origin: null, q: '' }); input.value = ''; }
+    if (d.pref) {
+      // ?pref=tokyo などは、その地方を選んだうえで都県まで絞る（都県が1つだけの地方なら地方の指定だけで同じ結果）
+      const region = regionOf[d.pref];
+      if (region) Object.assign(state, { region, pref: root.querySelector(`[data-pref-row="${region}"]`) ? d.pref : 'all', origin: null, q: '' });
+      input.value = '';
+    }
     if (d.env) state.env = d.env;
     apply();
     scrollToList();

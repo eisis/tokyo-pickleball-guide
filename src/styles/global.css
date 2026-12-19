@@ -210,6 +210,9 @@ html[lang="en"] .hero h1 { font-family: var(--display); font-weight: 800; letter
 .chip .n:empty { display: none; }
 .chip.active { background: var(--teal-dark); border-color: var(--teal-dark); color: #fff; }
 .chip.active .n { color: inherit; opacity: .75; }
+/* 地方を選んだときに出る都県の段（1段目より控えめに） */
+.pref-chips { flex-basis: 100%; padding-left: 10px; border-left: 2px solid var(--line); }
+.pref-chips .chip { padding: 4px 10px; font-size: .8rem; }
 .finder-meta { margin-left: auto; display: flex; align-items: center; gap: 12px; }
 .count { color: var(--ink-soft); font-size: .85rem; white-space: nowrap; }
 .count b { font-family: var(--display); font-size: 1.15rem; color: var(--navy); }
