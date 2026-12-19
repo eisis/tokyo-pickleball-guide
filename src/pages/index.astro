@@ -10,7 +10,7 @@ import AdSlot from '../components/AdSlot.astro';
 import { ADS } from '../lib/monetize';
 import { getPosts, postUrl, SERIES, START_GUIDE, categoryUrl, type Post } from '../lib/posts';
 import { getUpcomingEvents, upcomingDates, eventUrl } from '../lib/events';
-import { getCourts, PREFECTURES, isPublic, courtUrl } from '../lib/courts';
+import { getCourts, PREFECTURES, REGIONS, regionOf, isPublic, courtUrl, type Region } from '../lib/courts';
 import { SITE } from '../lib/site';
 
 const posts = await getPosts();
@@ -34,9 +34,8 @@ const startGuide = [
 ].slice(0, 6);
 // ④ 連載（表紙・新着に出たものも、連載の棚には並べる）
 const series = posts.filter((p) => p.data.series).slice(0, 4);
-// ⑦ コートレビュー・まとめ
-// 表紙の大きな特集と同じ記事は除く（新着と重なるのはよい）
-const reviews = posts.filter((p) => (p.data.category === 'review' || p.data.category === 'roundup') && p.id !== top[0]?.id).slice(0, 3);
+// ⑦ コートレビュー：「レビューをすべて見る」の一覧と同じ並び（レビュー記事だけ、新しい順）
+const reviews = posts.filter((p) => p.data.category === 'review').slice(0, 3);
 // ⑤ イベント
 const upcoming = (await getUpcomingEvents()).slice(0, 4);
 // LATEST の帯に流す最新情報（記事・近いイベント・新しく開いたコート）。すべて掲載データから作る
@@ -64,10 +63,16 @@ const ticker = [
   ...soonEvents.map(({ e, d }) => ({ tag: 'イベント', text: `${md(d)} ${e.data.title}`, url: eventUrl(e) })),
   ...newCourts.map((c) => ({ tag: 'コート', text: `${c.data.name} オープン`, url: courtUrl(c) })),
 ];
-// ⑥ エリア（コートを掲載している都道府県だけ）
-const areas = (Object.keys(PREFECTURES) as (keyof typeof PREFECTURES)[])
-  .filter((p) => courts.some((c) => c.data.prefecture === p))
-  .map((p) => ({ id: p, ...PREFECTURES[p], count: courts.filter((c) => c.data.prefecture === p).length }));
+// ⑥ エリア：首都圏（サイトの軸）は都県ごと、それ以外は地方ごとにまとめる
+const metroAreas = (Object.keys(PREFECTURES) as (keyof typeof PREFECTURES)[])
+  .filter((p) => regionOf(p) === 'metro')
+  .map((p) => ({ id: p, ...PREFECTURES[p], count: courts.filter((c) => c.data.prefecture === p).length }))
+  .filter((a) => a.count > 0)
+  .sort((a, b) => b.count - a.count);
+const otherRegions = (Object.keys(REGIONS) as Region[])
+  .filter((r) => r !== 'metro')
+  .map((r) => ({ id: r, ...REGIONS[r], count: courts.filter((c) => regionOf(c.data.prefecture) === r).length }))
+  .filter((r) => r.count > 0);
 ---
 
 <Base title="東京発のピックルボール・マガジン｜プロ・ギア・大会・はじめ方・コート情報" description={SITE.description} en mag>
@@ -182,11 +187,19 @@ const areas = (Object.keys(PREFECTURES) as (keyof typeof PREFECTURES)[])
         <button type="submit" data-copy="home.search" data-ja={tx('home.search')} data-en="Search">{tx('home.search')}</button>
       </form>
       <div class="court-band-areas">
-        {areas.map((a) => (
+        {metroAreas.map((a) => (
           <a href={`/areas/${a.id}/`}><b data-ja={a.ja} data-en={a.en}>{a.ja}</b><span>{a.count}</span></a>
         ))}
         <a class="court-band-map" href="/courts/" data-copy="home.open-the-map" data-ja={tx('home.open-the-map')} data-en="Open the map →">{tx('home.open-the-map')}</a>
       </div>
+      {otherRegions.length > 0 && (
+        <div class="court-band-regions">
+          <span class="court-band-regions-label" data-ja="ほかの地域" data-en="Other regions">ほかの地域</span>
+          {otherRegions.map((r) => (
+            <a href={`/courts/?region=${r.id}`}><b data-ja={r.ja} data-en={r.en}>{r.ja}</b><span>{r.count}</span></a>
+          ))}
+        </div>
+      )}
     </div>
   </section>
 

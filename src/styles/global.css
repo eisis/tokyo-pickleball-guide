@@ -856,6 +856,12 @@ body.theme-mag { background: #fff; }
 .court-band-areas a span { font-family: var(--display); font-weight: 800; color: var(--ball); }
 .court-band-areas a:hover { background: rgba(255,255,255,.24); }
 .court-band-areas .court-band-map { background: var(--ball); color: var(--ball-ink); border-color: var(--ball); font-weight: 800; }
+.court-band-areas a { font-size: 1rem; padding: 11px 20px; }
+.court-band-regions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.22); }
+.court-band-regions-label { font-size: .78rem; opacity: .75; margin-right: 2px; }
+.court-band-regions a { display: inline-flex; align-items: baseline; gap: 6px; color: #fff; text-decoration: none; font-size: .86rem; padding: 4px 0; border-bottom: 1px solid transparent; }
+.court-band-regions a span { font-family: var(--display); font-weight: 800; color: var(--ball); font-size: .8rem; }
+.court-band-regions a:hover { border-bottom-color: rgba(255,255,255,.7); }
 
 @media (max-width: 960px) {
   .mag-grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }

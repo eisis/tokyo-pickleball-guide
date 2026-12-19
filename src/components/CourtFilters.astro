@@ -231,7 +231,7 @@ const courtAreas = courts
 
   // ヒーローの検索窓・エリアのタイルなどから条件を受け取る
   window.addEventListener('courts:set', (e) => {
-    const d = (e as CustomEvent<{ q?: string; pref?: string; env?: string; here?: boolean }>).detail;
+    const d = (e as CustomEvent<{ q?: string; pref?: string; region?: string; env?: string; here?: boolean }>).detail;
     if (d.here) { useMyLocation(); scrollToList(); return; }
     if (d.q !== undefined) { input.value = d.q; setQuery(d.q); }
     if (d.pref) {
@@ -240,6 +240,8 @@ const courtAreas = courts
       if (region) Object.assign(state, { region, pref: root.querySelector(`[data-pref-row="${region}"]`) ? d.pref : 'all', origin: null, q: '' });
       input.value = '';
     }
+    // ?region=chubu など、地方だけを選ぶ（トップのエリアボタンから）
+    if (d.region && !d.pref && Object.values(regionOf).includes(d.region)) { Object.assign(state, { region: d.region, pref: 'all', origin: null, q: '' }); input.value = ''; }
     if (d.env) state.env = d.env;
     apply();
     scrollToList();

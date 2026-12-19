@@ -98,6 +98,7 @@ const outdoor = listed.filter((c) => c.data.environment.includes('outdoor')).len
     const init: Record<string, unknown> = {};
     if (u.get('q')) { init.q = u.get('q'); heroInput.value = u.get('q')!; }
     if (u.get('pref')) init.pref = u.get('pref');
+    if (u.get('region')) init.region = u.get('region');
     if (u.get('env')) init.env = u.get('env');
     if (u.get('here')) init.here = true;
     if (Object.keys(init).length) setTimeout(() => send(init), 0);
