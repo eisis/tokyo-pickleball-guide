@@ -14,10 +14,9 @@ sources:
   - { title: "Pickleball.com：MLP Finals on CBS set all-time league viewership record", url: "https://pickleball.com/news/mlp-finals-on-cbs-set-all-time-league-viewership-record" }
   - { title: "The Kitchen：PPA Tour, Major League Pickleball set records for ticket sales, attendance and viewership in 2026（2026年12月17日）", url: "https://thekitchenpickle.com/blogs/news/ppa-tour-major-league-pickleball-2026-record-attendance-ticket-sales-viewership/" }
   - { title: "The Dink：Pro Pickleball's Record 2026: TV Breakthrough Headlines First Year Under Apollo（2026年12月17日）", url: "https://www.thedinkpickleball.com/pro-pickleball-2026-numbers-apollo/" }
-  - { title: "写真：eedgar ivann（Unsplash）", url: "https://unsplash.com/photos/man-playing-pickleball-on-a-court-tn98VMfWXEs" }
 draft: true
 cover: /images/posts/pro-pickleball-2026-records-thumb.jpg
-coverAlt: コートでボールを打ち返すピックルボールの選手と、PPA Tour・MLP・CBSのロゴ
+coverAlt: 観客席に囲まれたPPA Tourのセンターコートで行われるダブルスの試合を上から見た写真
 banner: /images/posts/pro-pickleball-2026-records-banner.jpg
 ---
 
