@@ -16,11 +16,12 @@ sources:
   - { title: "USA Pickleball：Official Rulebook（パドルの大きさ・重さ・認定の決まり）", url: "https://usapickleball.org/docs/rules/USAP-Official-Rulebook.pdf" }
   - { title: "Pickleball.com：Pickleball Paddle Buying Guide: How to Choose the Right Paddle", url: "https://pickleball.com/docs/en/article/pickleball-paddle-buying-guide-how-to-choose-the-right-paddle.html" }
   - { title: "HEAD：How to choose a pickleball paddle", url: "https://www.head.com/en_US/rs/stories/how-to-choose-a-pickleball-paddle" }
+  - { title: "写真：Mason Tuttle（Pexels）", url: "https://www.pexels.com/photo/paddle-and-ball-on-court-17299528/" }
 gear:
   - { label: "ピックルボールのパドル", icon: "paddle", keyword: "ピックルボール パドル", note: "まずは借りて打ってから" }
 draft: true
 cover: /images/posts/how-to-choose-paddle-thumb.jpg
-coverAlt: 形の違う2本のパドルと、定規、ボールをのせたはかりのイラスト
+coverAlt: 青いコートの上に置かれたパドルと黄色いボール
 banner: /images/posts/how-to-choose-paddle-banner.jpg
 ---
 
