@@ -933,5 +933,71 @@
     900
    ]
   }
+ },
+ "ppa-tour-asia-2027-first-stops": {
+  "lines": [
+   [
+    [
+     "PPA Tour Asia",
+     true
+    ]
+   ],
+   [
+    [
+     "2027年は",
+     false
+    ]
+   ],
+   [
+    [
+     "バンコクから",
+     false
+    ]
+   ]
+  ],
+  "sub": "最初の4大会が決定",
+  "thumb": {
+   "src": "/images/posts/ppa-tour-asia-2027-first-stops-thumb.jpg",
+   "box": [
+    0,
+    0,
+    1600,
+    900
+   ]
+  }
+ },
+ "official-balls-2026": {
+  "lines": [
+   [
+    [
+     "プロの",
+     false
+    ],
+    [
+     "試合球",
+     true
+    ],
+    [
+     "は、",
+     false
+    ]
+   ],
+   [
+    [
+     "どのボール？",
+     false
+    ]
+   ]
+  ],
+  "sub": "ツアーごとの公式球",
+  "thumb": {
+   "src": "/images/posts/official-balls-2026-thumb.jpg",
+   "box": [
+    0,
+    0,
+    1600,
+    900
+   ]
+  }
  }
 }
