@@ -19,7 +19,7 @@ sources:
   - { title: "写真：Mason Tuttle（Pexels）", url: "https://www.pexels.com/photo/paddle-and-ball-on-court-17299528/" }
 gear:
   - { label: "ピックルボールのパドル", icon: "paddle", keyword: "ピックルボール パドル", note: "まずは借りて打ってから" }
-draft: true
+draft: false
 cover: /images/posts/how-to-choose-paddle-thumb.jpg
 coverAlt: 青いコートの上に置かれたパドルと黄色いボール
 banner: /images/posts/how-to-choose-paddle-banner.jpg
