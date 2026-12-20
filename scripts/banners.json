@@ -887,7 +887,16 @@
     ]
    ]
   ],
-  "sub": "2027年には初のワールドカップ"
+  "sub": "2027年には初のワールドカップ",
+  "thumb": {
+   "src": "/images/posts/pro-pickleball-2026-records-thumb.jpg",
+   "box": [
+    0,
+    0,
+    1600,
+    900
+   ]
+  }
  },
  "how-to-choose-paddle": {
   "lines": [
@@ -914,6 +923,15 @@
     ]
    ]
   ],
-  "sub": "重さ・形・グリップの太さ"
+  "sub": "重さ・形・グリップの太さ",
+  "thumb": {
+   "src": "/images/posts/how-to-choose-paddle-thumb.jpg",
+   "box": [
+    0,
+    0,
+    1600,
+    900
+   ]
+  }
  }
 }

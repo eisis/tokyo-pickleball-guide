@@ -19,6 +19,8 @@ sources:
 gear:
   - { label: "ピックルボールのパドル", icon: "paddle", keyword: "ピックルボール パドル", note: "まずは借りて打ってから" }
 draft: true
+cover: /images/posts/how-to-choose-paddle-thumb.jpg
+coverAlt: 形の違う2本のパドルと、定規、ボールをのせたはかりのイラスト
 banner: /images/posts/how-to-choose-paddle-banner.jpg
 ---
 

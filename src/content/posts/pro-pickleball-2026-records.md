@@ -15,6 +15,8 @@ sources:
   - { title: "The Kitchen：PPA Tour, Major League Pickleball set records for ticket sales, attendance and viewership in 2026（2026年12月17日）", url: "https://thekitchenpickle.com/blogs/news/ppa-tour-major-league-pickleball-2026-record-attendance-ticket-sales-viewership/" }
   - { title: "The Dink：Pro Pickleball's Record 2026: TV Breakthrough Headlines First Year Under Apollo（2026年12月17日）", url: "https://www.thedinkpickleball.com/pro-pickleball-2026-numbers-apollo/" }
 draft: true
+cover: /images/posts/pro-pickleball-2026-records-thumb.jpg
+coverAlt: 満員の観客席に囲まれたピックルボールのセンターコートと、試合を撮るテレビカメラのイラスト
 banner: /images/posts/pro-pickleball-2026-records-banner.jpg
 ---
 
