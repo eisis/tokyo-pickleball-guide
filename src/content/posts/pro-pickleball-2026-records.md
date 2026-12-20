@@ -17,7 +17,7 @@ sources:
   - { title: "写真：Hanson Lu（Unsplash）", url: "https://unsplash.com/photos/crowd-of-people-cheering-in-stadium-WrNbw7UeNqI" }
 draft: true
 cover: /images/posts/pro-pickleball-2026-records-thumb.jpg
-coverAlt: スタジアムで手を挙げて盛り上がる観客と、MLPとCBSのロゴ
+coverAlt: スタジアムで手を挙げて盛り上がる観客と、PPA Tour・MLP・CBSのロゴ
 banner: /images/posts/pro-pickleball-2026-records-banner.jpg
 ---
 
