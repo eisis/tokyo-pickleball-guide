@@ -5,8 +5,8 @@ from playwright.sync_api import sync_playwright
 P=os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../public/images/posts/')
 D=os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts/')  # playfair-display-latin-400-italic.woff2 を置く（npm pack @fontsource/playfair-display@5.0.0 の files/ から）
 def b64(p): return base64.b64encode(open(p,'rb').read()).decode()
-S=[('tennis','tennis-vs-pickleball','GUIDE','ピックルボールと、<br>テニスの違いは？','テニス経験者がつまずく5つのポイント<br>コート・サーブ・2バウンド・キッチン・点数'),
-   ('paddle','paddle-standard-2029','NEWS','パドルの基準を、<br>世界でひとつに','USA Pickleballと国際連盟GPFが<br>2029年までの3年計画を発表')]
+S=[('records','pro-pickleball-2026-records','NEWS','プロのピックルボール、<br>2026年は記録づくし','テレビ中継は史上最多の79万1,000人<br>2027年には初のワールドカップも'),
+   ('paddle-guide','how-to-choose-paddle','GUIDE','はじめてのパドル、<br>どう選ぶ？','見るのは、重さ・形・グリップの3つだけ<br>初心者向けの目安をまとめました')]
 css=f'''@font-face{{font-family:PF;font-style:italic;src:url(data:font/woff2;base64,{b64(D+'playfair-display-latin-400-italic.woff2')})}}
 *{{margin:0;box-sizing:border-box}}body{{width:1080px;height:1920px;background:#0d2742;position:relative;overflow:hidden;font-family:"Noto Serif CJK JP",serif;color:#f3efe6}}
 .logo{{position:absolute;top:170px;width:100%;text-align:center;font-family:PF;font-style:italic;font-size:68px;color:#f3efe6}}
