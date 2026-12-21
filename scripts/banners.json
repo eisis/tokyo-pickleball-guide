@@ -999,5 +999,65 @@
     900
    ]
   }
+ },
+ "ppa-malibu-showcase-2026": {
+  "lines": [
+   [
+    [
+     "PPA最終戦は",
+     false
+    ]
+   ],
+   [
+    [
+     "新しい顔ぶれ",
+     true
+    ],
+    [
+     "の優勝",
+     false
+    ]
+   ]
+  ],
+  "sub": "マリブ・ショーケース",
+  "thumb": {
+   "src": "/images/posts/ppa-malibu-showcase-2026-thumb.jpg",
+   "box": [
+    0,
+    0,
+    1600,
+    900
+   ]
+  }
+ },
+ "pickleball-singles-rules": {
+  "lines": [
+   [
+    [
+     "シングルス",
+     true
+    ],
+    [
+     "の",
+     false
+    ]
+   ],
+   [
+    [
+     "ルールの違い",
+     false
+    ]
+   ]
+  ],
+  "sub": "サーブの位置と点の数え方",
+  "thumb": {
+   "src": "/images/posts/pickleball-singles-rules-thumb.jpg",
+   "box": [
+    0,
+    0,
+    1600,
+    900
+   ]
+  }
  }
 }
