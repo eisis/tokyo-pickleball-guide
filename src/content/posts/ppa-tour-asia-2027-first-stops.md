@@ -15,10 +15,10 @@ sources:
   - { title: "Pickleball.com：PPA Tour Asia announces LT Pro 48 as official ball（2026年8月25日）", url: "https://pickleball.com/news/ppa-tour-asia-announces-lt-pro-48-as-official-ball" }
   - { title: "PPA Tour Asia：2026 in the Books: Shimabukuro Tops the Medal Ladder（2026年12月4日）", url: "https://www.ppatour-asia.com/2026-in-the-books-shimabukuro-tops-the-medal-ladder/" }
   - { title: "ピックルボール日本連盟：第3回 PJピックルボールチャンピオンシップス2026 開催発表（PR TIMES、2026年9月14日）", url: "https://prtimes.jp/main/html/rd/p/000000029.000144389.html" }
-  - { title: "写真：eedgar ivann（Unsplash）", url: "https://unsplash.com/photos/man-playing-pickleball-on-a-court-tn98VMfWXEs" }
-  - { title: "ロゴ：PPA Tour Asia", url: "https://www.ppatour-asia.com/" }
+  - { title: "画像：PPA Tour Asia（2027年の最初の4大会の告知画像）", url: "https://www.ppatour-asia.com/ppa-tour-asia-reveals-first-four-stops-of-2027/" }
 cover: /images/posts/ppa-tour-asia-2027-first-stops-thumb.jpg
-coverAlt: 夕方のコートで、パドルを低く振ってボールを打とうとする選手（写真：eedgar ivann／Unsplash）。左上にPPA Tour Asiaのロゴ
+coverAlt: PPA Tour Asiaの告知画像。青い背景にPPA TOUR ASIAのロゴと「THE FIRST FOUR SCHEDULE 2027」の文字
+coverFit: contain
 draft: true
 banner: /images/posts/ppa-tour-asia-2027-first-stops-banner.jpg
 ---

@@ -17,10 +17,10 @@ sources:
   - { title: "DUPR：Vulcan V-PRO FLIGHT Named Official Ball of DUPR（2025年7月22日）", url: "https://www.dupr.com/post/vulcan-v-pro-flight-named-official-ball-of-dupr" }
   - { title: "JOOLA：HC-40 Ball 製品ページ", url: "https://joola.com/products/joola-hc-40-ball" }
   - { title: "ピックルボール日本連盟：第3回 PJピックルボールチャンピオンシップス2026 開催発表（PR TIMES、2026年9月14日）", url: "https://prtimes.jp/main/html/rd/p/000000029.000144389.html" }
-  - { title: "写真：Laura Tang（Unsplash）", url: "https://unsplash.com/photos/pickleball-on-blue-and-green-court-9AwSPN41C8U" }
-  - { title: "ロゴ：Carvana PPA Tour、Major League Pickleball", url: "https://www.ppatour.com/" }
+  - { title: "画像：LT Pro 48（運営者提供）", url: "https://news.lifetime.life/2026-04-29-Life-Times-LT-Pro-48-Pickleball-Named-Official-Ball-of-Major-League-Pickleball-2026-Season-Kicks-off-in-Dallas-May-22" }
+  - { title: "ロゴ：Carvana PPA Tour、Major League Pickleball、PPA Tour Asia", url: "https://www.ppatour.com/" }
 cover: /images/posts/official-balls-2026-thumb.jpg
-coverAlt: 青と緑のコートのライン際に置かれた、穴のあいた黄色いピックルボール（写真：Laura Tang／Unsplash）。左上にPPA TourとMLPのロゴ
+coverAlt: Life Timeの黄緑色のボール「LT Pro 48」が3つ並んだ写真。下の帯に、公式球として使うPPA Tour、MLP、PPA Tour Asiaのロゴ
 draft: true
 banner: /images/posts/official-balls-2026-banner.jpg
 ---
