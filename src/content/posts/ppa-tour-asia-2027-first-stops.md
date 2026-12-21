@@ -16,9 +16,9 @@ sources:
   - { title: "PPA Tour Asia：2026 in the Books: Shimabukuro Tops the Medal Ladder（2026年12月4日）", url: "https://www.ppatour-asia.com/2026-in-the-books-shimabukuro-tops-the-medal-ladder/" }
   - { title: "ピックルボール日本連盟：第3回 PJピックルボールチャンピオンシップス2026 開催発表（PR TIMES、2026年9月14日）", url: "https://prtimes.jp/main/html/rd/p/000000029.000144389.html" }
   - { title: "写真：eedgar ivann（Unsplash）", url: "https://unsplash.com/photos/man-playing-pickleball-on-a-court-tn98VMfWXEs" }
-  - { title: "ロゴ：Carvana PPA Tour", url: "https://www.ppatour.com/" }
+  - { title: "ロゴ：PPA Tour Asia", url: "https://www.ppatour-asia.com/" }
 cover: /images/posts/ppa-tour-asia-2027-first-stops-thumb.jpg
-coverAlt: 夕方のコートで、パドルを低く振ってボールを打とうとする選手（写真：eedgar ivann／Unsplash）。左上にPPA Tourのロゴ
+coverAlt: 夕方のコートで、パドルを低く振ってボールを打とうとする選手（写真：eedgar ivann／Unsplash）。左上にPPA Tour Asiaのロゴ
 draft: true
 banner: /images/posts/ppa-tour-asia-2027-first-stops-banner.jpg
 ---
