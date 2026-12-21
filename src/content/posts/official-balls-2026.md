@@ -21,7 +21,7 @@ sources:
   - { title: "ロゴ：Carvana PPA Tour、Major League Pickleball、PPA Tour Asia", url: "https://www.ppatour.com/" }
 cover: /images/posts/official-balls-2026-thumb.jpg
 coverAlt: Life Timeの黄緑色のボール「LT Pro 48」が3つ並んだ写真。上の帯に、公式球として使うPPA Tour、MLP、PPA Tour Asiaのロゴ
-draft: true
+draft: false
 banner: /images/posts/official-balls-2026-banner.jpg
 ---
 

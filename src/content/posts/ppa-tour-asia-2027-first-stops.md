@@ -19,7 +19,7 @@ sources:
 cover: /images/posts/ppa-tour-asia-2027-first-stops-thumb.jpg
 coverAlt: PPA Tour Asiaの告知画像。青い背景にPPA TOUR ASIAのロゴと「THE FIRST FOUR SCHEDULE 2027」の文字
 coverFit: contain
-draft: true
+draft: false
 banner: /images/posts/ppa-tour-asia-2027-first-stops-banner.jpg
 ---
 
