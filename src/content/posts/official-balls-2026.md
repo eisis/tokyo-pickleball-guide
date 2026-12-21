@@ -20,7 +20,7 @@ sources:
   - { title: "画像：LT Pro 48（運営者提供）", url: "https://news.lifetime.life/2026-04-29-Life-Times-LT-Pro-48-Pickleball-Named-Official-Ball-of-Major-League-Pickleball-2026-Season-Kicks-off-in-Dallas-May-22" }
   - { title: "ロゴ：Carvana PPA Tour、Major League Pickleball、PPA Tour Asia", url: "https://www.ppatour.com/" }
 cover: /images/posts/official-balls-2026-thumb.jpg
-coverAlt: Life Timeの黄緑色のボール「LT Pro 48」が3つ並んだ写真。下の帯に、公式球として使うPPA Tour、MLP、PPA Tour Asiaのロゴ
+coverAlt: Life Timeの黄緑色のボール「LT Pro 48」が3つ並んだ写真。上の帯に、公式球として使うPPA Tour、MLP、PPA Tour Asiaのロゴ
 draft: true
 banner: /images/posts/official-balls-2026-banner.jpg
 ---
