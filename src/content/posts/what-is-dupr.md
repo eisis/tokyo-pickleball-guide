@@ -16,7 +16,7 @@ sources:
   - { title: "ロゴ：DUPR", url: "https://www.dupr.com/" }
 cover: /images/posts/what-is-dupr-thumb.jpg
 coverAlt: 青いグラデーションの地に、白い文字で「DUPR」のロゴ
-draft: true
+draft: false
 banner: /images/posts/what-is-dupr-banner.jpg
 ---
 
