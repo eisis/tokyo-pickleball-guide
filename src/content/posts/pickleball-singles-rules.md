@@ -12,9 +12,9 @@ sources:
   - { title: "USA Pickleball：Pickleball Scoring & Positioning（Singles Scoring）", url: "https://usapickleball.org/pickleball-basics/scoring-position" }
   - { title: "USA Pickleball：Rules Summary（Rev. 1/1/2025）", url: "https://usapickleball.org/what-is-pickleball/official-rules/rules-summary/" }
   - { title: "USA Pickleball：Provisional Approval of Rally Scoring For Singles（2024年5月30日）", url: "https://usapickleball.org/news/provisional-approval-of-rally-scoring-for-singles" }
-  - { title: "写真：Mason Tuttle（Pexels）", url: "https://www.pexels.com/photo/ball-and-paddle-on-court-17299534/" }
+  - { title: "写真：Jessie Kiermayr（Pexels）", url: "https://www.pexels.com/photo/nighttime-pickleball-match-in-scottsdale-35688546/" }
 cover: /images/posts/pickleball-singles-rules-thumb.jpg
-coverAlt: 青いコートの上に置かれた黒いパドルと黄色いボール。手前にネットがぼやけて写っている
+coverAlt: 夜のコートで1対1で打ち合う2人。手前の選手の背中越しに、ネットの向こうで構える相手と飛んでいくボールが見える（アメリカ・スコッツデール）
 draft: true
 banner: /images/posts/pickleball-singles-rules-banner.jpg
 ---
