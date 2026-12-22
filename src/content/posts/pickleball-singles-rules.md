@@ -15,7 +15,7 @@ sources:
   - { title: "写真：Jessie Kiermayr（Pexels）", url: "https://www.pexels.com/photo/nighttime-pickleball-match-in-scottsdale-35688546/" }
 cover: /images/posts/pickleball-singles-rules-thumb.jpg
 coverAlt: 夜のコートで1対1で打ち合う2人。手前の選手の背中越しに、ネットの向こうで構える相手と飛んでいくボールが見える（アメリカ・スコッツデール）
-draft: true
+draft: false
 banner: /images/posts/pickleball-singles-rules-banner.jpg
 ---
 
