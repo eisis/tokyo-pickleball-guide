@@ -1059,5 +1059,69 @@
     900
    ]
   }
+ },
+ "pickleball-awards-japan-2026": {
+  "lines": [
+   [
+    [
+     "2026年の",
+     false
+    ],
+    [
+     "MVP",
+     true
+    ],
+    [
+     "は",
+     false
+    ]
+   ],
+   [
+    [
+     "藤原里華と吉田祐太",
+     false
+    ]
+   ]
+  ],
+  "sub": "PICKLEBALL AWARDS JAPAN 2026",
+  "thumb": {
+   "src": "/images/posts/pickleball-awards-japan-2026-thumb.jpg",
+   "box": [
+    0,
+    0,
+    1600,
+    900
+   ]
+  }
+ },
+ "what-is-dupr": {
+  "lines": [
+   [
+    [
+     "DUPR",
+     true
+    ],
+    [
+     "って",
+     false
+    ]
+   ],
+   [
+    [
+     "何の数字？",
+     false
+    ]
+   ]
+  ],
+  "sub": "レベルの見方",
+  "thumb": {
+   "src": "/images/posts/what-is-dupr-thumb.jpg",
+   "box": [
+    0,
+    0,
+    1600,
+    900
+   ]
+  }
  }
 }
