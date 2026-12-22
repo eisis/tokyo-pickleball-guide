@@ -15,7 +15,7 @@ sources:
   - { title: "画像：PICKLEBALL AWARDS JAPAN 2026（株式会社ピックルボールワン）", url: "https://pickleballawardsjapan.pickle-one.com/nominees/" }
 cover: /images/posts/pickleball-awards-japan-2026-thumb.jpg
 coverAlt: PICKLEBALL AWARDS JAPAN 2026の告知画像。星空と青く光る地球の上に、金色のボールのマークと「PICKLEBALL AWARDS JAPAN 2026」「SAVE THE DATE | 2026.12.20」の文字
-draft: true
+draft: false
 banner: /images/posts/pickleball-awards-japan-2026-banner.jpg
 ---
 
