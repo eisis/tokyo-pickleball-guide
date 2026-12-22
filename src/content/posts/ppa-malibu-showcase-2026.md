@@ -14,10 +14,10 @@ sources:
   - { title: "PickleballTournaments.com：PPA Tour: Veolia Malibu Showcase（Winners Circle）", url: "https://pickleballtournaments.com/tournaments/ppa-tour-veolia-malibu-showcase/winners-circle" }
   - { title: "The Dink：PPA Malibu Showcase Recap（2026年12月）", url: "https://www.thedinkpickleball.com/ppa-malibu-showcase-recap-from-qualifiers-to-champions-new-stars-emerge-in-the-2026-finale/" }
   - { title: "Pickleballer：Veolia Malibu Showcase 2026 Finals: Matchups, Times and TV", url: "https://pickleballer.world/stories/malibu-championship-sunday-five-finals-first-time-champions-times-tv/" }
-  - { title: "写真：Mason Tuttle（Pexels）", url: "https://www.pexels.com/photo/ping-pong-paddle-and-ball-next-to-net-17299530/" }
-  - { title: "ロゴ：Carvana PPA Tour", url: "https://www.ppatour.com/" }
+  - { title: "写真：RDNE Stock project（Pexels）", url: "https://www.pexels.com/photo/el-matador-state-beach-malibu-ca-8437987/" }
+  - { title: "ロゴ：Veolia Malibu Showcase（Carvana PPA Tour）", url: "https://www.ppatour.com/" }
 cover: /images/posts/ppa-malibu-showcase-2026-thumb.jpg
-coverAlt: 青いコートのネット際に立てかけた黒いパドルと黄色いボール。左上に紺の帯とCarvana PPA Tourのロゴ
+coverAlt: マリブのエル・マタドール州立ビーチ。崖の上から見下ろした砂浜と岩、打ち寄せる波。左にVeolia Malibu Showcase（PPA 500）の大会ロゴ
 draft: true
 banner: /images/posts/ppa-malibu-showcase-2026-banner.jpg
 ---
