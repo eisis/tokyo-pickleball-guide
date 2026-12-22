@@ -18,7 +18,7 @@ sources:
   - { title: "ロゴ：Veolia Malibu Showcase（Carvana PPA Tour）", url: "https://www.ppatour.com/" }
 cover: /images/posts/ppa-malibu-showcase-2026-thumb.jpg
 coverAlt: 高台から見下ろしたマリブの海岸線。弓なりに続く砂浜と青い海、奥に山並み。左にVeolia Malibu Showcase（PPA 500）の大会ロゴ
-draft: true
+draft: false
 banner: /images/posts/ppa-malibu-showcase-2026-banner.jpg
 ---
 
