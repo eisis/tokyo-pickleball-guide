@@ -13,9 +13,9 @@ sources:
   - { title: "DUPR：What Is DUPR? Your Pickleball Rating, Explained（2026年7月14日）", url: "https://www.dupr.com/post/what-is-a-dupr-rating" }
   - { title: "DUPR：Pickleball Ratings Explained（2026年12月更新）", url: "https://www.dupr.com/post/pickleball-ratings-explained-how-skill-levels-are-calculated" }
   - { title: "PR TIMES：アメリカ発・急拡大リーグ「MiLP」日本初上陸 ピックルボールジャパンが独占ライセンス取得（一般財団法人ピックルボール日本連盟、2026年5月14日）", url: "https://prtimes.jp/main/html/rd/p/000000024.000144389.html" }
-  - { title: "写真：Sanket Mishra（Pexels）", url: "https://www.pexels.com/photo/young-man-posing-with-pickleball-paddle-on-court-37390157/" }
+  - { title: "ロゴ：DUPR", url: "https://www.dupr.com/" }
 cover: /images/posts/what-is-dupr-thumb.jpg
-coverAlt: 晴れた日の屋外コートで、紫色のパドルを胸の前に持ってほほえむ男性。後ろには緑のフェンスと木々
+coverAlt: 青いグラデーションの地に、白い文字で「DUPR」のロゴ
 draft: true
 banner: /images/posts/what-is-dupr-banner.jpg
 ---

@@ -12,9 +12,9 @@ sources:
   - { title: "PR TIMES：「PICKLEBALL AWARDS JAPAN 2026」受賞結果を発表（株式会社ピックルボールワン、2026年12月22日）", url: "https://prtimes.jp/main/html/rd/p/000000035.000133975.html" }
   - { title: "PR TIMES：ピックルボールワン、『PICKLEBALL AWARDS JAPAN 2026』を2026年12月20日(日)に開催（2026年7月16日）", url: "https://prtimes.jp/main/html/rd/p/000000027.000133975.html" }
   - { title: "PICKLEBALL AWARDS JAPAN 公式ノミネートページ", url: "https://pickleballawardsjapan.pickle-one.com/nominees/" }
-  - { title: "写真：HONG SON（Pexels）", url: "https://www.pexels.com/photo/woman-playing-pickleball-in-indoor-court-32975182/" }
+  - { title: "画像：PICKLEBALL AWARDS JAPAN 2026（株式会社ピックルボールワン）", url: "https://pickleballawardsjapan.pickle-one.com/nominees/" }
 cover: /images/posts/pickleball-awards-japan-2026-thumb.jpg
-coverAlt: 緑の壁に囲まれた屋内コートで、女性がフォアハンドでボールを打ち返す瞬間。ボールはパドルの上を飛んでいる
+coverAlt: PICKLEBALL AWARDS JAPAN 2026の告知画像。星空と青く光る地球の上に、金色のボールのマークと「PICKLEBALL AWARDS JAPAN 2026」「SAVE THE DATE | 2026.12.20」の文字
 draft: true
 banner: /images/posts/pickleball-awards-japan-2026-banner.jpg
 ---
