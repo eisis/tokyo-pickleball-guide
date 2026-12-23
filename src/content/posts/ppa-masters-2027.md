@@ -1,0 +1,50 @@
+---
+title: PPA Tourの2027年は、1月11日の「マスターズ」から｜シーズン最初のメジャー大会、見どころと日本からの見方
+description: アメリカのプロツアーPPA Tourの2027年は、1月11日〜17日にカリフォルニア州ランチョミラージュで開かれる「Carvana Pickleball Masters」から本格的に始まります。どんな大会なのか、日本時間で決勝はいつなのかをまとめました。
+publishedAt: 2026-12-24
+category: news
+tags: [海外, PPA Tour, 大会, プロ選手, 観戦]
+points:
+  - 2027年のPPA Tour最初のメジャー大会「Carvana Pickleball Masters」は1月11日〜17日、ランチョミラージュのミッションヒルズ・カントリークラブで開催
+  - 優勝すると各種目2,000ポイント。公式は「すべての第1シードがエントリー」と案内している
+  - 決勝の日の第1試合は現地1月17日午前11時、日本時間では1月18日（月）午前4時
+sources:
+  - { title: "Carvana PPA Tour：Carvana Pickleball Masters 2027 大会ページ", url: "https://www.ppatour.com/events/2027/carvana-pickleball-masters/" }
+  - { title: "Carvana PPA Tour：大会日程（Events）", url: "https://www.ppatour.com/events/" }
+  - { title: "Carvana PPA Tour：Newsroom（2026年12月の記事一覧）", url: "https://www.ppatour.com/news/" }
+  - { title: "Carvana PPA Tour：Championship Sunday Standout Stats from the Veolia Malibu Showcase（2026年12月21日）", url: "https://www.ppatour.com/championship-sunday-standout-stats-from-the-veolia-malibu-showcase/" }
+  - { title: "写真：Daniel Gomez（Unsplash）", url: "https://unsplash.com/photos/pickleball-players-on-blue-court-GmkIC2N8lwE" }
+  - { title: "ロゴ：PPA Tour（公式サイトのロゴ画像）", url: "https://www.ppatour.com/" }
+cover: /images/posts/ppa-masters-2027-thumb.jpg
+coverAlt: 真上から撮った青いピックルボールコートで、4人がダブルスをしている。下の紺の帯にCarvana PPA Tourの白いロゴ
+draft: true
+banner: /images/posts/ppa-masters-2027-banner.jpg
+---
+
+アメリカのプロツアー「PPA Tour」の2027年シーズンは、1月11日から17日までカリフォルニア州ランチョミラージュで開かれる「Carvana Pickleball Masters」で本格的に始まります。ツアーの中でいちばん格の高い「メジャー」の大会で、優勝すると各種目で2,000ポイントが入ります（[PPA Tour](https://www.ppatour.com/events/2027/carvana-pickleball-masters/)）。年が明けてすぐに、世界のトップ選手がそろう大会です。
+
+## どんな大会なのか
+
+会場は、ランチョミラージュのミッションヒルズ・カントリークラブです。PPA Tourの大会は格によってポイントが違い、ふだんの「オープン」は500〜1,000ポイント、「カップ」は1,500ポイント。マスターズはその上の「メジャー」にあたり、公式は1つの大会で年間のポイント争いを大きく動かせる、と説明しています（[PPA Tour](https://www.ppatour.com/events/2027/carvana-pickleball-masters/)）。
+
+大会ページには「すべての第1シードがエントリーしている」と書かれていて、男女シングルス、男女ダブルス、混合ダブルスの5種目で、上位40人以上の選手がそろうとされています。12月のマリブ大会はトップ選手の多くが休みをとり、初優勝の選手が次々に生まれました（[PPA Tour](https://www.ppatour.com/championship-sunday-standout-stats-from-the-veolia-malibu-showcase/)）。マリブで名前を上げた若手が、主力のそろう舞台でどこまで戦えるかも見どころです。マリブの結果は[PPA Tourの2026年最終戦の記事](/blog/ppa-malibu-showcase-2026/)にまとめています。
+
+## 1週間の流れ
+
+1週間の中身は、プロの試合だけではありません。初日の1月11日はアマチュアとジュニアの部、12日はシニアのオープン部門とプロの予選です。プロの本戦は13日の32強から始まり、14日に16強、15日に準々決勝、16日に準決勝、そして17日の日曜日が決勝の日です（[PPA Tour](https://www.ppatour.com/events/2027/carvana-pickleball-masters/)）。
+
+アマチュアの部はプロと同じコートで、腕前と年齢ごとにトーナメントが組まれます。PPA Tourの大会はどこもこの形で、トップ選手の試合を見に来た人が、同じ会場で自分も試合に出られるのがアメリカのピックルボールらしいところです。
+
+## 日本から見るなら
+
+公式の案内では、すべてのコートの試合がPPA Tourの配信サービス「PickleballTV」でライブ配信され、注目の試合はアメリカの全国放送でも中継されます。放送の時間は大会が近づいてから発表されます（[PPA Tour](https://www.ppatour.com/events/2027/carvana-pickleball-masters/)）。
+
+時差には注意が必要です。ランチョミラージュは日本より17時間遅れているので、決勝の日の第1試合（現地1月17日午前11時）は、日本時間では1月18日の月曜日、午前4時になります。準決勝までの日も、現地の午前10時の第1試合は日本時間の翌日午前3時。リアルタイムで見るのは早起きが必要なので、平日は配信の見逃しで追いかけるのが現実的かもしれません。プロの試合の視聴者がどれだけ増えているかは、[プロのピックルボール、2026年は記録づくし](/blog/pro-pickleball-2026-records/)で紹介しました。
+
+アジアでは、マスターズのすぐあと、1月27日から31日にバンコクでPPA Tour Asiaの大会が予定されています（[PPA Tour](https://www.ppatour.com/events/)）。アジアのツアーの2027年の日程と、日本での開催がまだ発表されていないことは、[PPA Tour Asia、2027年は1月のバンコクから](/blog/ppa-tour-asia-2027-first-stops/)に書きました。
+
+## 試合を見る前に知っておくと楽しいこと
+
+プロの試合を見ると、ネット際で山なりのボールを落とし合う時間がとても長いことに驚くはずです。あれは「ディンク」と呼ばれる打ち合いで、強く打った方が負けやすいピックルボールならではの駆け引きです。理由は[ピックルボールは、強く打った方が負ける？](/blog/dink-strategy/)で絵を使って説明しています。点数の「0-0-2」のような呼び方がわからないときは、[ダブルスの点数と立つ場所の記事](/blog/doubles-scoring/)を先に読んでおくと、配信がぐっと見やすくなります。
+
+選手の顔ぶれを知りたい人には、連載のPLAYER FILEもおすすめです。世界1位の[ベン・ジョンズ](/blog/ben-johns/)や[アンナ・リー・ウォーターズ](/blog/anna-leigh-waters/)のこれまでを知ってから見ると、同じ1点にも物語が見えてきます。見ているうちに自分でも打ちたくなったら、[東京近郊のコート一覧](/courts/)や[今週行けるイベント](/this-week/)から探してみてください。

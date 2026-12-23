@@ -1123,5 +1123,62 @@
     900
    ]
   }
+ },
+ "ppa-masters-2027": {
+  "lines": [
+   [
+    [
+     "PPAの2027年は",
+     false
+    ]
+   ],
+   [
+    [
+     "マスターズ",
+     true
+    ],
+    [
+     "から",
+     false
+    ]
+   ]
+  ],
+  "sub": "1月11日開幕、シーズン最初のメジャー",
+  "thumb": {
+   "src": "/images/posts/ppa-masters-2027-thumb.jpg",
+   "box": [
+    0,
+    0,
+    1600,
+    900
+   ]
+  }
+ },
+ "catherine-parenteau": {
+  "lines": [
+   [
+    [
+     "始めて半年で",
+     false
+    ]
+   ],
+   [
+    [
+     "全米オープン",
+     true
+    ]
+   ]
+  ],
+  "sub": "キャサリン・パレントー",
+  "label": "PLAYER FILE",
+  "thumb": {
+   "src": "/images/posts/catherine-parenteau-thumb.jpg",
+   "box": [
+    0,
+    0,
+    1600,
+    900
+   ]
+  }
  }
 }
