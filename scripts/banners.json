@@ -1240,5 +1240,69 @@
     900
    ]
   }
+ },
+ "pj-tournaments-2027-early": {
+  "lines": [
+   [
+    [
+     "2027年の",
+     false
+    ]
+   ],
+   [
+    [
+     "国内大会は",
+     false
+    ]
+   ],
+   [
+    [
+     "宮崎と大阪から",
+     true
+    ]
+   ]
+  ],
+  "sub": "春までの日程と出るための準備",
+  "thumb": {
+   "src": "/images/posts/pj-tournaments-2027-early-thumb.jpg",
+   "box": [
+    0,
+    0,
+    1600,
+    900
+   ]
+  }
+ },
+ "pickleball-serve-rules": {
+  "lines": [
+   [
+    [
+     "サーブの",
+     false
+    ]
+   ],
+   [
+    [
+     "ルールは",
+     false
+    ]
+   ],
+   [
+    [
+     "どこまで？",
+     true
+    ]
+   ]
+  ],
+  "sub": "ボレーサーブとドロップサーブ",
+  "thumb": {
+   "src": "/images/posts/pickleball-serve-rules-thumb.jpg",
+   "box": [
+    0,
+    0,
+    1600,
+    900
+   ]
+  }
  }
 }
