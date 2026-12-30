@@ -11,9 +11,9 @@ points:
 sources:
   - { title: "USA Pickleball 2026 Official Rulebook（Pickleball Canada 掲載版）", url: "https://pickleballcanada.org/wp-content/uploads/2026/03/2026-Official-Rulebook-EN.pdf" }
   - { title: "USA Pickleball：Rules Summary", url: "https://usapickleball.org/what-is-pickleball/official-rules/rules-summary/" }
-  - { title: "写真：Abdulaziz hasan（Pexels）", url: "https://www.pexels.com/photo/pickleball-paddle-and-ball-on-court-38208389/" }
+  - { title: "写真：Laura Tang（Unsplash）", url: "https://unsplash.com/photos/pickleball-on-blue-and-green-court-9AwSPN41C8U" }
 cover: /images/posts/pickleball-line-calls-thumb.jpg
-coverAlt: 緑のコートの白いラインの角に、紫のパドルと黄色いボールが置かれている
+coverAlt: 紺と緑のコートで、白いラインが交わる角のすぐ内側に、黄緑色のボールが一つ落ちている
 draft: true
 banner: /images/posts/pickleball-line-calls-banner.jpg
 ---
