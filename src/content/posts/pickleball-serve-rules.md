@@ -11,9 +11,9 @@ points:
 sources:
   - { title: "USA Pickleball 2026 Official Rulebook（Pickleball Canada 掲載版）", url: "https://pickleballcanada.org/wp-content/uploads/2026/03/2026-Official-Rulebook-EN.pdf" }
   - { title: "USA Pickleball 2026 Rulebook Change Document（Pickleball Canada 掲載版）", url: "https://pickleballcanada.org/wp-content/uploads/2026/04/2026-Rulebook-Change-Document-EN.pdf" }
-  - { title: "写真：Anh Lee（Pexels）", url: "https://www.pexels.com/photo/pickleball-player-action-shot-in-hanoi-29439364/" }
+  - { title: "写真：Jessie Kiermayr（Pexels）", url: "https://www.pexels.com/photo/35775704/" }
 cover: /images/posts/pickleball-serve-rules-thumb.jpg
-coverAlt: 黒いTシャツの男性が、左手から黄緑色のボールを落とし、右手のパドルを後ろに引いて打とうとしている
+coverAlt: 夜のコートで、水色のTシャツの男性が片手にボールを持って前に差し出し、もう片方の手に赤いパドルを下げてサーブの構えをしている
 draft: true
 banner: /images/posts/pickleball-serve-rules-banner.jpg
 ---
