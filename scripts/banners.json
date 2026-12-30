@@ -1304,5 +1304,69 @@
     900
    ]
   }
+ },
+ "usa-pickleball-rules-2027": {
+  "lines": [
+   [
+    [
+     "2027年の",
+     false
+    ]
+   ],
+   [
+    [
+     "公式ルール",
+     true
+    ]
+   ],
+   [
+    [
+     "何が変わる？",
+     false
+    ]
+   ]
+  ],
+  "sub": "ラリーの合間のアドバイスOKに",
+  "thumb": {
+   "src": "/images/posts/usa-pickleball-rules-2027-thumb.jpg",
+   "box": [
+    0,
+    0,
+    1600,
+    900
+   ]
+  }
+ },
+ "federico-staksrud": {
+  "lines": [
+   [
+    [
+     "大学テニスから",
+     false
+    ]
+   ],
+   [
+    [
+     "シングルスの",
+     false
+    ]
+   ],
+   [
+    [
+     "頂点へ",
+     true
+    ]
+   ]
+  ],
+  "sub": "フェデリコ・スタクスルド",
+  "thumb": {
+   "src": "/images/posts/federico-staksrud-thumb.jpg",
+   "box": [
+    0,
+    0,
+    1600,
+    900
+   ]
+  }
  }
 }
