@@ -14,7 +14,7 @@ sources:
   - { title: "写真：Laura Tang（Unsplash）", url: "https://unsplash.com/photos/pickleball-on-blue-and-green-court-9AwSPN41C8U" }
 cover: /images/posts/pickleball-line-calls-thumb.jpg
 coverAlt: 紺と緑のコートで、白いラインが交わる角のすぐ内側に、黄緑色のボールが一つ落ちている
-draft: true
+draft: false
 banner: /images/posts/pickleball-line-calls-banner.jpg
 ---
 
