@@ -1174,10 +1174,10 @@
   "thumb": {
    "src": "/images/posts/catherine-parenteau-thumb.jpg",
    "box": [
+    60,
     0,
-    0,
-    1600,
-    900
+    984,
+    520
    ]
   }
  },

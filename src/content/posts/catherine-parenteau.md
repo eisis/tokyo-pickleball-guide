@@ -13,10 +13,9 @@ sources:
   - { title: "Carvana PPA Tour：Catherine Parenteau 選手プロフィール", url: "https://www.ppatour.com/athletes/catherine-parenteau/" }
   - { title: "Major League Pickleball：Catherine Parenteau 選手ページ", url: "https://majorleaguepickleball.com/players/catherine-parenteau" }
   - { title: "Carvana PPA Tour：Carvana Pickleball Masters 2027 大会ページ", url: "https://www.ppatour.com/events/2027/carvana-pickleball-masters/" }
-  - { title: "写真：eedgar ivann（Unsplash）", url: "https://unsplash.com/photos/man-playing-pickleball-on-a-court-tn98VMfWXEs" }
 cover: /images/posts/catherine-parenteau-thumb.jpg
-coverAlt: 夕方の屋外コートで、低く弾んだ黄色いボールにフォアハンドで手を伸ばす選手の脚と、紫の縁のパドル
-draft: true
+coverAlt: 青いコートの上で、白いキャップに青いウェアのキャサリン・パレントー選手が拳を握ってガッツポーズをしている
+draft: false
 banner: /images/posts/catherine-parenteau-banner.jpg
 ---
 
