@@ -19,7 +19,7 @@ sources:
   - { title: "イラスト：ChatGPTで作成（Pickleball Tokyo）", url: "https://www.pickleball-tokyo.com/" }
 cover: /images/posts/pj-tournaments-2027-early-thumb.jpg
 coverAlt: 日本列島のイラスト。九州の熊本と宮崎、大阪、新潟に黄色い印があり、点線でつながっている。周りにお城や橋、海辺の景色、ベンチに置かれたパドルとボール、ピックルボールのコート
-draft: true
+draft: false
 banner: /images/posts/pj-tournaments-2027-early-banner.jpg
 ---
 
