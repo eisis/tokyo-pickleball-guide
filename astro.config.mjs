@@ -33,6 +33,7 @@ const draftPosts = new Set(
 const hideFromSitemap = (page) => {
   const path = new URL(page).pathname;
   if (/^\/(my-paddle|tokushoho|contact|edit)\/$/.test(path)) return true; // 準備中・問い合わせ・編集モードの入口
+  if (/^\/blog\/tag\//.test(path)) return true; // タグ一覧は記事カードを並べただけなので検索・サイトマップに出さない（AdSense の「有用性の低いコンテンツ」対策）
   const b = path.match(/^\/blog\/([^/]+)\/$/);
   if (b && draftPosts.has(decodeURIComponent(b[1]))) return true;
   const c = path.match(/^\/courts\/([^/]+)\/$/);
