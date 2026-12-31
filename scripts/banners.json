@@ -1368,5 +1368,31 @@
     900
    ]
   }
+ },
+ "pj-championships-2026-numbers": {
+  "lines": [
+   [
+    [
+     "有明の全国大会に",
+     false
+    ]
+   ],
+   [
+    [
+     "2,122人",
+     true
+    ]
+   ]
+  ],
+  "sub": "PJチャンピオンシップス2026",
+  "thumb": {
+   "src": "/images/posts/pj-championships-2026-numbers-thumb.jpg",
+   "box": [
+    0,
+    0,
+    1600,
+    900
+   ]
+  }
  }
 }
