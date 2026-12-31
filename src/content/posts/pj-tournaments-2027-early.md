@@ -6,12 +6,15 @@ category: news
 tags: [国内大会, ピックルボール日本連盟, 大阪, DUPR, 2027年]
 points:
   - 2027年の連盟主催大会は、1月9日〜11日の宮崎、1月21日〜24日の大阪、2月の熊本、3月の新潟と続く
-  - 大阪の「NANKAI OSAKA OPEN 2027」は屋内12面。申し込みは2027年1月8日23時59分まで、先着順
+  - 申し込みは大会ごとに別。大阪は2027年1月8日、熊本は2月12日まで。新潟は1月18日から受付
   - 出るには連盟の個人会員登録とDUPRのIDが必要。レーティングがなくても参加できる
 sources:
   - { title: "ピックルボール日本連盟：NANKAI OSAKA OPEN 2027 大会ページ", url: "https://japanpickleball.org/nankai-esaka-open-2027/" }
   - { title: "ピックルボール日本連盟：大会一覧・年間スケジュール", url: "https://japanpickleball.org/tournaments/" }
   - { title: "ピックルボール日本連盟：大会情報のお知らせ一覧", url: "https://japanpickleball.org/news/tournaments/" }
+  - { title: "ピックルボール日本連盟：PJ PICKLY TOP TOUR T9 MIYAZAKI THE FINALS 大会ページ", url: "https://japanpickleball.org/t9-miyazaki/" }
+  - { title: "ピックルボール日本連盟：全農エネルギー KUMAMOTO OPEN 2027 大会ページ", url: "https://japanpickleball.org/kumamoto-open-2027/" }
+  - { title: "ピックルボール日本連盟：ハードオフ NIIGATA OPEN 2027 大会ページ", url: "https://japanpickleball.org/niigata-open-2027/" }
   - { title: "PR TIMES：第3回 PJピックルボールチャンピオンシップス2026 開催発表（ピックルボール日本連盟、2026年9月14日）", url: "https://prtimes.com/main/html/rd/p/000000029.000144389.html" }
   - { title: "イラスト：ChatGPTで作成（Pickleball Tokyo）", url: "https://www.pickleball-tokyo.com/" }
 cover: /images/posts/pj-tournaments-2027-early-thumb.jpg
@@ -20,24 +23,26 @@ draft: true
 banner: /images/posts/pj-tournaments-2027-early-banner.jpg
 ---
 
-2027年の日本のピックルボールは、1月の宮崎と大阪の大会から始まります。ピックルボール日本連盟（Pickleball Japan、PJ）の大会一覧には、春までに宮崎、大阪、熊本、新潟の4大会が開催決定として並んでいます（[ピックルボール日本連盟 大会一覧](https://japanpickleball.org/tournaments/)）。いま申し込みを受け付けているのは1月の大阪の大会で、締め切りは2027年1月8日です。
+2027年の日本のピックルボールは、1月の宮崎と大阪の大会から始まります。ピックルボール日本連盟（Pickleball Japan、PJ）の大会一覧には、春までに宮崎、大阪、熊本、新潟の4大会が開催決定として並んでいます（[ピックルボール日本連盟 大会一覧](https://japanpickleball.org/tournaments/)）。申し込みは大会ごとに別々で、いま受け付けているのは大阪（1月8日まで）と熊本（2月12日まで）です。
 
 ## 春までの4大会
 
-ピックルボール日本連盟は、2026年に日本ピックルボール協会（JPA）と統合してできた国内の統括団体で、年間を通して全国で大会を開いています。春までの日程は次のとおりです（[大会一覧](https://japanpickleball.org/tournaments/)）。
+ピックルボール日本連盟は、2026年に日本ピックルボール協会（JPA）と統合してできた国内の統括団体で、年間を通して全国で大会を開いています。春までの日程は次のとおりです。申し込みは大会ごとに受付期間とフォームが分かれていて、どの大会も連盟の大会ページにある申込フォームから申し込みます（[大会一覧](https://japanpickleball.org/tournaments/)）。
 
 | 日程 | 大会 | 会場 | 申し込み |
 |---|---|---|---|
-| 1月9日〜11日 | PJ PICKLY TOP TOUR T9 MIYAZAKI THE FINALS | シーガイアテニスクラブ（宮崎） | 大会一覧で確認 |
-| 1月21日〜24日 | NANKAI OSAKA OPEN 2027 | 江坂テニスセンター新館（大阪府吹田市） | 1月8日23時59分まで |
-| 2月26日〜28日 | 全農エネルギー KUMAMOTO OPEN 2027 | 熊本県立総合体育館 | 12月28日18時から受付 |
-| 3月19日〜21日 | ハードオフ NIIGATA OPEN 2027 | 燕市民体育館（新潟） | 1月18日18時から受付 |
+| 1月9日〜11日 | [PJ PICKLY TOP TOUR T9 MIYAZAKI THE FINALS](https://japanpickleball.org/t9-miyazaki/) | シーガイアテニスクラブ（宮崎） | 12月26日で締め切り |
+| 1月21日〜24日 | [NANKAI OSAKA OPEN 2027](https://japanpickleball.org/nankai-esaka-open-2027/) | 江坂テニスセンター新館（大阪府吹田市） | 1月8日23時59分まで |
+| 2月26日〜28日 | [全農エネルギー KUMAMOTO OPEN 2027](https://japanpickleball.org/kumamoto-open-2027/) | 熊本県立総合体育館 | 2月12日23時59分まで |
+| 3月19日〜21日 | [ハードオフ NIIGATA OPEN 2027](https://japanpickleball.org/niigata-open-2027/) | 燕市民体育館（新潟） | 1月18日18時〜3月5日23時59分 |
+
+どの大会ページにも、Tournatedからの申し込みや支払いはできないと書かれています。大会名のリンクから、それぞれの大会ページの申込フォームを使ってください。
 
 最初の宮崎は、連盟のツアー「TOP TOUR」の締めくくりの大会です。2026年は11月の茨城がT8で、宮崎は「THE FINALS」と名前がついています。このほか、2月20日と21日には、連盟が後援するハワイの「第2回ホノルル市長杯」も予定されています。
 
 ## 大阪の大会は、屋内の12面で4日間
 
-ここからは、いま申し込める大阪の大会を順に見ていきます。NANKAI OSAKA OPEN 2027は、1月21日（木）から24日（日）までの4日間です。会場の江坂テニスセンター（新館）には、屋内のハードコートが12面あります。最寄りは大阪メトロ御堂筋線の江坂駅で、駅から無料の送迎バスが出ると案内されています（[大会ページ](https://japanpickleball.org/nankai-esaka-open-2027/)）。
+ここからは、締め切りがいちばん近い大阪の大会を順に見ていきます。NANKAI OSAKA OPEN 2027は、1月21日（木）から24日（日）までの4日間です。会場の江坂テニスセンター（新館）には、屋内のハードコートが12面あります。最寄りは大阪メトロ御堂筋線の江坂駅で、駅から無料の送迎バスが出ると案内されています（[大会ページ](https://japanpickleball.org/nankai-esaka-open-2027/)）。
 
 種目は日ごとに分かれています。初日の21日が男女のシングルス、22日が50歳以上と60歳以上の男女ダブルス、23日がミックスダブルス、最終日の24日が男女ダブルスです。ダブルスは19歳以上、35歳以上、50歳以上、60歳以上の年代別に加えて、DUPRのレーティングが3.5未満の人の部もあります。始めて間もない人でも、同じくらいのレベルの相手と試合ができる組み立てです。
 
