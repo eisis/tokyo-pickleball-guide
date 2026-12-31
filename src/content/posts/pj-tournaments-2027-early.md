@@ -13,9 +13,9 @@ sources:
   - { title: "ピックルボール日本連盟：大会一覧・年間スケジュール", url: "https://japanpickleball.org/tournaments/" }
   - { title: "ピックルボール日本連盟：大会情報のお知らせ一覧", url: "https://japanpickleball.org/news/tournaments/" }
   - { title: "PR TIMES：第3回 PJピックルボールチャンピオンシップス2026 開催発表（ピックルボール日本連盟、2026年9月14日）", url: "https://prtimes.com/main/html/rd/p/000000029.000144389.html" }
-  - { title: "写真：eedgar ivann（Unsplash）", url: "https://unsplash.com/photos/pickleball-paddle-and-ball-rest-on-the-court-zpy9Lh5aRgg" }
+  - { title: "イラスト：ChatGPTで作成（Pickleball Tokyo）", url: "https://www.pickleball-tokyo.com/" }
 cover: /images/posts/pj-tournaments-2027-early-thumb.jpg
-coverAlt: 青と緑のコートの白いラインの上に、ピックルボールのパドルと黄緑のボールが置かれている
+coverAlt: 日本列島のイラスト。九州の熊本と宮崎、大阪、新潟に黄色い印があり、点線でつながっている。周りにお城や橋、海辺の景色、ベンチに置かれたパドルとボール、ピックルボールのコート
 draft: true
 banner: /images/posts/pj-tournaments-2027-early-banner.jpg
 ---
