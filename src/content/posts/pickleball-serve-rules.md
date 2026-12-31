@@ -14,7 +14,7 @@ sources:
   - { title: "写真：Jon Matthews（Unsplash）", url: "https://unsplash.com/photos/usqfZcs_GfM" }
 cover: /images/posts/pickleball-serve-rules-thumb.jpg
 coverAlt: 青空の下の屋外コートで、帽子をかぶった女性が腕をまっすぐ前に伸ばし、パドルを振り抜いている。奥にもピックルボールをする人たち
-draft: true
+draft: false
 banner: /images/posts/pickleball-serve-rules-banner.jpg
 ---
 
