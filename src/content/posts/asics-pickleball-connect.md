@@ -5,7 +5,7 @@ publishedAt: 2026-10-25
 category: news
 tags: [丸の内, 東京駅, ASICS, 期間限定, レンタル]
 courts: [asics-pickleball-connect-tokia]
-cover: /images/posts/asics-pickleball-connect.png
+cover: /images/posts/asics-pickleball-connect.jpg
 coverAlt: 10/31 OPEN、12/27までの期間限定。ASICS PICKLEBALL CONNECT、丸の内にASICSのピックルボールコート
 coverFit: contain
 banner: /images/posts/asics-pickleball-connect-banner.jpg
@@ -43,7 +43,7 @@ ASICSが、丸の内にピックルボールのコートを開きます。名前
 
 借りられるシューズは3モデルです。ピックルボールシューズの「GAME FF PICKLEBALL」と、テニスシューズの「SOLUTION SPEED FF 4」「GEL-RESOLUTION X」で、サイズは女性用が22.5〜26.0cm、男性用が24.5〜30.0cm（モデルによって異なります）。
 
-![借りられる3つのモデル。GAME FF PICKLEBALL、SOLUTION SPEED FF 4、GEL-RESOLUTION X](/images/posts/asics-pickleball-connect-shoes.png)
+![借りられる3つのモデル。GAME FF PICKLEBALL、SOLUTION SPEED FF 4、GEL-RESOLUTION X](/images/posts/asics-pickleball-connect-shoes.jpg)
 
 レンタル料は1足1時間550円ですが、OneASICSの会員か、ASICSの公式LINEを友だちに追加すると、利用時間中は無料で借りられます。ふだん運動靴を履かない人でも、このレンタルがあれば靴の心配をせずに行けます。
 

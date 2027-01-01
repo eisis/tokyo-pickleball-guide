@@ -200,8 +200,9 @@ picker.accept = 'image/jpeg,image/png,image/webp';
 picker.hidden = true;
 document.body.append(picker);
 let pickFor: string | null = null;
-const MAX_SIDE = 2400;
+const MAX_SIDE = 1600; // サイトでは1600pxより大きく表示しないので、これ以上は容量を増やすだけ
 const MAX_BYTES = 2.5 * 1024 * 1024; // 送るときは約1.35倍（base64）になるので、1回の通信の上限（4.5MB）に収まる大きさ
+const GOOD_BYTES = 450 * 1024; // できればこの大きさまで軽くする（公開のたびに保存されるサイトの容量を増やさないため）
 // 選んだ写真を、元のファイルと同じ形式（jpg / png / webp）で、大きすぎないように整える
 async function prepare(file: File, path: string): Promise<Blob> {
   const ext = path.split('.').pop()!.toLowerCase();
@@ -212,10 +213,12 @@ async function prepare(file: File, path: string): Promise<Blob> {
     const c = document.createElement('canvas');
     c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
     c.getContext('2d')!.drawImage(bmp, 0, 0, c.width, c.height);
-    const q = type === 'image/png' ? undefined : Math.max(0.6, 0.88 - tries * 0.07);
+    const q = type === 'image/png' ? undefined : Math.max(0.62, 0.82 - tries * 0.05);
     const blob: Blob | null = await new Promise((r) => c.toBlob(r, type, q));
-    if (blob && (blob.size <= MAX_BYTES || tries === 5)) { if (blob.size > MAX_BYTES) throw new Error('big'); return blob; }
-    scale *= 0.8;
+    // 目安の大きさに収まったら決める。収まらなくても上限以下なら、最後の1回で決める
+    if (blob && (blob.size <= GOOD_BYTES || (tries === 5 && blob.size <= MAX_BYTES))) return blob;
+    if (tries === 5) throw new Error('big');
+    if (type === 'image/png' || tries >= 2) scale *= 0.85; // 画質を少し下げても足りないときは、大きさも少し縮める
   }
   throw new Error('big');
 }
