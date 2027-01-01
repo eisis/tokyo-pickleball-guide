@@ -1,5 +1,5 @@
 ---
-title: PPA Tourの2027年は、1月11日の「マスターズ」から｜シーズン最初のメジャー大会、見どころと日本からの見方
+title: PPA Tour 2027年最初のメジャー「マスターズ」、1月11日開幕｜大会の格、日程、日本での観戦方法
 description: アメリカのプロツアーPPA Tourの2027年は、1月11日〜17日にカリフォルニア州ランチョミラージュで開かれる「Carvana Pickleball Masters」から本格的に始まります。どんな大会なのか、日本時間で決勝はいつなのかをまとめました。
 publishedAt: 2026-12-24
 category: news
@@ -13,10 +13,9 @@ sources:
   - { title: "Carvana PPA Tour：大会日程（Events）", url: "https://www.ppatour.com/events/" }
   - { title: "Carvana PPA Tour：Newsroom（2026年12月の記事一覧）", url: "https://www.ppatour.com/news/" }
   - { title: "Carvana PPA Tour：Championship Sunday Standout Stats from the Veolia Malibu Showcase（2026年12月21日）", url: "https://www.ppatour.com/championship-sunday-standout-stats-from-the-veolia-malibu-showcase/" }
-  - { title: "写真：Daniel Gomez（Unsplash）", url: "https://unsplash.com/photos/pickleball-players-on-blue-court-GmkIC2N8lwE" }
-  - { title: "ロゴ：PPA Tour（公式サイトのロゴ画像）", url: "https://www.ppatour.com/" }
+  - { title: "写真・ロゴ：Carvana Pickleball Masters（運営者提供）", url: "https://www.ppatour.com/events/2027/carvana-pickleball-masters/" }
 cover: /images/posts/ppa-masters-2027-thumb.jpg
-coverAlt: 真上から撮った青いピックルボールコートで、4人がダブルスをしている。下の紺の帯にCarvana PPA Tourの白いロゴ
+coverAlt: 上空から見たマスターズの会場。緑のセンターコートを白いテントと観客席が囲み、奥にも試合中のコートが並ぶ。左にCarvana Pickleball Mastersの大会ロゴ
 draft: true
 banner: /images/posts/ppa-masters-2027-banner.jpg
 ---
@@ -25,7 +24,7 @@ banner: /images/posts/ppa-masters-2027-banner.jpg
 
 年が明けてすぐに、世界のトップ選手がそろう大会です。
 
-## 1回勝つだけで、オープン2大会ぶん。マスターズの重み
+## マスターズは、優勝で2,000ポイントのメジャー大会
 
 マスターズは、PPA Tourでいちばん格の高い「メジャー」にあたる大会です。会場は、ランチョミラージュのミッションヒルズ・カントリークラブです。
 
@@ -49,7 +48,7 @@ PPA Tourの大会は、格によってもらえるポイントが違います。
 
 マリブの結果は[PPA Tourの2026年最終戦の記事](/blog/ppa-malibu-showcase-2026/)にまとめています。
 
-## 1週間の流れは？ プロの本戦は13日から
+## 大会の1週間、プロの本戦は13日から
 
 プロの本戦は1月13日の32強から始まり、17日の日曜日が決勝の日です。その前の2日間は、アマチュアやシニア、プロの予選にあてられています（[PPA Tour](https://www.ppatour.com/events/2027/carvana-pickleball-masters/)）。
 
@@ -89,7 +88,7 @@ PPA Tourの大会は、格によってもらえるポイントが違います。
 
 アジアのツアーの2027年の日程と、日本での開催がまだ発表されていないことは、[PPA Tour Asia、2027年は1月のバンコクから](/blog/ppa-tour-asia-2027-first-stops/)に書きました。
 
-## 知っておくと試合の見え方が変わる、2つのこと
+## 観戦の前に知っておきたい、ディンクと点数
 
 試合を見る前に「ディンク」と点数の呼び方だけ知っておくと、配信がぐっと見やすくなります。全部覚えなくても、この2つで十分です。
 
