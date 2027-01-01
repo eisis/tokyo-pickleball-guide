@@ -16,7 +16,7 @@ sources:
   - { title: "写真・ロゴ：Carvana Pickleball Masters（運営者提供）", url: "https://www.ppatour.com/events/2027/carvana-pickleball-masters/" }
 cover: /images/posts/ppa-masters-2027-thumb.jpg
 coverAlt: 上空から見たマスターズの会場。緑のセンターコートを白いテントと観客席が囲み、奥にも試合中のコートが並ぶ。左にCarvana Pickleball Mastersの大会ロゴ
-draft: true
+draft: false
 banner: /images/posts/ppa-masters-2027-banner.jpg
 ---
 
