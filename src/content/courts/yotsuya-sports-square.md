@@ -19,7 +19,7 @@ description:
   en: A Shinjuku city facility with weekly drop-in pickleball on Mondays. A coordinator is on site, so beginners and solo players are welcome.
 booking: { url: "https://yotsuya-sports-square.jp/", label: info }
 mapQuery: 四谷スポーツスクエア
-updatedAt: 2026-11-21
+updatedAt: 2027-01-02
 reviewBy: 2027-03-15
 sources:
   - https://spopita.jp/stamprally/event/r8096/

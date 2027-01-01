@@ -4,6 +4,7 @@ area: { ja: 豊洲, en: Toyosu }
 prefecture: tokyo
 environment: [indoor]
 reservation: [online]
+rental: { status: available, note: シューズ・パドル }
 courts: 7
 price: 非会員 1人1時間 ¥2,500／1面1時間 ¥10,000〜
 address: 東京都江東区塩浜1-2-2 DPL江東深川 7階
@@ -16,8 +17,9 @@ image: /images/courts/picklr-toyosu.jpg
 booking: { url: "https://www.picklr.jp/locations/tokyo-toyosu", label: info }
 location: { lat: 35.66128, lng: 139.80001 }
 mapQuery: PICKLR TOKYO TOYOSU
-updatedAt: 2026-12-05
+updatedAt: 2027-01-02
 sources:
+  - https://www.picklr.jp/membership
   - https://www.picklr.jp/locations/tokyo-toyosu
   - https://prtimes.jp/main/html/rd/p/000000014.000160669.html
 ---

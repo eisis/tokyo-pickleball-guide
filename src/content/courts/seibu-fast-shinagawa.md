@@ -17,7 +17,7 @@ booking: { url: "https://www.tablecheck.com/ja/seibu-fast-sports/reserve/message
 bookingSystem: "TableCheck" # 社内用メモ：予約に使っているシステム（サイトには出さない）
 location: { lat: 35.62764, lng: 139.7367 }
 mapQuery: Seibu Fast Sports Field Shinagawa
-updatedAt: 2026-11-21
+updatedAt: 2027-01-02
 sources:
   - https://www.princehotels.co.jp/shinagawa/facility/
   - https://www.princehotels.co.jp/shinagawa/access/

@@ -23,8 +23,8 @@ bookingSystem: "自社サイト（reserve.andpickle.jp・システム名は未�
 location: { lat: 35.620407, lng: 139.471176 }
 mapQuery: Pickle K フレスポ若葉台
 openedAt: 2026-09-01
-updatedAt: 2026-12-19
-reviewBy: 2027-01-04
+updatedAt: 2027-01-02
+reviewBy: 2027-01-05
 sources:
   - https://andpickle.jp/PickleK/
   - https://prtimes.jp/main/html/rd/p/000000002.000185955.html
@@ -38,4 +38,4 @@ sources:
 
 店舗で支払う場合は料金に500円が加算され、予約時にオンラインで先に払えば加算はありません。道具のレンタル料は対象外です。オープンプレーは4時間で1枠、ビジターは平日2,000円、土日祝2,500円で、金曜夜には上級者向けの枠（3,300円）もあります。
 
-年末年始は、12月30日の17時から1月4日の13時まで休業します。
+年末年始は、2026年12月30日の17時から2027年1月4日の13時まで休業しています。

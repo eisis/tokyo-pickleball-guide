@@ -19,7 +19,7 @@ image: /images/courts/miiba-soka.jpg
 location: { lat: 35.828815, lng: 139.80249 }  # 国土地理院の住所検索で取得
 mapQuery: 草加TIP'S 草加市氷川町2127-13
 openedAt: 2026-11-17
-updatedAt: 2026-11-21
+updatedAt: 2027-01-02
 sources:
   - https://prtimes.jp/main/html/rd/p/000000415.000009907.html
   - https://mypage.miiba.tipness.co.jp/reserve/schedule/14/26

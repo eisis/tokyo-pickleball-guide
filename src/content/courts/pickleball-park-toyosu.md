@@ -19,7 +19,7 @@ booking: { url: "https://toyosu.pickle-one.com/", label: book }
 location: { lat: 35.64852, lng: 139.78961 }
 mapQuery: PICKLEBALL PARK TOYOSU
 openedAt: 2026-09-09
-updatedAt: 2026-12-05
+updatedAt: 2027-01-02
 sources:
   - https://toyosu.pickle-one.com/
   - https://news.mynavi.jp/article/20260911-4949774/

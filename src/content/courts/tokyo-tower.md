@@ -15,7 +15,7 @@ image: /images/courts/tokyo-tower.jpg
 booking: { url: "https://reserva.be/tokyotowerpickleball", label: book }
 location: { lat: 35.65845, lng: 139.74554 }
 mapQuery: Tokyo Tower Pickleball Friendship
-updatedAt: 2026-12-05
+updatedAt: 2027-01-02
 reviewBy: 2027-01-04
 sources:
   - https://tokyotower-pickleball.jp/
