@@ -1394,5 +1394,35 @@
     900
    ]
   }
+ },
+ "pickleball-ball-indoor-outdoor": {
+  "lines": [
+   [
+    [
+     "屋内用と屋外用の",
+     false
+    ]
+   ],
+   [
+    [
+     "ボール",
+     true
+    ],
+    [
+     "の違い",
+     false
+    ]
+   ]
+  ],
+  "sub": "穴の数と硬さ・選び方",
+  "thumb": {
+   "src": "/images/posts/pickleball-ball-indoor-outdoor-thumb.jpg",
+   "box": [
+    0,
+    0,
+    1600,
+    900
+   ]
+  }
  }
 }
