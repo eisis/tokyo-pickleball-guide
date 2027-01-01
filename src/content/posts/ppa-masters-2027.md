@@ -1,5 +1,5 @@
 ---
-title: PPA Tour 2027年最初のメジャー「マスターズ」、1月11日開幕｜大会の格、日程、日本での観戦方法
+title: "PPA Tour 2027年最初のメジャー「マスターズ」、1月11日開幕｜大会の格・日程・日本での観戦方法"
 description: アメリカのプロツアーPPA Tourの2027年は、1月11日〜17日にカリフォルニア州ランチョミラージュで開かれる「Carvana Pickleball Masters」から本格的に始まります。どんな大会なのか、日本時間で決勝はいつなのかをまとめました。
 publishedAt: 2026-12-24
 category: news
@@ -20,7 +20,7 @@ draft: true
 banner: /images/posts/ppa-masters-2027-banner.jpg
 ---
 
-アメリカのプロツアー「PPA Tour」の2027年シーズンは、1月11日から17日までカリフォルニア州ランチョミラージュで開かれる「Carvana Pickleball Masters」で本格的に始まります。ツアーの中でいちばん格の高い「メジャー」の大会で、優勝すると各種目で2,000ポイントが入ります（[PPA Tour](https://www.ppatour.com/events/2027/carvana-pickleball-masters/)）。
+アメリカのプロツアー「PPA Tour」の2027年シーズンは、1月11日から17日までカリフォルニア州ランチョミラージュで開かれる「Carvana Pickleball Masters」で本格的に始まります。ツアーの中で一番格の高い「メジャー」の大会で、優勝すると各種目で2,000ポイントが入ります（[PPA Tour](https://www.ppatour.com/events/2027/carvana-pickleball-masters/)）。
 
 年が明けてすぐに、世界のトップ選手がそろう大会です。
 
