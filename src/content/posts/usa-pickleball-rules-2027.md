@@ -21,7 +21,7 @@ draft: true
 banner: /images/posts/usa-pickleball-rules-2027-banner.jpg
 ---
 
-アメリカの統括団体USA Pickleballが、2027年版の公式ルールブックを12月18日に発表しました。適用は2027年1月1日からで、2026年版は12月31日まで使われます（[USA Pickleball](https://usapickleball.org/usap-news/usa-pickleball-releases-the-2027-official-pickleball-rulebook/)）。年越しそばと一緒に、2026年版は見納めになりました。
+アメリカの統括団体USA Pickleballが、2027年版の公式ルールブックを12月18日に発表しました。適用は2027年1月1日からで、2026年版は12月31日まで使われます（[USA Pickleball](https://usapickleball.org/usap-news/usa-pickleball-releases-the-2027-official-pickleball-rulebook/)）。
 
 変更点をまとめた公式の資料によると、承認された改正提案は50件です（[2027 Rulebook Change Document](https://usapickleball.org/docs/rules/USAP-Rulebook-Change-Document.pdf)）。大きいのは、ラリーの合間ならコーチングが認められること、サーバーやスコアの間違いを指摘できる期限がはっきりしたこと、キッチンにいる選手がボールに息を吹きかけるような行為が反則になったことです。
 
@@ -38,7 +38,7 @@ banner: /images/posts/usa-pickleball-rules-2027-banner.jpg
 | 10秒ルール（審判のいる試合） | 22.B.10 | 1回目は口頭の注意、2回目からテクニカルの警告 |
 | 基準に合わないパドル（公認大会） | 18.A.1 | トーナメントディレクターが預かる |
 
-## 声かけと指摘には、期限がそろった
+## 「いまのサーブ、順番違うよ」は、いつまで言える？
 
 コーチング、サーバー違いの指摘、判定への異議は、どれも「いつまでなら言えるか」がはっきりしました。区切りになるのは、リターンか、次のスコアコールです。スコアコールは、サーブの前にスコアを読み上げることを指します。
 
@@ -69,7 +69,7 @@ banner: /images/posts/usa-pickleball-rules-2027-banner.jpg
 > [!POINT]
 > 2027年からは「次のスコアを言い始めたら、もう蒸し返さない」と覚えておくとよさそうです。
 
-## キッチンでふうふうは反則。ここは台所ではありません
+## ボールに息を吹きかけたら、反則。新しくできたルール
 
 キッチンにいる選手が、生きているボールに息を吹きかけるのは反則になりました。キッチンは、ネットぎわにあるノンボレーゾーンのことです。
 
