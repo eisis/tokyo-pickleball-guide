@@ -5,7 +5,7 @@ publishedAt: 2026-10-23
 category: guide
 tags: [初心者, 始め方, ルール]
 courts: [vip-toyocho, pickle-k-wakabadai, well-pickle-club]
-cover: /images/posts/beginner-friendly.png
+cover: /images/posts/beginner-friendly.jpg
 coverAlt: 運動が苦手でも、ピックルボールってできる？できる理由が、4つあります
 coverFit: contain
 banner: /images/posts/beginner-friendly-banner.jpg

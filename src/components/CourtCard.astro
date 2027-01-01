@@ -9,6 +9,8 @@ interface Props {
 }
 const { court } = Astro.props;
 const d = court.data;
+// 編集モード：この文字がどのファイルのどの項目かの印（courts の front matter）
+const ef = (p: string) => `courts/${court.id}|${p}`;
 const label = bookingLabel(court);
 const detail = courtUrl(court);
 const searchText = [d.name, d.area.ja, d.area.en, PREFECTURES[d.prefecture].ja, PREFECTURES[d.prefecture].en, d.description.ja].join(' ');
@@ -41,10 +43,10 @@ const searchText = [d.name, d.area.ja, d.area.en, PREFECTURES[d.prefecture].ja, 
   </a>
   <div class="card-body">
     <p class="card-area">
-      <span data-ja={d.area.ja} data-en={d.area.en}>{d.area.ja}</span>
+      <span data-ja={d.area.ja} data-en={d.area.en} data-ef={ef('area.ja')}>{d.area.ja}</span>
       <span class="card-pref" data-ja={PREFECTURES[d.prefecture].ja} data-en={PREFECTURES[d.prefecture].en}>{PREFECTURES[d.prefecture].ja}</span>
     </p>
-    <h3><a href={detail}>{d.name}</a></h3>
+    <h3><a href={detail} data-ef={ef('name')}>{d.name}</a></h3>
     <div class="location">
       {d.environment.map((e) => <span class={`tag ${e}`} data-ja={ENVIRONMENTS[e].ja} data-en={ENVIRONMENTS[e].en}>{ENVIRONMENTS[e].ja}</span>)}
       {d.category !== 'dedicated' && (
@@ -53,7 +55,7 @@ const searchText = [d.name, d.area.ja, d.area.en, PREFECTURES[d.prefecture].ja, 
       {hasRental(court) && <span class="tag rental" data-copy="page.c-CourtCard.rental" data-ja={tx('page.c-CourtCard.rental')} data-en="Rental">{tx('page.c-CourtCard.rental')}</span>}
       {d.courts && <span class="tag category" data-ja={`${d.courts}面`} data-en={`${d.courts} courts`}>{d.courts}面</span>}
     </div>
-    <p class="description" data-ja={d.description.ja} data-en={d.description.en}>{d.description.ja}</p>
+    <p class="description" data-ja={d.description.ja} data-en={d.description.en} data-ef={ef('description.ja')}>{d.description.ja}</p>
     <div class="card-actions">
       <a class="button" href={d.booking.url} target="_blank" rel="noopener" data-track="booking" data-track-from="一覧カード" data-ja={label.ja} data-en={label.en}>{label.ja}</a>
       {d.availabilityUrl && (

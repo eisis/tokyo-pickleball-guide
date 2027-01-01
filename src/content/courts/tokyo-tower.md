@@ -11,7 +11,7 @@ price: 1時間1面 平日¥8,400〜・土日祝¥12,600
 description:
   ja: 東京タワーの真下で、開放感たっぷりにプレーできます。昼は青空、夜はライトアップされた東京タワーを眺めながら楽しめる、特別な一面です。
   en: Play right beneath Tokyo Tower. Enjoy open skies during the day and a beautifully illuminated tower at night.
-image: /images/courts/tokyo-tower.png
+image: /images/courts/tokyo-tower.jpg
 booking: { url: "https://reserva.be/tokyotowerpickleball", label: book }
 location: { lat: 35.65845, lng: 139.74554 }
 mapQuery: Tokyo Tower Pickleball Friendship

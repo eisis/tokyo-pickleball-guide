@@ -5,7 +5,7 @@ publishedAt: 2026-10-25
 category: roundup
 tags: [仕事帰り, 屋内, 夜, レンタル, 駅近]
 courts: [pickle-bang-theory, pickleball-one-ginza, sansan-ikebukuro, seibu-fast-shinagawa, asics-pickleball-connect-tokia]
-cover: /images/posts/after-work-courts.png
+cover: /images/posts/after-work-courts.jpg
 coverAlt: 仕事帰りに行けるピックルボールコート5選。本八幡25時、新橋23時、池袋23時、品川22時、丸の内22時まで
 coverFit: contain
 banner: /images/posts/after-work-courts-banner.jpg

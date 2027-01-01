@@ -10,6 +10,8 @@ interface Props {
 }
 const { event } = Astro.props;
 const d = event.data;
+// 編集モード：この文字がどのファイルのどの項目かの印（events の front matter）
+const ef = (p: string) => `events/${event.id}|${p}`;
 const venue = await venueOf(event);
 const dates = d.dates.map(iso).sort();
 const next = upcomingDates(event)[0] ?? dates[dates.length - 1];
@@ -41,19 +43,19 @@ const pref = venue.prefecture ? PREFECTURES[venue.prefecture] : null;
       {d.level && beginnerOk(event) && <span class="etag etag-level" data-ja={LEVELS[d.level].ja} data-en={LEVELS[d.level].en}>{LEVELS[d.level].ja}</span>}
       {!d.entry.required && <span class="etag etag-level" data-copy="page.c-EventCard.3">{tx('page.c-EventCard.3')}</span>}
     </p>
-    <h3><a href={eventUrl(event)}>{d.title}</a></h3>
+    <h3><a href={eventUrl(event)} data-ef={ef('title')}>{d.title}</a></h3>
     <p class="event-where">
       {pref && <span>{pref.ja}</span>}
       <span>{venue.area ? `${venue.area}・` : ''}{venue.name}</span>
     </p>
     <p class="event-when">
-      {d.schedule ? <span>{d.schedule}</span> : (
+      {d.schedule ? <span data-ef={ef('schedule')}>{d.schedule}</span> : (
         <>
-          {d.time && <span>{d.time}</span>}
+          {d.time && <span data-ef={ef('time')}>{d.time}</span>}
           <span class="event-more" data-rest hidden={rest === 0}>{rest > 0 ? `ほか${rest}日` : ''}</span>
         </>
       )}
-      {d.price && <span>{d.price}</span>}
+      {d.price && <span data-ef={ef('price')}>{d.price}</span>}
     </p>
   </div>
 </article>

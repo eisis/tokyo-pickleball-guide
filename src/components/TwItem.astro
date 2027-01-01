@@ -32,12 +32,12 @@ const p = Astro.props;
               {e.data.level && beginnerOk(e) && <span class="etag etag-level" data-ja={LEVELS[e.data.level].ja} data-en={LEVELS[e.data.level].en}>{LEVELS[e.data.level].ja}</span>}
               {!e.data.entry.required && <span class="etag etag-level" data-copy="page.c-TwItem.no-booking" data-ja={tx('page.c-TwItem.no-booking')} data-en="No booking">{tx('page.c-TwItem.no-booking')}</span>}
             </span>
-            <span class="tw-title">{e.data.title}</span>
+            <span class="tw-title" data-ef={`events/${e.id}|title`}>{e.data.title}</span>
             <span class="tw-where">{venue.prefecture && <span data-ja={PREFECTURES[venue.prefecture].ja} data-en={PREFECTURES[venue.prefecture].en}>{PREFECTURES[venue.prefecture].ja}</span>}{venue.area ? `${venue.area}・` : ''}{venue.name}{e.data.price && <span class="tw-price">{e.data.price}</span>}</span>
           </span>
           <span class="tw-go" aria-hidden="true">›</span>
         </a>
-); })() : (() => { const { c, s, date } = p; return (
+); })() : (() => { const { c, s, date } = p; const si = (c.data.sessions ?? []).indexOf(s); const sef = (k: string) => (si >= 0 ? `courts/${c.id}|sessions.${si}.${k}` : undefined); return (
 
         <a
           class="tw-item"
@@ -59,8 +59,8 @@ const p = Astro.props;
               {s.beginner && <span class="etag etag-level" data-copy="page.c-TwItem.beginner-ok" data-ja={tx('page.c-TwItem.beginner-ok')} data-en="Beginner OK">{tx('page.c-TwItem.beginner-ok')}</span>}
               {s.walkin && <span class="etag etag-level" data-copy="page.c-TwItem.no-booking" data-ja={tx('page.c-TwItem.no-booking')} data-en="No booking">{tx('page.c-TwItem.no-booking')}</span>}
             </span>
-            <span class="tw-title">{s.title}</span>
-            <span class="tw-where"><span data-ja={PREFECTURES[c.data.prefecture].ja} data-en={PREFECTURES[c.data.prefecture].en}>{PREFECTURES[c.data.prefecture].ja}</span>{c.data.area.ja}・{c.data.name}{s.price && <span class="tw-price">{s.price}</span>}</span>
+            <span class="tw-title" data-ef={sef('title')}>{s.title}</span>
+            <span class="tw-where"><span data-ja={PREFECTURES[c.data.prefecture].ja} data-en={PREFECTURES[c.data.prefecture].en}>{PREFECTURES[c.data.prefecture].ja}</span>{c.data.area.ja}・{c.data.name}{s.price && <span class="tw-price" data-ef={sef('price')}>{s.price}</span>}</span>
           </span>
           <span class="tw-go" aria-hidden="true">›</span>
         </a>
