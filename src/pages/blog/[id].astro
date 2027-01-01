@@ -93,8 +93,8 @@ const jsonLd = {
         <a href={categoryUrl(d.category)}>{cat.ja}</a>
       </nav>
       <a class={`pcat pcat-${d.category}`} href={categoryUrl(d.category)}>{cat.ja}</a>
-      <h1 class="article-title" data-post-field="title">{d.title}</h1>
-      <p class="article-lead" data-post-field="description">{d.description}</p>
+      <h1 class="article-title" data-ef={`posts/${post.id}|title`}>{d.title}</h1>
+      <p class="article-lead" data-ef={`posts/${post.id}|description`}>{d.description}</p>
       <p class="article-meta">
         <time datetime={d.publishedAt.toISOString()}>{ymd(d.publishedAt)}</time>
         {d.updatedAt && <span>更新 {ymd(d.updatedAt)}</span>}
@@ -138,7 +138,7 @@ const jsonLd = {
       )}
 
       <div class="article-body">
-        <div class="prose"><Content /></div>
+        <div class="prose" data-body={`posts/${post.id}`} data-body-mark={editMark}><Content /></div>
         <span data-read-end aria-hidden="true"></span>
         <GearLinks items={d.gear} />
 

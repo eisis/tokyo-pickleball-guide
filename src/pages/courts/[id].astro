@@ -1,6 +1,8 @@
 ---
 // コート詳細ページ：コート1ファイルにつき1ページ自動で作られる（例: /courts/kpi-park/）
 import { render } from 'astro:content';
+import { readFileSync } from 'node:fs';
+import { splitPost, textMark } from '../../../api/_lib/post-file.js';
 import { c as tx } from '../../lib/copy';
 import Base from '../../layouts/Base.astro';
 import CourtMap from '../../components/CourtMap.astro';
@@ -19,6 +21,8 @@ export async function getStaticPaths() {
 
 const { court } = Astro.props as { court: Court };
 const d = court.data;
+// 編集モード：この文字がどのファイルのどの項目かの印（courts の front matter）
+const ef = (p: string) => `courts/${court.id}|${p}`;
 const { Content } = await render(court);
 const closed = isClosed(court);
 const spot = spotOf(court.id);
@@ -88,13 +92,15 @@ const facts = [
 ].filter(Boolean).join('、');
 const desc = `${d.area.ja}のピックルボールコート「${d.name}」。${facts}。${d.description.ja}`;
 const pageTitle = `${d.area.ja} ピックルボール｜${d.name}の料金・予約・アクセス`;
+// 編集モード用の印：本文が保存のときと同じか確かめるため
+const editMark = textMark(splitPost(readFileSync(court.filePath ?? `src/content/courts/${court.id}.md`, 'utf8')).body);
 ---
 
 <Base title={closed ? `【営業終了】${d.name}` : pageTitle} description={closed ? `${d.name}は期間限定の営業を終了しました。${PREFECTURES[d.prefecture].ja}で今プレーできるピックルボールコートはエリアのページで探せます。` : desc} image={d.image} robots={closed ? 'noindex, follow' : undefined} en>
   <script slot="head" type="application/ld+json" set:html={ldJson(jsonLd)} />
   <main class="container narrow">
     <nav class="crumbs" aria-label="パンくず"><a href="/" data-copy="page.courts.id.home" data-ja={tx('page.courts.id.home')} data-en="Home">{tx('page.courts.id.home')}</a><span aria-hidden="true">›</span><a href={`/areas/${d.prefecture}/`} data-ja={`${PREFECTURES[d.prefecture].ja}のコート`} data-en={`Courts in ${PREFECTURES[d.prefecture].en}`}>{PREFECTURES[d.prefecture].ja}のコート</a></nav>
-    <h1 style="margin:12px 0 20px;color:var(--navy)">{d.name}{isNew(court) && <span class="new-label">NEW</span>}</h1>
+    <h1 style="margin:12px 0 20px;color:var(--navy)"><span data-ef={ef('name')}>{d.name}</span>{isNew(court) && <span class="new-label">NEW</span>}</h1>
     {closed && (
       <p class="closed-note">このコートは期間限定の営業を{d.closesAt ? `${d.closesAt.getUTCMonth() + 1}月${d.closesAt.getUTCDate()}日で` : ''}終了しました。<a href={spot ? `/spots/${spot}/` : `/areas/${d.prefecture}/`}>{spot ? SPOTS[spot].ja : PREFECTURES[d.prefecture].ja}で今プレーできるコートを探す →</a></p>
     )}
@@ -106,7 +112,7 @@ const pageTitle = `${d.area.ja} ピックルボール｜${d.name}の料金・予
       <div class="detail-hero image-placeholder" aria-hidden="true"><img src="/logo-mark.png" alt="" width="44" height="44" /></div>
     )}
 
-    <p class="description" style="margin-top:20px" data-ja={d.description.ja} data-en={d.description.en}>{d.description.ja}</p>
+    <p class="description" style="margin-top:20px" data-ja={d.description.ja} data-en={d.description.en} data-ef={ef('description.ja')}>{d.description.ja}</p>
 
     <dl class="facts">
       <dt data-copy="page.courts.id.area" data-ja={tx('page.courts.id.area')} data-en="Area">{tx('page.courts.id.area')}</dt><dd data-ja={`${pref} ${d.area.ja}`} data-en={`${d.area.en}, ${PREFECTURES[d.prefecture].en}`}>{pref} {d.area.ja}</dd>
@@ -115,10 +121,10 @@ const pageTitle = `${d.area.ja} ピックルボール｜${d.name}の料金・予
       {d.reservation && (<><dt data-copy="page.courts.id.booking" data-ja={tx('page.courts.id.booking')} data-en="Booking">{tx('page.courts.id.booking')}</dt><dd data-ja={reservationText(court)} data-en={d.reservation.map((r) => RESERVATION[r].en).join(" / ")}>{reservationText(court)}</dd></>)}
       {d.rental && (<><dt data-copy="page.courts.id.rental" data-ja={tx('page.courts.id.rental')} data-en="Rental">{tx('page.courts.id.rental')}</dt><dd data-ja={rentalText(court)} data-en={RENTAL[d.rental.status].en}>{rentalText(court)}</dd></>)}
       {d.courts && (<><dt data-copy="page.courts.id.courts" data-ja={tx('page.courts.id.courts')} data-en="Courts">{tx('page.courts.id.courts')}</dt><dd data-ja={`${d.courts}面`} data-en={String(d.courts)}>{d.courts}面</dd></>)}
-      {d.address && (<><dt data-copy="page.courts.id.address" data-ja={tx('page.courts.id.address')} data-en="Address">{tx('page.courts.id.address')}</dt><dd>{d.address}</dd></>)}
-      {d.access && (<><dt data-copy="page.courts.id.access" data-ja={tx('page.courts.id.access')} data-en="Access">{tx('page.courts.id.access')}</dt><dd data-ja={d.access.ja} data-en={d.access.en}>{d.access.ja}</dd></>)}
-      {d.hours && (<><dt data-copy="page.courts.id.hours" data-ja={tx('page.courts.id.hours')} data-en="Hours">{tx('page.courts.id.hours')}</dt><dd>{d.hours}</dd></>)}
-      {d.price && (<><dt data-copy="page.courts.id.price" data-ja={tx('page.courts.id.price')} data-en="Price">{tx('page.courts.id.price')}</dt><dd>{d.price}</dd></>)}
+      {d.address && (<><dt data-copy="page.courts.id.address" data-ja={tx('page.courts.id.address')} data-en="Address">{tx('page.courts.id.address')}</dt><dd data-ef={ef('address')}>{d.address}</dd></>)}
+      {d.access && (<><dt data-copy="page.courts.id.access" data-ja={tx('page.courts.id.access')} data-en="Access">{tx('page.courts.id.access')}</dt><dd data-ja={d.access.ja} data-en={d.access.en} data-ef={ef('access.ja')}>{d.access.ja}</dd></>)}
+      {d.hours && (<><dt data-copy="page.courts.id.hours" data-ja={tx('page.courts.id.hours')} data-en="Hours">{tx('page.courts.id.hours')}</dt><dd data-ef={ef('hours')}>{d.hours}</dd></>)}
+      {d.price && (<><dt data-copy="page.courts.id.price" data-ja={tx('page.courts.id.price')} data-en="Price">{tx('page.courts.id.price')}</dt><dd data-ef={ef('price')}>{d.price}</dd></>)}
       {d.openedAt && (<><dt data-copy="page.courts.id.opened" data-ja={tx('page.courts.id.opened')} data-en="Opened">{tx('page.courts.id.opened')}</dt><dd>{ymd(d.openedAt)}</dd></>)}
     </dl>
 
@@ -127,7 +133,7 @@ const pageTitle = `${d.area.ja} ピックルボール｜${d.name}の料金・予
     <a class="map-button" href={mapUrl(court)} target="_blank" rel="noopener" data-track="map" data-track-from="詳細ページ" data-court-id={court.id} data-court-name={d.name}>Google マップで開く</a>
 
     <p class="en-only-note-inline" data-lang-only="en" hidden>The details below are in Japanese.</p>
-    <div class="prose"><Content /></div>
+    <div class="prose" data-body={`courts/${court.id}`} data-body-mark={editMark}><Content /></div>
 
     {courtEvents.length > 0 && (
       <section style="margin-top:28px">

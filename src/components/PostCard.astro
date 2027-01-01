@@ -27,8 +27,8 @@ const isNew = Date.now() - d.publishedAt.getTime() < 3 * 86400000;
       {d.series ? <span class="pseries">{SERIES[d.series].ja}</span> : <span class={`pcat pcat-${d.category}`}>{cat.ja}</span>}
       <time datetime={d.publishedAt.toISOString()}>{ymd(d.publishedAt)}</time>
     </p>
-    <h3 class="pcard-title"><a href={postUrl(post)}>{mainTitle}{subTitle && <span class="pcard-subtitle">{subTitle}</span>}</a></h3>
-    {(variant === 'feature' || variant === 'default') && <p class="pcard-desc">{d.description}</p>}
+    <h3 class="pcard-title"><a href={postUrl(post)}><span data-ef={`posts/${post.id}|title`} data-ef-part="0" data-ef-full={d.title}>{mainTitle}</span>{subTitle && <span class="pcard-subtitle" data-ef={`posts/${post.id}|title`} data-ef-part="1" data-ef-full={d.title}>{subTitle}</span>}</a></h3>
+    {(variant === 'feature' || variant === 'default') && <p class="pcard-desc" data-ef={`posts/${post.id}|description`}>{d.description}</p>}
     <p class="pcard-meta">{readingMinutes(post)}分で読めます</p>
   </div>
 </article>

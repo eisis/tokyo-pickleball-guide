@@ -48,6 +48,7 @@ async function makeCommit(baseSha, message, files, authorName = 'Pickleball Toky
   const baseCommit = await gh(`/git/commits/${baseSha}`);
   const tree = [];
   for (const f of files) {
+    if (f.sha) { tree.push({ path: f.path, mode: '100644', type: 'blob', sha: f.sha }); continue; } // 先に送った画像など
     const blob = await gh('/git/blobs', {
       method: 'POST',
       body: f.base64 ? { content: f.base64, encoding: 'base64' } : { content: f.content, encoding: 'utf-8' },
@@ -113,4 +114,10 @@ export async function commitToMain({ message, files, authorName }) {
       if (i === 1) throw e;
     }
   }
+}
+
+/** 画像などを先に GitHub に送っておく（保存のときに sha で指す）。戻り値：sha */
+export async function createBlob(base64) {
+  const blob = await gh('/git/blobs', { method: 'POST', body: { content: base64, encoding: 'base64' } });
+  return blob.sha;
 }
