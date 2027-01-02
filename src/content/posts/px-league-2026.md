@@ -14,9 +14,9 @@ sources:
   - { title: "Sansan：「PX LEAGUE」の全出場選手が決定（2026年9月18日）", url: "https://jp.corp-sansan.com/news/2026/0918.html" }
   - { title: "transcosmos（PR Newswire）：PX LEAGUE, Japan's first professional pickleball league（2026年12月9日）", url: "https://www.prnewswire.com/news-releases/px-league-japans-first-professional-pickleball-league-to-launch-on-november-22-under-the-pickleball-x-project-co-sponsored-by-transcosmos-302961710.html" }
   - { title: "Pickleball X 公式サイト", url: "https://jp.corp-sansan.com/pickleball/pickleball-x/" }
-  - { title: "写真：HONG SON（Pexels）", url: "https://www.pexels.com/photo/woman-playing-pickleball-in-indoor-court-32975182/" }
+  - { title: "画像：PX LEAGUE 公式ビジュアル（Sansan。運営者提供）", url: "https://jp.corp-sansan.com/news/2026/0918.html" }
 cover: /images/posts/px-league-2026-thumb.jpg
-coverAlt: 緑の壁に囲まれた屋内コートで、女性がフォアハンドでボールを打ち返している
+coverAlt: パドルを握った手のモノクロ写真に、PX LEAGUEのロゴと「Sansanが進めるピックルボール団体リーグ」の文字を重ねた公式ビジュアル
 draft: true
 banner: /images/posts/px-league-2026-banner.jpg
 ---
