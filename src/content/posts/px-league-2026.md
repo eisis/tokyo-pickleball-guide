@@ -17,7 +17,7 @@ sources:
   - { title: "画像：PX LEAGUE 公式ビジュアル（Sansan。運営者提供）", url: "https://jp.corp-sansan.com/news/2026/0918.html" }
 cover: /images/posts/px-league-2026-thumb.jpg
 coverAlt: パドルを握った手のモノクロ写真に、PX LEAGUEのロゴと「Sansanが進めるピックルボール団体リーグ」の文字を重ねた公式ビジュアル
-draft: true
+draft: false
 banner: /images/posts/px-league-2026-banner.jpg
 ---
 
